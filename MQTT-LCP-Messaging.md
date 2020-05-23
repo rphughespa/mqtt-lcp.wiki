@@ -31,7 +31,7 @@ For example, let assume a given node represents a tower.  In my area there was a
 * "cmd/switch/harris/1/req"
 * "cmd/switch/harris/2/req"   
 
-## Topics
+## Message Topics
 
 The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern:
 
@@ -55,5 +55,9 @@ The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern:
   - "req": request for an action to be taken. "throw a turnout"
   - "res": response to an action request. "turnout thrown" or "Opps, could not throw turnout"
   
+## Message Body
 
+Message topics are used to control the routing of the messages.  They are similar to the address on a snail-mail envelop on the "to:" on an email.  The MQTT message body contains the contents, body of the message.
+
+MQTT-LCP uses a JSON formatted message body.  EAch message body JSON conforms to a certain format suggested b 
 
