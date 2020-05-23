@@ -33,7 +33,7 @@ For example, let assume a given node represents a tower.  In my area there was a
 
 ## Message Topics
 
-The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern:
+The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern suggested by [Amazon AWS MQTT whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf)
 
 "msg-type/trains/topic-type/node/port/cmd-type"
 
@@ -59,5 +59,8 @@ The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern:
 
 Message topics are used to control the routing of the messages.  They are similar to the address on a snail-mail envelop on the "to:" on an email.  The MQTT message body contains the contents, body of the message.
 
-MQTT-LCP uses a JSON formatted message body.  EAch message body JSON conforms to a certain format suggested b 
+MQTT-LCP uses a JSON formatted message body.  Each message body's JSON conforms to a format suggested by the [Amazon AWS Whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf) 
+
+Some sample message bodies:
+
 
