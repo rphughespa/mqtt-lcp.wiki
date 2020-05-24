@@ -72,6 +72,16 @@ Message topics are used to control the routing of the messages.  They are simila
 
 MQTT-LCP uses a JSON formatted message body.  Each message body's JSON conforms to a format suggested by the [Amazon AWS Whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf) 
 
+There are some common elements in all the MQTT-LCP JSON message bodies:
+
+* root-element : Type of message ("sensor", "ping", "switch", etc
+* "version" : version number of JSON format
+* "timestamp" : time message sent in seconds since epoch (real time, not fastclock)
+* "session-id" : a unique identifier for the message. 
+> Exception: The session-id in a response must match the session-id of the request message
+* "node-id" : The MQTT client of the sending node
+* "port-id" : The port on the receiving node that the message is addressed
+
 Some example MQTT-LCP message bodies with their associates message topics:<br />
 
 Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
