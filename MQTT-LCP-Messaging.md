@@ -68,7 +68,7 @@ MQTT-LCP take a more generic case of "switch" representing anything that has a b
   
 ## Message Body
 
-Message topics are used to control the routing of the messages.  They are similar to the address on a snail-mail envelop on the "to:" on an email.  The MQTT message body contains the contents, body of the message.
+Message topics are used to control the routing of the messages.  They are similar to the address on a snail-mail envelop on the "to:" on an email.  The MQTT-LCP message body contains the contents of the message.
 
 MQTT-LCP uses a JSON formatted message body.  Each message body's JSON conforms to a format suggested by the [Amazon AWS Whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf) 
 
@@ -76,13 +76,17 @@ There are some common elements in all the MQTT-LCP JSON message bodies:
 
 * root-element : Type of message ("sensor", "ping", "switch", etc
 * "version" : version number of JSON format
-* "timestamp" : time message sent in seconds since epoch (real time, not fastclock)
+* "timestamp" : time message sent in seconds since the epoch (real time, not fastclock)
 * "session-id" : a unique identifier for the message. 
-> Exception: The session-id in a response must match the session-id of the request message
-* "node-id" : The MQTT client of the sending node
-* "port-id" : The port on the receiving node that the message is addressed
+> Exception: The session-id in a response must match the session-id of the corresponding request message
+* "node-id" : The MQTT client-id of the sending node
+* "port-id" : The port on the receiving node that the message is to be applied.
+* "state" : The state being requested to be changed or the current state being reported.
+* "metadata" : Optional. Varies by message type.
 
-Some example MQTT-LCP message bodies with their associates message topics:<br />
+Each message type is documented is separately. 
+
+Here are some example MQTT-LCP message bodies with their associates message topics:<br />
 
 Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
