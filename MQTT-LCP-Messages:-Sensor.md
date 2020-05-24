@@ -1,4 +1,4 @@
-# MQTT-LCP Message: Sensor
+# MQTT-LCP Messages: Sensor
 
 ## Sensor Message
 
