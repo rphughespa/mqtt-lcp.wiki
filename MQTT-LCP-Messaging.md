@@ -51,6 +51,7 @@ The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern su
 * "trains" : All MQTT-LCP topics have "trains" as their second level topic.
 * topic_type: The type of message:
   - "node" - a message to a specific MQTT-LCP node application, used in "res" type messages
+  - "registry - fastclock and other messages of general interest to all nodes
   - "ping" - a message published by all MQTT-LCP node periodically
   - "sensor" - a message published containing data from a sensor
   - "track" - a message published to control track power
@@ -71,18 +72,21 @@ Message topics are used to control the routing of the messages.  They are simila
 
 MQTT-LCP uses a JSON formatted message body.  Each message body's JSON conforms to a format suggested by the [Amazon AWS Whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf) 
 
-Example message bodies:<br />
+Example message topics and bodies:<br />
 
-`{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
+Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
+Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
 "node-id": "mqtt-registry", "state": {"reported": "run"}, 
 "metadata": {
 "current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8}, "fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}
 `<br />
 
-`{"ping": {"version": "1.0", "timestamp": 1590338760, "session-id": "dt:1590338760", "node-id": "mqtt-broker-supervisor", "state": {"reported": "ping"}}}
+Topic: `dt/trains/ping/mqtt-broker-supervisor`<br />
+Body: `{"ping": {"version": "1.0", "timestamp": 1590338760, "session-id": "dt:1590338760", "node-id": "mqtt-broker-supervisor", "state": {"reported": "ping"}}}
 `<br />
 
-`{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track-0", "state": {"reported": "0078592d5c50"}, "metadata": {"type": "rfid"}}}
+Topic: `dt/trains/sensor/mqtt-rfid2/track-0`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track-0", "state": {"reported": "0078592d5c50"}, "metadata": {"type": "rfid"}}}
 `
 
 
