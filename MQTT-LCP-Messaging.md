@@ -4,32 +4,40 @@
 
 There are two basic types of messages in MQTT-LCP: "command" and "data".
 
-The "data" type messages report to other nodes on the layout the state of "something". The data messages are intended to be one-to-many.  One node informing any number of other nodes about the state of something of interest.  
+The "data" type messages are used to report from one node to other nodes on the layout the state of "something". The data messages are intended to be one-to-many.  
 
-The "something" could be a signal: "signal 123 is now approach".  Or it could be a turnout: "turnout 123 has been closed". Or it could be a loco: "loco 123 is now at speed step 32".
+The "something" could be a signal: "signal 123 is now set to approach".  Or it could be a turnout: "turnout 123 has been closed". Or it could be a loco: "loco 123 is now at speed step 32".
 
 The "something" could also be a "ping" message proclaiming that the node is alive and running well. Or a "fastclock" message that nodes can consume to synchronize times across the layout.
 
-The other broad class of messages are "commands".  These messages are intended to be one-to-one type messages. One node commands another node to perform an operation. "Set signal 123 to approach".  The subscribing node processes the command request and publishes a response. "Signal 123 has been set to approach". 
+The other broad class of messages are "commands".  These messages are intended to be one-to-one type messages. One node requests another node perform an operation. "Set signal 123 to approach".  The subscribing node processes the command request and publishes a response. "Signal 123 has been set to approach". 
+> Since MQTT topics are being used to control message flow, the requesting node does not really know which actual node will respond to the command request. Any physical node could have subscribed to the topic in question.
 
 Whether a "command" message is a request or response is indicated by the last term of the topic: 
 * "cmd/.../.../.../req" - command request
 * "cmd/.../.../.../res" - command response
 
-Note: Since MQTT topics are being used to control message flow, the requesting node does not really know which actual node will respond to the command request. Any physical node could have subscribed to the topic in question.
+> Response? Why do nodes need to send a response?<br />Please remember that MQTT is a distributed message system. The node making a request does not directly communicate with the node that will perform the operation.  All messaging is indirect via a broker computer.  Without a response mechanism, the requestor does not know if its request was even received let alone successfully carried out. 
+
 
 ## Nodes and Ports
 
-An MQTT-LCP network consists of physical computers connected to the TCP communications bus (WI-FI or wired Ethernet). One of these computers runs the MQTT broker software. The other computer run applications that do messaging with the broker and interface to model railroad hardware (signals, buttons, switch motors, etc).  These applications may be running singly on a small computer like a ESP32 or PI Zero or may be multitasking with other application on larger computers like s PI4.
+An MQTT-LCP network consists of physical computers connected to the TCP communications bus (WI-FI or wired Ethernet). One of these computers runs the MQTT broker software. The other computer run applications that do messaging with the broker and interface to model railroad hardware (signals, buttons, switch motors, etc).  These applications may be running singly on a small computer like a ESP32 or Raspberry PI Zero or may be multi-tasked with other applications on larger computers like a Raspberry PI 4 (or clones).
 
 In the context of MQTT-LCP, the term "NODE" refers to an instance of an application running on a computer connected to the TCP bus. One computer may host multiple "NODES".
 
+> Your client node must have a unique name among all client nodes connecting to your broker. A best practice is to limit the client name to 20 characters consisting of lowercase a-z, 0-9, and hyphen. 
+
+> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows you computers to be referenced via a ".local" type of name reference,eg "mqypi4.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications. 
+
 A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
 
-For example, let assume a given node represents a tower.  In my area there was a tower called "harris". So, I will configure this node to identify itself on the network as "harris".  If I connect 8 servo switch machines via I2C to the computer running "harris" and I configure "harris" to manipulate these servos.  "harris" is the node. 1-8 are the ports.  Message topics might look like this:
+For example, let assume a given node represents a tower.  In my area there was a tower called "harris". So, I will configure this node to identify itself to the broker as "harris".  Also suppose I connect 8 servo switch machines via I2C to the computer running "harris" and I configure "harris" to manipulate these servos. One servo controls the turnout at track 5. Another servo controls the turnout at a steel mill. 
 
-* "cmd/switch/harris/1/req"
-* "cmd/switch/harris/2/req"   
+Message topics might look like this:
+
+* "cmd/switch/harris/track-5/req"
+* "cmd/switch/harris/steel-mill/req"   
 
 ## Message Topics
 
@@ -45,15 +53,17 @@ The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern su
   - "node" - a message to a specific MQTT-LCP node application, used in "res" type messages
   - "ping" - a message published by all MQTT-LCP node periodically
   - "sensor" - a message published containing data from a sensor
-  - "track" - a message published to control tack power
+  - "track" - a message published to control track power
   - "cab" - a message published to control a loco direction/speed/functions
-  - "switches" - a message to control a binary device like a turnout or a light bulb
-  - "turnout" - message about control of a turnout
-* node: The mqtt client name.
+  - "switch" - a message to control a binary device like a turnout or a light bulb
+> Why "switch" and not "turnout"?<br />Many model railroad bus system use the term "turnout" to represent the motor that changes the state of a track turnout. The associated commands are often "throw" and "close".  This metafore is twisted a bit to control other devices like lights or animation controlled by stationary DCC decoders.  So instead of turning a light "on/off", they use the turnout commands "throw/close".<br />
+MQTT-LCP take a more generic case of "switch" representing anything that has a binary state.  "Open/close", "throw/close", "open/close" can be all used withing a switch request/response. Turnouts commands can be "throw" and "close" while light bulbs can be "on" and "off".  Whatever makes sense in a particular context.       
+
+* node: The MQTT client name.
 * port: The device port on the node being referenced
 * cmd-type: only used on "cmd" type messages.  Indicates type of command:
   - "req": request for an action to be taken. "throw a turnout"
-  - "res": response to an action request. "turnout thrown" or "Opps, could not throw turnout"
+  - "res": response to an action request. "turnout was thrown" or "Opps, could not throw turnout"
   
 ## Message Body
 
@@ -61,6 +71,18 @@ Message topics are used to control the routing of the messages.  They are simila
 
 MQTT-LCP uses a JSON formatted message body.  Each message body's JSON conforms to a format suggested by the [Amazon AWS Whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf) 
 
-Some sample message bodies:
+Example message bodies:<br />
+
+`{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
+"node-id": "mqtt-registry", "state": {"reported": "run"}, 
+"metadata": {
+"current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8}, "fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}
+`<br />
+
+`{"ping": {"version": "1.0", "timestamp": 1590338760, "session-id": "dt:1590338760", "node-id": "mqtt-broker-supervisor", "state": {"reported": "ping"}}}
+`<br />
+
+`{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track-0", "state": {"reported": "0078592d5c50"}, "metadata": {"type": "rfid"}}}
+`
 
 
