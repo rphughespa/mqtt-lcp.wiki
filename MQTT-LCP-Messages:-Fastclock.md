@@ -1,4 +1,4 @@
-# MQTT-LCP Message: Fastclock
+# MQTT-LCP Messages: Fastclock
 
 ## Fastclock Message
 
