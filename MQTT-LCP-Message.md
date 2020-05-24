@@ -1,4 +1,4 @@
-# MQTT-LCP Messaging
+# MQTT-LCP Message
 
 ## Message Types
 
