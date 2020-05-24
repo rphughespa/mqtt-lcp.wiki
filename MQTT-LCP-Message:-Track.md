@@ -8,17 +8,17 @@ Some Examples:
 
 Request to turn track power on:<br />
 Topic: `cmd/trains/track/mqtt-dcc-bridge/track/req`<br />
-Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "track", "res-topic": "cmd/trains/throttle/throttle1/res", "state": {"desired": "on"}, "metadata":{"type":"power"}}}`<br />
+Body:`{"track”: {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "track", "res-topic": "cmd/trains/throttle/throttle1/res", "state": {"desired": "on"}, "metadata":{"type":"power"}}}`<br />
 
 Response to track power on:<br />
 Topic: `cmd/trains/throttle/throttle1/res`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "track", "state": {"desired": "on", "reported": "on"}, "metadata":{"type":"power"}}}`<br />
+Body: `{"track”: {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "track", "state": {"desired": "on", "reported": "on"}, "metadata":{"type":"power"}}}`<br />
 
 Error Response to a close request:<br />
 Topic: `cmd/trains/throttle/throttle1/res`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-lcp-bridge", "port-id": "track", "state": {"desired": "close", "reported": "error"}, "metadata":{"message":"command station not responding"}}}`<br />
+Body: `{"track": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-lcp-bridge", "port-id": "track", "state": {"desired": "close", "reported": "error"}, "metadata":{"message":"command station not responding"}}}`<br />
 
 Status published after power was turned on:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/track`<br />
-Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "mqtt-dcc-bridge", "port-id": "track", "state": {"reported": "on"}, "metadata":{"type":"power"}}}`<br />  
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "mqtt-dcc-bridge", "port-id": "track", "state": {"reported": "on"}, "metadata":{"type":"power"}}}`<br />  
 
