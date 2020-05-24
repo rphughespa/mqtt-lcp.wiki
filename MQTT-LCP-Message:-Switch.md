@@ -1,0 +1,37 @@
+# MQTT-LCP Message: Switch
+## Switch Message
+
+The "SWITCH" class of messages is generally used to control model railroad turnouts.  However, the message can also be applied to many type of binary, on/off, devices like lighting or animation.
+
+A slight extension also allows the "SWITCH" message to be used in the control of turntables.
+
+To request that a layout item be changed, a "SWITCH' request message.  The action requested in noted in the "state" tag. The action is designated as "desired".  When the action request is processed a "SWITCH" response is returned.  The state of the response has both the "desired" and "reported" (before and after).
+
+If an error is detected, the response should show "error" as the reported state and a metadata tag call "message" should contain the explanation of the error. 
+
+When addressing turntable movement requests, the state requested should contain a "track" entry and an "end" entry to designate "head" or "tail" alignment.
+
+When the request action has been completed, a "STATUS" dta tyep message should be published.  If the device being manipulated has attached sensors (microswitches on a solinoid or slom motion switch machine) and these sensors are monitored by an MQTT-LCP node, this node should publish the "SENSOR" message.  If that is not the case, the node that acted on the device should publish the "STATUS" message.
+
+Some Examples:
+
+Request a turnout be closed:<br />
+Topic: `cmd/trains/switch/harris-1/siding-north-east/req`<br />
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/throttle/throttle1/res", "state": {"desired": "close"}}}`<br />
+
+Response to a close request:<br />
+Topic: `cmd/trains/throttle/throttle1/res`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"desired": "close", "reported": "closed"}}}`<br />
+
+Error Response to a close request:<br />
+Topic: `cmd/trains/throttle/throttle1/res`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"desired": "close", "reported": "error"}, "metadata":{"message":"motor not responding"}}}`<br />
+
+Status published the turnout was closed:<br />
+Topic: `dt/trains/sensor/harris-1/siding-north-east`<br />
+Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"reported": "closed"}}}`<br />  
+
+Rotate the head of a turntable to track 12:<br />
+Topic: `cmd/trains/switch/harris-1/roundhouse/req`<br />
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "roundhouse", "res-topic": "cmd/trains/throttle/throttle1/res", "state": {"desired": {"track":"12", "head":"head"}}}}`<br /> 
+
