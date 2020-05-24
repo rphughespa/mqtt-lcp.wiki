@@ -1,4 +1,4 @@
-# MQTT-LCP Message: Ping
+# MQTT-LCP Messages: Ping
 
 ## Ping Message
 
