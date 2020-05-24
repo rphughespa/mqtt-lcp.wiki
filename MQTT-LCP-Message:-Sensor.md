@@ -10,37 +10,55 @@ The basic sensor message is very simple. It is a "dta" message that reports it d
 
 Examples:
 
-Switch:
+Switch:<br />
 Topic: `dt/trains/sensor/mqtt-rfid2/steel-mill-siding`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "steel-mill-siding", "state": {"reported": "thrown"}}}
 `<br />
 
-Simple Block Detector:
+Simple Block Detector:<br />
 Topic: `dt/trains/sensor/mqtt-rfid2/block-5-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "occupied"}}}
 `<br />
 
-Railcom Block Detector:
+Railcom Block Detector:<br />
 Topic: `dt/trains/sensor/mqtt-rfid2/block-5-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "9876"}, , "metadata": {"type": "railcom"}}}
 `<br />
 
-Transponding Block Detector:
+Transponding Block Detector:<br />
 Topic: `dt/trains/sensor/mqtt-rfid2/block-5-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "9876"}, , "metadata": {"type": "transponding"}}}
 `<br />
 
-Block Detector, Clear:
+Block Detector, Clear:<br />
 Topic: `dt/trains/sensor/mqtt-rfid2/block-5-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "clear"}}}
 `<br />
 
-Spot Detector, RFID:
+Spot Detector, RFID:<br />
 Topic: `dt/trains/sensor/mqtt-rfid2/block-5-entry`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-entry", "state": {"reported": "0078592d5c50"}, "metadata": {"type": "rfid"}}}
 `<br /> 
 
-Spot Detector IR, reed switch:
+Spot Detector IR, reed switch:<br />
 Topic: `dt/trains/sensor/mqtt-rfid2/block-5-entry`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-entry", "state": {"reported": "detected"}}}
 `<br /> 
+
+Command station track power:<br />
+Topic: `dt/trains/sensor/mqtt-dcc-bridge/track`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track", "state": {"reported": "off"}, "metadata":{"type": "power"}}}
+`<br /> 
+
+In addition to reporting state of stationary components of the layout, the sensor message can be used to report the state of locos.
+
+Command station loco acquired:<br />
+Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "1234", "state": {"reported": "acquired"}}}
+`<br /> 
+
+Command station loco speed:<br />
+Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "1234", "state": {"reported": "32"}, "metadata":{"type": "speedstep"}}}
+`<br /> 
+
