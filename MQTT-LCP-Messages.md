@@ -1,4 +1,4 @@
-# MQTT-LCP Message
+# MQTT-LCP Messages
 
 ## Message Types
 
@@ -56,6 +56,7 @@ The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern su
   - "sensor" - a message published containing data from a sensor
   - "track" - a message published to control track power
   - "cab" - a message published to control a loco direction/speed/functions
+  - “signal” - set a signal to specific aspect 
   - "switch" - a message to control a binary device like a turnout or a light bulb
 > Why "switch" and not "turnout"?<br />Many model railroad bus system use the term "turnout" to represent the motor that changes the state of a track turnout. The associated commands are often "throw" and "close".  This metafore is twisted a bit to control other devices like lights or animation controlled by stationary DCC decoders.  So instead of turning a light "on/off", they use the turnout commands "throw/close".<br />
 MQTT-LCP take a more generic case of "switch" representing anything that has a binary state.  "Open/close", "throw/close", "open/close" can be all used withing a switch request/response. Turnouts commands can be "throw" and "close" while light bulbs can be "on" and "off".  Whatever makes sense in a particular context.       
