@@ -72,7 +72,7 @@ Message topics are used to control the routing of the messages.  They are simila
 
 MQTT-LCP uses a JSON formatted message body.  Each message body's JSON conforms to a format suggested by the [Amazon AWS Whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf) 
 
-Example message topics and bodies:<br />
+Some example MQTT-LCP message bodies with their associates message topics:<br />
 
 Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
@@ -87,6 +87,16 @@ Body: `{"ping": {"version": "1.0", "timestamp": 1590338760, "session-id": "dt:15
 
 Topic: `dt/trains/sensor/mqtt-rfid2/track-0`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track-0", "state": {"reported": "0078592d5c50"}, "metadata": {"type": "rfid"}}}
-`
+`<br />
+
+Topic: `cmd/trains/switch/harris-1/siding-north-east/req`<br />
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/throttle/throttle1/res", "state": {"desired": "close"}}}`<br />
+
+Topic: `cmd/trains/throttle/throttle1/res`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"desired": "close", "reported": "closed"}}}`<br />
+
+Topic: `dt/trains/sensor/harris-1/siding-north-east`<br />
+Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"reported": "closed"}}}`<br />
+
 
 
