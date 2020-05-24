@@ -1,6 +1,6 @@
 # MQTT-LCP Message: Fastclock
 
-## Fastclock
+## Fastclock Message
 
 The "FASTCLOCK" message is published to allow other nodes to synchronize the clock, both realtime and fast time. The time data is contained within the metadata tag.  There is a "current" (real) time data area and a "fastclock" data area for the fast time. Additionally, the fast to real time data updates ratio is published.
 
