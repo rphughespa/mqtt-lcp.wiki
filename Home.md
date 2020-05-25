@@ -15,10 +15,10 @@ Those familiar with existing model railroad bus protocols like LocoNet or LCC ma
 
 However, before you dismiss this protocol because of the message body sizes please keep in mind a few important factors:
 
-* In MQTT messaging, node application programs only receive and need to process those few messages directed to them. They do process all messages on the bus. Even small ESP32 microcontrollers running micropython perform well.  This is in contrast to LocoNet and LCC nodes that are daisy-chained together on their buses and see all messages. These nodes must parse all the messages to find the few they should act on.
+* In MQTT messaging, node application programs only receive and need to process those few messages directed to them. They do process all messages on the bus. Even small ESP32 microcontrollers running micropython perform well. 
 
 * MQTT operates on Internet speed TCP buses.  The hardware level bus is either WI-FI or wired Ethernet.  The slowest WI-FI speeds are about 3000 times faster than the LocoNet bus speed and about 400 times faster than the LCC Can bus speed.  For 1GBit wired Ethernet, the differences are 60,000 faster than LocoNet and 7000 times faster than LCC.
 
-* The "verbose" nature of the message bodies allow the protocol to easily encompass all facets of model railroad operations.  Model railroad use case can easily be modeled with MQTT and JSON message bodies.  
+* The "verbose" nature of the message bodies allows the protocol to easily encompass all facets of model railroad operations.  Model railroad use cases can easily be modeled with MQTT and JSON message bodies.  
 
 * Since MQTT and JSON are widely supported in the Internet Of Things(IOT), many choices of off-the-shelf hardware and software are available for implementation of MQTT-LCP. We only need custom hardware to operate our individual layout devices (signals, turnout motors, etc), not for communication.
