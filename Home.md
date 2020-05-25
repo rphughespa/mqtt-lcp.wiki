@@ -1,6 +1,6 @@
 # Welcome to the mqtt-lcp wiki!
 
-# Layout Control Protocol
+# MQTT Layout Control Protocol
 ## Applying MQTT to model railroad layout control.
 
 This repository contains information and code that can be used to control various parts of a model railroad layout using MQTT messaging. It is proposed that off-the-shelf small single board computers (SBC) and micro-controllers be used as communication nodes on a layout. These various computers provide the communication "plumbing" between various existing model railroad hardware devices.
