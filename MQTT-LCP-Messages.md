@@ -20,6 +20,14 @@ Whether a "command" message is a request or response is indicated by the last te
 
 > Response? Why do nodes need to send a response?<br />Please remember that MQTT is a distributed message system. The node making a request does not directly communicate with the node that will perform the operation.  All messaging is indirect via a broker computer.  Without a response mechanism, the requestor does not know if its request was even received let alone successfully carried out. 
 
+Some common topic subscriptions ("node-one" is just an example node name):
+
+* cmd/trains/node/node-one/* - subscribe to all messages directly to node-one
+* cmd/trains/node/all/* - subscribes to messages directed in general to all nodes ("shutdown", etc)
+* cmd/trains/switch/node-one/+ - subscribe to all switch messages for node-one.
+* dta/trains/sensor/* - subscribe to all sensor messages
+* dta/trains/registry/+/fastclock - subscribe to fastclock messages
+
 
 ## Nodes and Ports
 
