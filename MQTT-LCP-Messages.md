@@ -4,13 +4,14 @@
 
 There are two basic types of messages in MQTT-LCP: "command" and "data".
 
-The "data" type messages are used to report from one node to other nodes on the layout the state of "something". The data messages are intended to be one-to-many.  
+The "data" type messages are used to report information from one node to other nodes on the layout the state of "something". The data messages are intended to be one-to-many.  
 
 The "something" could be a signal: "signal 123 is now set to approach".  Or it could be a turnout: "turnout 123 has been closed". Or it could be a loco: "loco 123 is now at speed step 32".
 
 The "something" could also be a "ping" message proclaiming that the node is alive and running well. Or a "fastclock" message that nodes can consume to synchronize times across the layout.
 
 The other broad class of messages are "commands".  These messages are intended to be one-to-one type messages. One node requests another node perform an operation. "Set signal 123 to approach".  The subscribing node processes the command request and publishes a response. "Signal 123 has been set to approach". 
+
 > Since MQTT topics are being used to control message flow, the requesting node does not really know which actual node will respond to the command request. Any physical node could have subscribed to the topic in question.
 
 Whether a "command" message is a request or response is indicated by the last term of the topic: 
@@ -22,17 +23,17 @@ Whether a "command" message is a request or response is indicated by the last te
 
 ## Nodes and Ports
 
-An MQTT-LCP network consists of physical computers connected to the TCP communications bus (WI-FI or wired Ethernet). One of these computers runs the MQTT broker software. The other computer run applications that do messaging with the broker and interface to model railroad hardware (signals, buttons, switch motors, etc).  These applications may be running singly on a small computer like a ESP32 or Raspberry PI Zero or may be multi-tasked with other applications on larger computers like a Raspberry PI 4 (or clones).
+An MQTT-LCP network consists of physical computers connected to the TCP communications bus (WI-FI or wired Ethernet). One of these computers runs the MQTT broker software. The other computers run applications that do messaging with the broker and interface to model railroad hardware (signals, buttons, switch motors, etc).  These applications may be running singly on a small computer like a ESP32 or Raspberry PI Zero or may be multi-tasked with other applications on larger computers like a Raspberry PI 4 (or clones).
 
 In the context of MQTT-LCP, the term "NODE" refers to an instance of an application running on a computer connected to the TCP bus. One computer may host multiple "NODES".
 
 > Your client node must have a unique name among all client nodes connecting to your broker. A best practice is to limit the client name to 20 characters consisting of lowercase a-z, 0-9, and hyphen. 
 
-> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows you computers to be referenced via a ".local" type of name reference,eg "mqypi4.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications. 
+> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "mypi4.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications. 
 
 A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
 
-For example, let assume a given node represents a tower.  In my area there was a tower called "harris". So, I will configure this node to identify itself to the broker as "harris".  Also suppose I connect 8 servo switch machines via I2C to the computer running "harris" and I configure "harris" to manipulate these servos. One servo controls the turnout at track 5. Another servo controls the turnout at a steel mill. 
+For example, let assume a given node represents a tower.  In my area there was a tower called "harris". So, I will configure this node to identify itself to the broker as "harris".  Also assume that I connectEd 8 servo switch machines via I2C to the computer running "harris" and I configure "harris" to manipulate these servos. One servo controls the turnout at track 5. Another servo controls the turnout at a steel mill. 
 
 Message topics might look like this:
 
@@ -58,8 +59,9 @@ The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern su
   - "cab" - a message published to control a loco direction/speed/functions
   - “signal” - set a signal to specific aspect 
   - "switch" - a message to control a binary device like a turnout or a light bulb
+
 > Why "switch" and not "turnout"?<br />Many model railroad bus system use the term "turnout" to represent the motor that changes the state of a track turnout. The associated commands are often "throw" and "close".  This metafore is twisted a bit to control other devices like lights or animation controlled by stationary DCC decoders.  So instead of turning a light "on/off", they use the turnout commands "throw/close".<br />
-MQTT-LCP take a more generic case of "switch" representing anything that has a binary state.  "Open/close", "throw/close", "open/close" can be all used withing a switch request/response. Turnouts commands can be "throw" and "close" while light bulbs can be "on" and "off".  Whatever makes sense in a particular context.       
+MQTT-LCP take a more generic case of "switch" representing anything that has a binary state.  "Open/close", "throw/close", "open/close" can be all used within a switch request/response. Turnouts commands can be "throw" and "close" while light bulbs can be "on" and "off".  Whatever makes sense in a particular context.       
 
 * node: The MQTT client name.
 * port: The device port on the node being referenced
@@ -75,9 +77,9 @@ MQTT-LCP uses a JSON formatted message body.  Each message body's JSON conforms 
 
 There are some common elements in all the MQTT-LCP JSON message bodies:
 
-* root-element : Type of message ("sensor", "ping", "switch", etc
-* "version" : version number of JSON format
-* "timestamp" : time message sent in seconds since the epoch (real time, not fastclock)
+* root-element : Type of message ("sensor", "ping", "switch", etc)
+* "version" : version number of MQTT-LCP JSON format
+* "timestamp" : time message was sent in seconds since the epoch (real time, not fastclock)
 * "session-id" : a unique identifier for the message. 
 > Exception: The session-id in a response must match the session-id of the corresponding request message
 * "node-id" : The MQTT client-id of the sending node
@@ -85,7 +87,7 @@ There are some common elements in all the MQTT-LCP JSON message bodies:
 * "state" : The state being requested to be changed or the current state being reported.
 * "metadata" : Optional. Varies by message type.
 
-Each message type is documented is separately. 
+Each message type is documented separately. 
 
 Here are some example MQTT-LCP message bodies with their associates message topics:<br />
 
