@@ -18,25 +18,31 @@ Message bodies are not processed by the MQTT broker, they are just passed throug
 
 > Note: In MQTT-LCP the message bodies are all JSON formatted text.
 
-The format of the message topics is important to MQTT.  Topics drive the deliver system. The message topics are simple strings containing text values separated by slashes.  Thinks of the message topic as similar to a file path name on a computer operating system.  For example, a file path in Linux might be "/home/myname/downloads/newfile".  
+The format of the message topics is important to MQTT.  Topics drive the deliver system. The message topics are simple strings containing text values separated by slashes.  Think of the message topic as similar to a file path name on a computer operating system.  
 
-MQTT topics follow a similar pattern: "toplevel/lowerlevel/evenlowerlevel/bottomlevel". 
+For example, a file path in Linux might be:<br />"/home/myname/downloads/newfile".  
+
+MQTT topics follow a similar pattern:<br />”toplevel/lowerlevel/evenlowerlevel/bottomlevel". 
 
 > Note: the leading "/" is not present.
 
-> It is a best practice to limit clients name and topic values to lowercase a-z, 0-9 and hyphen.
-"cmd/trains/sensor/tower-01/steel-mill-siding" not "Cmd/Trains/Sensor/Tower:01/steel_mill_siding"
+> It is a best practice to limit clients name and topic values to lowercase a-z, 0-9 and hyphen.<br />
+    "cmd/trains/sensor/tower-01/steel-mill-siding"<br />
+not<br />
+    "Cmd/Trains/Sensor/Tower:01/steel_mill_siding"
 
-In addition to explicitly specifying every level of you topics, MQTT allows for the use of two wildcards. 
+In addition to explicitly specifying every level of your topics, MQTT allows for the use of two wildcards. 
 
 * "#" : multiple level wildcard: match anything at this level and below:<br/>
         "toplevel/lowerlevel/#" will match:<br />
-            "toplevel/lowerlevel/evenlowerlevel" and<br /> 
+            "toplevel/lowerlevel/evenlowerlevel"<br />
+               and<br /> 
             "toplevel/lowerlevel/evenlowerlevel/bottomlevel"<br />
 
 * "+" : single level wildcard: match anything at this single level:<br />
         "toplevel/+/evenlowerlevel/bottomlevel" will match:<br /> 
-            "toplevel/lowerlevel/evenlowerlevel/bottonlevel" and<br /> 
+            "toplevel/lowerlevel/evenlowerlevel/bottonlevel"<br />
+               and<br /> 
             "toplevel/lowerlevel2/evenlowerlevel/bottomlevel"<br />
                 but not:<br />
             "toplevel/lowerlevel/evenlower2/bottonlevel"<br />
