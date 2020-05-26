@@ -11,7 +11,7 @@ If an error is detected, the response should show "error" as the reported state 
 
 When addressing turntable movement requests, the state requested should contain a "track" entry and an "end" entry to designate "head" or "tail" alignment.
 
-When the request action has been completed, a "STATUS" dta tyep message should be published.  If the device being manipulated has attached sensors (microswitches on a solinoid or slom motion switch machine) and these sensors are monitored by an MQTT-LCP node, this node should publish the "SENSOR" message.  If that is not the case, the node that acted on the device should publish the "STATUS" message.
+When the request action has been completed, a "STATUS" dta tyep message should be published.  If the device being manipulated has attached sensors (microswitches on a solinoid or slom motion switch machine) and these sensors are monitored by an MQTT-LCP node, this node should publish the "SENSOR" message.  If that is not the case, the node that acted on the device should publish the "SENSOR" message.
 
 Some Examples:
 
@@ -29,11 +29,12 @@ Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req
 
 Status published the turnout was closed:<br />
 Topic: `dt/trains/sensor/harris-1/siding-north-east`<br />
-Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"reported": "closed"}}}`<br />  
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"reported": "closed"}}}`<br />  
+
+> A switch's state is manipulated by "SWITCH" command requests and responses.  However, the status of a switch is reported via "SENSOR" data messages.
 
 Rotate the head of a turntable to track 12:<br />
 Topic: `cmd/trains/switch/harris-1/roundhouse/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "roundhouse", "res-topic": "cmd/trains/node/throttle1/res", "state": {"desired": {"track":"12", "head":"head"}}}}`<br /> 
 
-> A switch's state is manipulated by "switch" command requests and responses.  However, the status of a switch is reported via "sensor" data messages
 
