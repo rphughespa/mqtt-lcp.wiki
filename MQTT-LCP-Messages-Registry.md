@@ -50,9 +50,19 @@ Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "
 "current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8}, "fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}
 `<br />
 
+The fastclock can be stopped and reset (set to current time) via command request sent to the regsitry:
+
+Stop the Fastclock"<br />
+Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "stop"}}}`<br />
+
+Reset the Fastclock"<br />
+Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "reset"}}}`<br />
+
 ### Dashboard Message
 
-The registry subscribes to a PING messages published by the noe applications.  A table is built keeping track of the last time and applicatio node "pinged".  If no ping has been receieved within a configurable tiem frame, the node is marked as in "error".  This information is a avilable viw a report request plus it is periodally published as a dta type message.
+The registry subscribes to all PING messages published by the node applications.  A table is built internally keeping track of the last time an application node "pinged".  If no ping has been received within a configurable time frame, the node is marked as in "error".  This information is a available view via report request. It is periodically published as a dta type message.
 
 Topic: `dt/trains/registry/mqtt-registry/dashboard`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590446006, "session-id": "dt1590446006", "node-id": "mqtt-registry", "state": {"desired": "report", "reported": "report"},`<br />` "metadata": {"name": "dashboard", "description": "dashboard of running applications", "items": [`<br />`{"node-id": "mqtt-broker-supervisor", "timestamp": 1590445994, "state": "run"},`<br />` {"node-id": "mqtt-registry", "timestamp": 1590445994, "state": "run"}, `<br />`{"node-id": "mqtt-zero1-supervisor", "timestamp": 0, "state": "error"}, `<br />`{"node-id": "mqtt-zero2-supervisor", "timestamp": 1590445997, "state": "run"}, `<br />`{"node-id": "mqtt-zero3-supervisor", "timestamp": 1590445993, "state": "run"}, `<br />`{"node-id": "mqtt-rfid1", "timestamp": 0, "state": "error"},`<br />`{"node-id": "mqtt-rfid2", "timestamp": 0, "state": "error"}]}}}`<br />
