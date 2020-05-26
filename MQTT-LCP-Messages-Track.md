@@ -1,4 +1,4 @@
-# MQTT-LCP Messages: Track
+# MQTT-LCP Messages Track
 
 ## Track Message
 
