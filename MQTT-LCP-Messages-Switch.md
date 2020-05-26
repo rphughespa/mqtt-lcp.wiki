@@ -35,3 +35,5 @@ Rotate the head of a turntable to track 12:<br />
 Topic: `cmd/trains/switch/harris-1/roundhouse/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "roundhouse", "res-topic": "cmd/trains/node/throttle1/res", "state": {"desired": {"track":"12", "head":"head"}}}}`<br /> 
 
+> A switch's state is manipulated by "switch" command requests and responses.  However, the status of a switch is reported via "sensor" data messages
+
