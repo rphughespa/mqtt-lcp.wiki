@@ -19,7 +19,7 @@ Those familiar with existing model railroad bus protocols like LocoNet or LCC ma
 
 However, before you dismiss this protocol because of the message body sizes please keep in mind a few important factors:
 
-* In MQTT messaging, node application programs only receive and need to process those few messages directed to them. They do process all messages on the bus. Even small ESP32 microcontrollers running micropython perform well. 
+* In MQTT messaging, node application programs only receive and need to process those few messages directed to them. They do not process all messages on the bus. Even small ESP32 microcontrollers running micropython perform well. 
 
 * MQTT operates on Internet speed TCP buses.  The hardware level bus is either WI-FI or wired Ethernet.  The slowest WI-FI speeds are about 3000 times faster than the LocoNet bus speed and about 400 times faster than the LCC Can bus speed.  For 1GBit wired Ethernet, the differences are 60,000 faster than LocoNet and 7000 times faster than LCC.
 
