@@ -1,2 +1,58 @@
 ## MQTT-LCP Messages Node
 ## Node Messages
+
+NODE messages are targeted directly to a node application, not to any attached hardware (like sensors, switches, etc).  There are two classes of NODE messages, responses and commands.
+
+## Node Responses
+
+When a node sends a request type command it expects a command response.  The request to generally targeted to a specific port attached to a specific node.  The response to the request is directed back to the requesting node. The requesting node can then decide what actions are needed if a desired action has been taken, if an error has been reported or no response is received at all.
+
+### Session ID
+
+Two particular parts of the request body are very import in the request/response pair.  Fist, the request must contain a session id that requestor uses to match responses to outstanding request.  A requestor many have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnout in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
+
+### Response-Topic
+
+The other important part of the request is the "response-topic".  It is used by the responder to properly "topic" its response.  It is recommended that the response topic be the in this form:
+
+Topic: `cmd/trains/node/node-id'<br />
+
+To receive the responses, the requesting node would subscribe to:
+
+Subscribe: `cmd/trains/node/node-id`<br>
+
+Therefore no matter what kind of request (track, cab,switch) was made by the requestor node, the responses could be received at one point in app. 
+
+## Supervisor Commands
+
+With several computers running on the layout it is helpful to have a bit of automated control of the computers.  Especially with the Raspberry PI's and their clones.  It is important for these computers the be shutdown cleanly.  Unlike ESP32s and Arduinos, "Pulling the plug" on a PI is a bad idea.
+
+Therefore there are two command a throttle can send to all nodes: Shutdown, and Reboot:
+
+### Shutdown
+
+In order to have clean shutdown of all computers on the layout, each node application should subscribe to the shutdown messages. Upon receipt, the application should save any data needed, close any open file, then do a clean exit.
+
+In addition, each computer running MQTT-LCP node aplications should run a separate supervisor node application.  This application would also subscribe to the shutdown message and upon receipt wait a bit (15-30 seconds) and issue the system shutdown command.  
+
+On Linux:<br />`sudo shutdown -h now`<br />On Raspbian:<br />`sudo halt`<br />  
+
+Shutdown:<br />
+Request: `cmd/trains/node/all/reg`<br />
+Body: `{"command": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "shutdown"}}}`<br />
+
+< No response is expected from a shutdown or reboot comand request
+
+### Reboot
+
+If a layout has a dashboard node application running or a throttle that has a dashboard screen it would be possible to see that status of all node applications on the layout.  It a node application is not responding the first response would probable reboot the computer the app is running. "When in doubt, reboot".
+
+To reboot a layout connected computer remotely via MQTT-LCP messaging, it of course must be running and have a supervisor application running.  This is the application mentioned above that shuts down the computer.  This application would should also respond to a reboot requestand execute the system reboot command:
+
+On Linux:<br />`sudo shutdown -r now`<br />On Raspbian:<br />`sudo reboot`<br />
+
+Reboot:<br />
+Request: `cmd/trains/node/mqtt-node-one/reg`<br />
+Body: `{"command": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "reboot"}}}`<br />
+
+> The reboot topic is directed to a specific node, not "all"
