@@ -17,14 +17,14 @@ Some Examples:
 
 Request a turnout be closed:<br />
 Topic: `cmd/trains/switch/harris-1/siding-north-east/req`<br />
-Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/throttle/throttle1/res", "state": {"desired": "close"}}}`<br />
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle1/res", "state": {"desired": "close"}}}`<br />
 
 Response to a close request:<br />
-Topic: `cmd/trains/throttle/throttle1/res`<br />
+Topic: `cmd/trains/node/throttle1/res`<br />
 Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"desired": "close", "reported": "closed"}}}`<br />
 
 Error Response to a close request:<br />
-Topic: `cmd/trains/throttle/throttle1/res`<br />
+Topic: `cmd/trains/node/throttle1/res`<br />
 Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"desired": "close", "reported": "error"}, "metadata":{"message":"motor not responding"}}}`<br />
 
 Status published the turnout was closed:<br />
@@ -33,5 +33,5 @@ Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:
 
 Rotate the head of a turntable to track 12:<br />
 Topic: `cmd/trains/switch/harris-1/roundhouse/req`<br />
-Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "roundhouse", "res-topic": "cmd/trains/throttle/throttle1/res", "state": {"desired": {"track":"12", "head":"head"}}}}`<br /> 
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "roundhouse", "res-topic": "cmd/trains/node/throttle1/res", "state": {"desired": {"track":"12", "head":"head"}}}}`<br /> 
 
