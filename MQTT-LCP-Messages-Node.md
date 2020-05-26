@@ -27,13 +27,13 @@ Therefore no matter what kind of request (track, cab,switch) was made by the req
 
 With several computers running on the layout it is helpful to have a bit of automated control of the computers.  Especially with the Raspberry PI's and their clones.  It is important for these computers the be shutdown cleanly.  Unlike ESP32s and Arduinos, "Pulling the plug" on a PI is a bad idea.
 
-Therefore there are two command a throttle can send to all nodes: Shutdown, and Reboot:
+Therefore, there are two command a throttle can send to nodes: Shutdown, and Reboot:
 
 ### Shutdown
 
-In order to have clean shutdown of all computers on the layout, each node application should subscribe to the shutdown messages. Upon receipt, the application should save any data needed, close any open file, then do a clean exit.
+In order to have clean shutdown of all computers on the layout, each node application should subscribe to the shutdown message. Upon receipt, the application should save any data needed, close any open files, then do a clean exit.
 
-In addition, each computer running MQTT-LCP node aplications should run a separate supervisor node application.  This application would also subscribe to the shutdown message and upon receipt wait a bit (15-30 seconds) and issue the system shutdown command.  
+In addition, each computer running MQTT-LCP node aplications should also run a separate supervisor node application.  This application would also subscribe to the shutdown message and upon receipt wait a bit (15-30 seconds) and then issue the appropriate system shutdown command.  
 
 On Linux:<br />`sudo shutdown -h now`<br />On Raspbian:<br />`sudo halt`<br />  
 
@@ -41,13 +41,13 @@ Shutdown:<br />
 Request: `cmd/trains/node/all/reg`<br />
 Body: `{"command": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "shutdown"}}}`<br />
 
-< No response is expected from a shutdown or reboot comand request
+> No response is expected from a shutdown or reboot command request
 
 ### Reboot
 
-If a layout has a dashboard node application running or a throttle that has a dashboard screen it would be possible to see that status of all node applications on the layout.  It a node application is not responding the first response would probable reboot the computer the app is running. "When in doubt, reboot".
+If a layout has a dashboard node application running or a throttle that has a dashboard screen it would be possible to see that status of all node applications on the layout.  If a node application is not "pinging" the first response would probably reboot the computer that is hosting the node application in question. "When in doubt, reboot".
 
-To reboot a layout connected computer remotely via MQTT-LCP messaging, it of course must be running and have a supervisor application running.  This is the application mentioned above that shuts down the computer.  This application would should also respond to a reboot requestand execute the system reboot command:
+To reboot a layout connected computer remotely via MQTT-LCP messaging, it of course must be running and have a supervisor application running.  This is the application mentioned above that shuts down the computer.  This supervisor application would should also respond to a reboot request and execute the system reboot command:
 
 On Linux:<br />`sudo shutdown -r now`<br />On Raspbian:<br />`sudo reboot`<br />
 
