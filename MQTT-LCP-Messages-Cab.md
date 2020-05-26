@@ -13,17 +13,17 @@ Since we have processing happening at both the throttle end and at the command c
 
 To acquire, reserve, a loco for its use, the throttle node will send a request to the command center bridge app:
 
-Request:
+Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": "acquire"}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
-Response:
+Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": "acquire", "reported": "acquired"},`<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
 > The "port" used for a loco can be either its dcc address, "1234" or its name in the roster, "prr-gg1-green-1234".  Using loco names in MQTT topics mandates they conform to MQTT naming rules (lowercase a-z, 0-9, and hyphen). Both dcc address and roster name should appear in the metatdata
 
-Sensor:
+Sensor:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"reported": "acquired"}, `<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234", "throttle":"throttle-1"}}}`<br />
 
@@ -38,11 +38,11 @@ When a loco is acquired it assumed:
 
 To move an acquired loco, the throttle sends:
 
-Request:
+Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"speed":12, "direction":"forward"}}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
-Response:
+Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": {"speed":12, "direction":"forward"}, "reported": {"speed":12, "direction":"forward"}},`<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
@@ -50,11 +50,11 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:15
 
 Loco function can be activated by the throttle sending:
 
-Request:
+Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"function":5, "action":"on"}}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
-Response:
+Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": {"function":5, "action":"on"}, "reported": {"function":5, "action":"on"}},`<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
@@ -65,14 +65,17 @@ Consists are acquired by a simple extension of the single loco acquire.  Just in
 > Any loc not facing in the same direction as the lead loco should be marked as "r" in the consist list.
 > Any loco that should not have function applied ti it should be marked as "no" in the function section of the consist list.
 
-Request:
+Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"function":5, "action":"on"}}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234", "consist":[`<br />`{"dcc-id":"1234", "name":"prr-gg1-green-1234", "direction":"forward", "functions":"yes"},'<br />`
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": "acquire"}, `<br />`"metadata":{"dcc-id":"1234", "name":"prr-gg1-green-1234", "consist":[`<br />`{"dcc-id":"1234", "name":"prr-gg1-green-1234", "direction":"forward", "functions":"yes"},`<br />`
 {"dcc-id":"3467", "name":"prr-e8a-green-3467", "direction":"forward", "functions":"yes"},`<br />`
 {"dcc-id":"3477", "name":"prr-e8b-green-3477", "direction":"reverse", "functions":"no"},`<br />`
-{"dcc-id":"2865", "name":"prr-k4s-2865", "direction":"forward", "functions":"yes"}]}}}`<br />
+{"dcc-id":"2865", "name":"prr-k4s-2865", "direction":"forward", "functions":"yes"}]}}}`<br />`
 
-Response:
+Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": {"function":5, "action":"on"}, "reported": {"function":5, "action":"on"}},`<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": "acquire", "reported":"acquired"}, `<br />`"metadata":{"dcc-id":"1234", "name":"prr-gg1-green-1234", "consist":[`<br />`{"dcc-id":"1234", "name":"prr-gg1-green-1234", "direction":"forward", "functions":"yes"},`<br />`
+{"dcc-id":"3467", "name":"prr-e8a-green-3467", "direction":"forward", "functions":"yes"},`<br />`
+{"dcc-id":"3477", "name":"prr-e8b-green-3477", "direction":"reverse", "functions":"no"},`<br />`
+{"dcc-id":"2865", "name":"prr-k4s-2865", "direction":"forward", "functions":"yes"}]}}}`<br />`
 
