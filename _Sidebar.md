@@ -2,7 +2,7 @@ MQTT-LCP
 * [Home]()
 * [Overview of MQTT](MQTT-Overview)
 * [MQTT-LCP Mesaging](MQTT-LCP-Messages)
-  * [Cab Messages](MQTT-LCP-Messages:-Cab)
+  * [Cab Messages](MQTT-LCP-Messages-Cab)
   * [Node Messages](MQTT-LCP-Messages:-Node)
   * [Ping Messages](MQTT-LCP-Messages:-Ping)
   * [Registry Messages](MQTT-LCP-Messages:-Registry)
