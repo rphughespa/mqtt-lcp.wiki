@@ -1,7 +1,6 @@
 MQTT-LCP
-
+* [Home](wiki)
 * [Overview of MQTT](wiki/MQTT-Overview)
-  * MQTT-LCP 
-    * Messaging
-      * Ping Messages
-      * Switch Messages
+* MQTT-LCP Mesaging 
+  * Ping Messages
+  * Switch Messages
