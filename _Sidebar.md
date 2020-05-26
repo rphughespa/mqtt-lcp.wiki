@@ -1,5 +1,5 @@
 MQTT-LCP
-* [Home](wiki)
+* [Home](wiki/)
 * [Overview of MQTT](wiki/MQTT-Overview)
 * MQTT-LCP Mesaging 
   * Ping Messages
