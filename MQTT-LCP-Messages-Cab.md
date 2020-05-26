@@ -57,3 +57,22 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 Response:
 Topic: `cmd/trains/node/throttle-1/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": {"function":5, "action":"on"}, "reported": {"function":5, "action":"on"}},`<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+
+## Consists
+
+Consists are acquired by a simple extension of the single loco acquire.  Just include a consist list in the metadata section of the acquire request. Use the lead loco's id as the port.  Thereafter, any request using the lead loco id will be applied to all locos in the consists.
+
+> Any loc not facing in the same direction as the lead loco should be marked as "r" in the consist list.
+> Any loco that should not have function applied ti it should be marked as "no" in the function section of the consist list.
+
+Request:
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"function":5, "action":"on"}}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234", "consist":[`<br />`{"dcc-id":"1234", "name":"prr-gg1-green-1234", "direction":"forward", "functions":"yes"},'<br />`
+{"dcc-id":"3467", "name":"prr-e8a-green-3467", "direction":"forward", "functions":"yes"},`<br />`
+{"dcc-id":"3477", "name":"prr-e8b-green-3477", "direction":"reverse", "functions":"no"},`<br />`
+{"dcc-id":"2865", "name":"prr-k4s-2865", "direction":"forward", "functions":"yes"}]}}}`<br />
+
+Response:
+Topic: `cmd/trains/node/throttle-1/res`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": {"function":5, "action":"on"}, "reported": {"function":5, "action":"on"}},`<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+
