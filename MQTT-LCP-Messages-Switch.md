@@ -1,4 +1,4 @@
-# MQTT-LCP Messages: Switch
+# MQTT-LCP Messages Switch
 ## Switch Message
 
 The "SWITCH" class of messages is generally used to control model railroad turnouts.  However, the message can also be applied to many type of binary, on/off, devices like lighting or animation.
