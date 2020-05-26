@@ -56,6 +56,10 @@ Stop the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "stop"}}}`<br />
 
+Restart the Fastclock"<br />
+Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "run"}}}`<br />
+
 Reset the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "reset"}}}`<br />
