@@ -1,4 +1,4 @@
-# MQTT-LCP Messages: Registry
+# MQTT-LCP Messages Registry
 ## Registry Messages
 
 ### Report Messages
