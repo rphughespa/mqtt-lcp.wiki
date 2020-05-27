@@ -4,9 +4,9 @@
 
 There are two basic types of messages in MQTT-LCP: "command" and "data".
 
-The "data" type messages are used to report information from one node to other nodes on the layout the state of "something". The data messages are intended to be one-to-many.  
+The "data" type messages are used to report information from one node to other nodes on the layout the concerning the state of "something". The data messages are intended to be one-to-many.  
 
-The "something" could be a signal: "signal 123 is now set to approach".  Or it could be a turnout: "turnout 123 has been closed". Or it could be a loco: "loco 123 is now at speed step 32".
+The "something" could be a signal: "signal 123 is now set to approach".  Or it could be a turnout: "turnout 123 has been closed". Or it could be a loco: "loco 123 has been released by throttle one".
 
 The "something" could also be a "ping" message proclaiming that the node is alive and running well. Or a "fastclock" message that nodes can consume to synchronize times across the layout.
 
@@ -19,6 +19,8 @@ Whether a "command" message is a request or response is indicated by the last te
 * "cmd/.../.../.../res" - command response
 
 > Response? Why do nodes need to send a response?<br />Please remember that MQTT is a distributed message system. The node making a request does not directly communicate with the node that will perform the operation.  All messaging is indirect via a broker computer.  Without a response mechanism, the requestor does not know if its request was even received let alone successfully carried out. 
+
+> MQTT does have a built in mechanism to ensure messages are delivered.  It is callEd Quality if Service (QOS).  It is a mechanism handled in the low level MQTT client library code.  Depending which client library you are using you may see different levels of support for QOS.  The lowest level of QOS, level 0 is fine to use for MQTT-LCP.
 
 Some common topic subscriptions ("node-one" is just an example node name):
 
@@ -41,7 +43,7 @@ In the context of MQTT-LCP, the term "NODE" refers to an instance of an applicat
 
 A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
 
-For example, let assume a given node represents a tower.  In my area there was a tower called "harris". So, I will configure this node to identify itself to the broker as "harris".  Also assume that I connectEd 8 servo switch machines via I2C to the computer running "harris" and I configure "harris" to manipulate these servos. One servo controls the turnout at track 5. Another servo controls the turnout at a steel mill. 
+For example, let assume a given node represents a tower.  In my area there was a tower called "harris". So, I will configure this node to identify itself to the broker as "harris".  Also assume that I connectEd 8 servo switch machines via I2C to the computer running "harris". Lastly, I configure "harris" to manipulate these servos. One servo controls the turnout at track 5. Another servo controls the turnout at a steel mill. 
 
 Message topics might look like this:
 
@@ -50,7 +52,7 @@ Message topics might look like this:
 
 ## Message Topics
 
-The MQTT message topics used in MQTT-LCP follow a simple, multi-level pattern suggested by [Amazon AWS MQTT whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf)
+The message topics used in MQTT-LCP follow a simple, multi-level pattern suggested by [Amazon AWS MQTT whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf)
 
 "msg-type/trains/topic-type/node/port/cmd-type"
 
