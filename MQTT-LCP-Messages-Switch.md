@@ -3,7 +3,7 @@
 
 The "SWITCH" class of messages is generally used to control model railroad turnouts.  However, the message can also be applied to many type of binary, on/off, devices like lighting or animation.
 
-A slight extension also allows the "SWITCH" message to be used in the control of turntables.
+A slight extension also allows the "SWITCH" message to be used for the control of turntables.
 
 To request that a layout item be changed, a "SWITCH' request message.  The action requested in noted in the "state" tag. The action is designated as "desired".  When the action request is processed a "SWITCH" response is returned.  The state of the response has both the "desired" and "reported" (before and after).
 
@@ -11,7 +11,7 @@ If an error is detected, the response should show "error" as the reported state 
 
 When addressing turntable movement requests, the state requested should contain a "track" entry and an "end" entry to designate "head" or "tail" alignment.
 
-When the request action has been completed, a "STATUS" dta tyep message should be published.  If the device being manipulated has attached sensors (microswitches on a solinoid or slom motion switch machine) and these sensors are monitored by an MQTT-LCP node, this node should publish the "SENSOR" message.  If that is not the case, the node that acted on the device should publish the "SENSOR" message.
+When the request action has been completed, a "STATUS" dta type message should be published.  If the device being manipulated has attached sensors (microswitches on a solinoid or slom motion switch machine) and these sensors are monitored by an MQTT-LCP node, this node should publish the "SENSOR" message.  If that is not the case, the node that acted on the device should publish the "SENSOR" message.
 
 Some Examples:
 
