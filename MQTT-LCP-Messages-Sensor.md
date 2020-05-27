@@ -64,7 +64,12 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 
 Nodes that publish sensor data message should also respond to command request for a report of the current state of the item in question.
 
+
 Request for a sensor report:<br />
-Topic: cmd/trains/sensor/harris/steel-mill-siding/req
-Body: {“sensor”
+Topic: `cmd/trains/sensor/harris-1/siding-north-east/req`<br />
+Body:`{"sensor": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": "report"}}}`<br />
+
+Response to a report request:<br />
+Topic: `cmd/trains/node/throttle1/res`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", `<br />`"state": {"desired": "report", "reported": "closed"}}}`<br />
 
