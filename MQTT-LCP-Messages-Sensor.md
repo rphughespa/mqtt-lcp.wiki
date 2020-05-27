@@ -54,11 +54,11 @@ In addition to reporting state of stationary components of the layout, the senso
 
 Command station loco acquired:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "1234", "state": {"reported": "acquired"}}}
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-dcc-bridge", "port-id": "1234", "state": {"reported": "acquired"}}}
 `<br /> 
 
-Command station loco speed:<br />
+Command station loco released:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "1234", "state": {"reported": "32"}, "metadata":{"type": "speedstep"}}}
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-dcc-bridge", "port-id": "1234", "state": {"reported": "released”}}}
 `<br /> 
 
