@@ -11,7 +11,7 @@ The MQTT-LCP protocol covers most, if not all, aspects of operating a model rail
 
 The nodes communicate via TCP (either WI-FI or wired Ethernet) using the MQTT messaging protocol. On the hardware interface side of the nodes, most will interact with other model railroad hardware via the I2C serial bus or the USB serial bus. 
 
-Some nodes will be specialized to interface with existing model railroad buses.  These nodes will "bridge" between the MQTT-LCP protocol and other protocols.  "Bridges" for DCC++, WiThrottle, LocoNet, and LCC are planned. With the exception of WiThrottle, the bridges will interface via USB connections to interface devices on the the other buses. 
+Some nodes will be specialized to interface with existing model railroad buses.  These nodes will "bridge" between the MQTT-LCP protocol and other protocols.  "Bridges" for DCC++, WiThrottle, LocoNet, and LCC are planned. With the exception of WiThrottle, the bridges will connect via USB connections to interface devices on the the other buses. 
 
 The messaging protocol described here is a based on an [Amazon AWS MQTT whitepaper](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf).
 
