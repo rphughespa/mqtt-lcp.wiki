@@ -6,7 +6,7 @@ One of the most important aspects of using computers to control a model railroad
 
 To answer these question many devices have been build that create electrical signals that represent the state of a part of the layout.  The MQTT-LCP sensor message is designed so we can translate these electrical signals into data that can be shared with nodes on the layout.
 
-The basic sensor message is very simple. It is a "dta" message that reports it data in the "state" tag of the body. The identity of the item being reported is encoded in the "node" and "port" tags.
+The basic sensor message is very simple. It is a "dta" message that reports it data in the "state" tag of the body. The identity of the item being reported is encoded in the "node" and "port" tags. It should always be published whenever some state has changed.
 
 Examples:
 
