@@ -9,11 +9,13 @@ When a node sends a request type command it expects a command response.  The req
 
 ### Session ID
 
-Two particular parts of the request body are very import in the request/response pair.  Fist, the request must contain a session id that requestor uses to match responses to outstanding request.  A requestor many have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnout in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
+Two particular parts of the request body are very import in the request/response pair.  First, the request body must contain a session id that requestor uses to match responses to outstanding request.  A requestor may have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnout in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
 
 ### Response-Topic
 
-The other important part of the request is the "response-topic".  It is used by the responder to properly "topic" its response.  It is recommended that the response topic be the in this form:
+The other important part of the request is the "response-topic".  It is used by the responder to properly "topic" its response.  Using a snail-mail, it is the return address.  The “from” in an email. 
+
+It is recommended that the response topic be the in this form:
 
 Topic: `cmd/trains/node/node-id'<br />
 
@@ -21,13 +23,13 @@ To receive the responses, the requesting node would subscribe to:
 
 Subscribe: `cmd/trains/node/node-id`<br>
 
-Therefore no matter what kind of request (track, cab,switch) was made by the requestor node, the responses could be received at one point in app. 
+Thereafter no matter what kind of request (track, cab,switch) was made by the requestor node, the responses could be received at one point in app. 
 
 ## Supervisor Commands
 
-With several computers running on the layout it is helpful to have a bit of automated control of the computers.  Especially with the Raspberry PI's and their clones.  It is important for these computers the be shutdown cleanly.  Unlike ESP32s and Arduinos, "Pulling the plug" on a PI is a bad idea.
+With several computers running on the layout it is helpful to have a bit of automated control of the computers.  Especially with the Raspberry PI's and their clones.  It is important for these computers the They be shutdown cleanly.  Unlike ESP32s and Arduinos, "Pulling the plug" on a PI is a bad idea.
 
-Therefore, there are two command a throttle can send to nodes: Shutdown, and Reboot:
+There are two control commands a throttle can send to nodes: Shutdown, and Reboot:
 
 ### Shutdown
 
@@ -45,9 +47,9 @@ Body: `{"command": {"version": "1.0", "timestamp": 1590520093, "session-id": "re
 
 ### Reboot
 
-If a layout has a dashboard node application running or a throttle that has a dashboard screen it would be possible to see that status of all node applications on the layout.  If a node application is not "pinging" the first response would probably reboot the computer that is hosting the node application in question. "When in doubt, reboot".
+If a layout has a dashboard node application running or a throttle that has a dashboard screen it would be possible to see that status of all nodes applications on the layout.  If a node application is not "pinging" the first response would probably reboot the computer that is hosting the node application in question. "When in doubt, reboot".
 
-To reboot a layout connected computer remotely via MQTT-LCP messaging, it of course must be running and have a supervisor application running.  This is the application mentioned above that shuts down the computer.  This supervisor application would should also respond to a reboot request and execute the system reboot command:
+To reboot a layout connected computer remotely via MQTT-LCP messaging, it of course must be running and have its supervisor application running.  This is the application mentioned above that shuts down the computer.  This supervisor application would should also respond to a reboot request and execute the system reboot command:
 
 On Linux:<br />`sudo shutdown -r now`<br />On Raspbian:<br />`sudo reboot`<br />
 
