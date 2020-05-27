@@ -62,3 +62,9 @@ Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-dcc-bridge", "port-id": "1234", "state": {"reported": "released”}, “metadata”:{“dcc-address”:”1234”, “name”:”prr-gg1-green-1234”}}}
 `<br /> 
 
+Nodes that publish sensor data message should also respond to command request for a report of the current state of the item in question.
+
+Request for a sensor report:<br />
+Topic: cmd/trains/sensor/harris/steel-mill-siding/req
+Body: {“sensor”
+
