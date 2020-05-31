@@ -13,6 +13,8 @@ When addressing turntable movement requests, the state requested should contain 
 
 When the request action has been completed, a "STATUS" dta type message should be published.  If the device being manipulated has attached sensors (microswitches on a solinoid or slom motion switch machine) and these sensors are monitored by an MQTT-LCP node, this node should publish the "SENSOR" message.  If that is not the case, the node that acted on the device should publish the "SENSOR" message.
 
+Some commands might take some time to complete. For example moving a turntable or a servo could take several seconds.  In these cases it is recommended that a “SENSOR” message with a “STATUS” of “inconsistent” be published before the start of the movement. That would be followed by the usual end of operation “SENSOR” message after the motion stops.
+
 Some Examples:
 
 Request a turnout be closed:<br />
