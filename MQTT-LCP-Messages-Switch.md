@@ -21,6 +21,10 @@ Request a turnout be closed:<br />
 Topic: `cmd/trains/switch/harris-1/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": "close"}}}`<br />
 
+If a long operation is anticipated, send an “inconsistent” message:<br />
+Topic: `dt/trains/sensor/harris-1/siding-north-east`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "harris-1", "port-id": "siding-north-east", `<br />`"state": {"reported": "inconsistent"}}}`<br />  
+
 Response to a close request:<br />
 Topic: `cmd/trains/node/throttle1/res`<br />
 Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", `<br />`"state": {"desired": "close", "reported": "closed"}}}`<br />
