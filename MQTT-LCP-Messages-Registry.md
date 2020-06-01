@@ -41,7 +41,7 @@ In addition to reporting data when requested, the registry also publishes out so
 
 The "FASTCLOCK" message is published to allow other nodes to synchronize their clocks, both realtime and fast time. The time data is contained within the metadata tag.  There is a "current" (real) time data area and a "fastclock" data area for the fast time. Additionally, the fast to real time data update ratio is published.
 
-Since the fastclock can be paused, the "state" tag reports whether the fast clock is running, "run", or stopped, "stopped".
+Since the fastclock can be paused, the "state" tag reports whether the fast clock is running, "run", or stopped, "paused".
 
 Example:
 
@@ -56,7 +56,7 @@ The fastclock can be stopped and reset (set to current time) via command request
 
 Stop the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "stop"}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "pause"}}}`<br />
 
 Restart the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
