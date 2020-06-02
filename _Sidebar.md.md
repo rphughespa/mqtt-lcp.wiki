@@ -12,5 +12,6 @@
 * [MQTT-LCP Samples](MQTT-LCP-Samples)
   * [Python Platform](MQTT-LCP-Samples-Python)
      * [MQTT-LCP Folder](MQTT-LCP-Samples-MQTT-LCP)
-       * [MQTT-SENSOR](MQTT-LCP-Samples-MQTT-SENSOR)
        * [MQTT-REGISTRY](MQTT-LCP-Samples-MQTT-REGISTRY)
+       * [MQTT-SENSOR](MQTT-LCP-Samples-MQTT-SENSOR)
+       * [MQTT_SHUTDOWN_ALL](MQTT-LCP_SAMPLES-MQTT-SHUTDOWN_ALL)
