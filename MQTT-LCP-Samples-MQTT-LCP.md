@@ -1,4 +1,4 @@
-# MQTT LCP Samples: MQTT-LCP
+# MQTT LCP Samples MQTT-LCP
 ## MQTT-LCP Folder
 
 The MQTT-LCP folders under Python contains several sample applications:
