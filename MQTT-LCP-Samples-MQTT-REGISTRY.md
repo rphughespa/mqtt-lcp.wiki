@@ -24,7 +24,11 @@ These data items are used to draw a panels that visually describe a layout. Each
 
 * **switches** : <br />A list of track turnouts and other switches.  Like the signals, each switch item in the response contains the name of the switch and the topics for manipulation and sensor.
 
-* warrants :<br />A  of warrants.  Each warrant describes the turnouts and blocks needed to be traversed to have a loco travels from one point on the layout to another.  Warrants are targeted to automated operation of the layout.
+* **warrants** :<br />A of warrants.  Each warrant describes the turnouts and blocks needed to be traversed to have a loco travels from one point on the layout to another.  Warrants are targeted to automated operation of the layout.
 
-* dashboard : collection of last ping times from nodes: who is up and running and who is not
+Although the report information is mostly static information, the various report will contain some dynamic data like the current state of the turnout or sensors at the time the report is requested.
+
+There is also a report generated that is completely dynamic, the dashboard.
+
+* **dashboard** : <br />A collection of last ping times from nodes: who is up and running and who is not
 
