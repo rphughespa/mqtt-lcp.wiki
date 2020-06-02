@@ -4,6 +4,8 @@
 
 The MQTT-REGISTRY is a mutl-facted applications.  Unlike the other more single-minded node applications, the MQTT-REGISTRY provides many services to the other nodes.  The MQTT-REGISTRY does not deal with hardware.  It only provides data services.
 
+### Reports
+
 As its core, the MQTT-REGISTRY can be considered a database server.  Unlike a SQL database server, the data requests are sent to MQTT-REGISTRY via MQTT-LCP messages and the responses are returned as JSON payload in MQTT-LCP messages.
 
 The command/request message to retrieve data is a "report" "desired" state request.  The metadata property "type" denoted which report is requested. 
@@ -26,9 +28,17 @@ These data items are used to draw a panels that visually describe a layout. Each
 
 * **warrants** :<br />A of warrants.  Each warrant describes the turnouts and blocks needed to be traversed to have a loco travels from one point on the layout to another.  Warrants are targeted to automated operation of the layout.
 
-Although the report information is mostly static information, the various report will contain some dynamic data like the current state of the turnout or sensors at the time the report is requested.
+Although the report information is mostly static information, some reports will contain dynamic data like the current state of the turnout or sensors at the time the report is requested.
 
-There is also a report generated that is completely dynamic, the dashboard.
+### DASHBOARD
 
-* **dashboard** : <br />A collection of last ping times from nodes: who is up and running and who is not
+There is also one report generated that using dynamic information, the dashboard.
+
+* **dashboard** : <br />A collection of last ping times from nodes: who is up and running and who is not. The dashboard report is intended to be used to monitor the health of the computers running on the MQTT-LCP network.  Periodically (every few seconds) each node application publishes a "PING" message.  The MQTT-REGISTRY subscribes to these messages.  It build a tables of who is reporting a "PING" and when the last "PING" was received.  If a "PING" has not been received in a certain period of time, the app is marked in error. The dashboard published periodically listing all nodes on the network and their "PING" status.   
+
+### Fastclock
+
+Another periodic publication is the Fastclock message
+
+* **fastclock** : <br />The fastclock message contains both the current date/time information but also a "fastclock" time and date.  The fastclock runs faster that real time by a specified ratio. Fasttime can be paused, reset to the current time, or resumed via command request messages.
 
