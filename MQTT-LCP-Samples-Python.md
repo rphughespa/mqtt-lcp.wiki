@@ -1,4 +1,4 @@
-# MQTT LCP Sample Applications: Python
+# MQTT LCP Sample Applications Python
 ## Python Platform
 
 The Python based applications are all rather similar.  
