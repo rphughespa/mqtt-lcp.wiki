@@ -8,8 +8,9 @@ The Python based applications are all rather similar.
 * The applicarion are multithreaded.  Each type of IO (MQTT, I2C, etc) runs on separate threads.
 * The main class is a derived from a stack of derived classes. The root class is "node_base"
 * The classes in the stack vary depending what IO needs to be done. Am example:
-MQTT-Sensor`<br />
-`    !-  NodeBaseI2c`<br />
-`        |-  NodeBaseMqtt`<br />
-`            |-  NodeBase`<br />
+  *  MQTT-Sensor<br />
+     *  NodeBaseI2c<br />
+        *  NodeBaseMqtt<br />
+           *  NodeBase<br />
+
 
