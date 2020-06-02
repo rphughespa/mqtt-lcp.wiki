@@ -11,5 +11,6 @@ MQTT-LCP
   * [Switch Messages](MQTT-LCP-Messages-Switch)
   * [Track Messages](MQTT-LCP-Messages-Track)
 * [MQTT-LCP Samples](MQTT-LCP-Sample-Applications)
-  * [Python Platform](MQTT-LCP-Sample-Applications:-Python)
-     * [MQTT-LCP Folder](MQTT-LCP-Sample-Applications:-MQTT-LCP)
+  * [Python Platform](MQTT-LCP-Sample-Applications-Python)
+     * [MQTT-LCP Folder](MQTT-LCP-Samples-MQTT-LCP)
+
