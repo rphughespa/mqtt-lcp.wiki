@@ -1,0 +1,129 @@
+# MQTT-LCP Messages
+
+## Message Types
+
+There are two basic types of messages in MQTT-LCP: "command" and "data".
+
+The "data" type messages are used to report information from one node to other nodes on the layout the concerning the state of "something". The data messages are intended to be one-to-many.  
+
+The "something" could be a signal: "signal 123 is now set to approach".  Or it could be a turnout: "turnout 123 has been closed". Or it could be a loco: "loco 123 has been released by throttle one".
+
+The "something" could also be a "ping" message proclaiming that the node is alive and running well. Or a "fastclock" message that nodes can consume to synchronize times across the layout.
+
+The other broad class of messages are "commands".  These messages are intended to be one-to-one type messages. One node requests another node perform an operation. "Set signal 123 to approach".  The subscribing node processes the command request and publishes a response. "Signal 123 has been set to approach". 
+
+> Since MQTT topics are being used to control message flow, the requesting node does not really know which actual node will respond to the command request. Any physical node could have subscribed to the topic in question.
+
+Whether a "command" message is a request or response is indicated by the last term of the topic: 
+* "cmd/.../.../.../req" - command request
+* "cmd/.../.../.../res" - command response
+
+> Response? Why do nodes need to send a response?<br />Please remember that MQTT is a distributed message system. The node making a request does not directly communicate with the node that will perform the operation.  All messaging is indirect via a broker computer.  Without a response mechanism, the requestor does not know if its request was even received let alone successfully carried out. 
+
+> MQTT does have a built in mechanism to ensure messages are delivered.  It is callEd Quality if Service (QOS).  It is a mechanism handled in the low level MQTT client library code.  Depending which client library you are using you may see different levels of support for QOS.  The lowest level of QOS, level 0 is fine to use for MQTT-LCP.
+
+Some common topic subscriptions ("node-one" is just an example node name):
+
+* cmd/trains/node/node-one/* - subscribe to all messages directly to node-one
+* cmd/trains/node/all/* - subscribes to messages directed in general to all nodes ("shutdown", etc)
+* cmd/trains/switch/node-one/+ - subscribe to all switch messages for node-one.
+* dta/trains/sensor/* - subscribe to all sensor messages
+* dta/trains/registry/+/fastclock - subscribe to fastclock messages
+
+
+## Nodes and Ports
+
+An MQTT-LCP network consists of physical computers connected to the TCP communications bus (WI-FI or wired Ethernet). One of these computers runs the MQTT broker software. The other computers run applications that do messaging with the broker and interface to model railroad hardware (signals, buttons, switch motors, etc).  These applications may be running singly on a small computer like a ESP32 or Raspberry PI Zero or may be multi-tasked with other applications on larger computers like a Raspberry PI 4 (or clones).
+
+In the context of MQTT-LCP, the term "NODE" refers to an instance of an application running on a computer connected to the TCP bus. One computer may host multiple "NODES".
+
+> Your client node must have a unique name among all client nodes connecting to your broker. A best practice is to limit the client name to 20 characters consisting of lowercase a-z, 0-9, and hyphen. 
+
+> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "mypi4.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications. 
+
+A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
+
+For example, let assume a given node represents a tower.  In my area there was a tower called "harris". So, I will configure this node to identify itself to the broker as "harris".  Also assume that I connectEd 8 servo switch machines via I2C to the computer running "harris". Lastly, I configure "harris" to manipulate these servos. One servo controls the turnout at track 5. Another servo controls the turnout at a steel mill. 
+
+Message topics might look like this:
+
+* "cmd/switch/harris/track-5/req"
+* "cmd/switch/harris/steel-mill/req"   
+
+## Message Topics
+
+The message topics used in MQTT-LCP follow a simple, multi-level pattern suggested by [Amazon AWS MQTT whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf)
+
+"msg-type/trains/topic-type/node/port/cmd-type"
+
+* msg-type: MQTT-LCP follows the pattern recommended in the AWS:
+  - "cmd": a message requesting an action or a response to a request for an action. (see command type)
+  - "dta": a message containing data that may be of interest to other MQTT-LCP nodes
+* "trains" : All MQTT-LCP topics have "trains" as their second level topic.
+* topic_type: The type of message:
+  - "node" - a message to a specific MQTT-LCP node application, used in "res" type messages
+  - "registry - fastclock and other messages of general interest to all nodes
+  - "ping" - a message published by all MQTT-LCP node periodically
+  - "sensor" - a message published containing data from a sensor
+  - "track" - a message published to control track power
+  - "cab" - a message published to control a loco direction/speed/functions
+  - “signal” - set a signal to specific aspect 
+  - "switch" - a message to control a binary device like a turnout or a light bulb
+
+> Why "switch" and not "turnout"?<br />Many model railroad bus system use the term "turnout" to represent the motor that changes the state of a track turnout. The associated commands are often "throw" and "close".  This metafore is twisted a bit to control other devices like lights or animation controlled by stationary DCC decoders.  So instead of turning a light "on/off", they use the turnout commands "throw/close".<br />
+MQTT-LCP take a more generic case of "switch" representing anything that has a binary state.  "Open/close", "throw/close", "open/close" can be all used within a switch request/response. Turnouts commands can be "throw" and "close" while light bulbs can be "on" and "off".  Whatever makes sense in a particular context.       
+
+* node: The MQTT client name.
+* port: The device port on the node being referenced
+* cmd-type: only used on "cmd" type messages.  Indicates type of command:
+  - "req": request for an action to be taken. "throw a turnout"
+  - "res": response to an action request. "turnout was thrown" or "Opps, could not throw turnout"
+  
+## Message Body
+
+Message topics are used to control the routing of the messages.  They are similar to the address on a snail-mail envelop on the "to:" on an email.  The MQTT-LCP message body contains the contents of the message.
+
+MQTT-LCP uses a JSON formatted message body.  Each message body's JSON conforms to a format suggested by the [Amazon AWS Whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf) 
+
+There are some common elements in all the MQTT-LCP JSON message bodies:
+
+* root-element : Type of message ("sensor", "ping", "switch", etc)
+* "version" : version number of MQTT-LCP JSON format
+* "timestamp" : time message was sent in seconds since the epoch (real time, not fastclock)
+* "session-id" : a unique identifier for the message. 
+> Exception: The session-id in a response must match the session-id of the corresponding request message
+* "node-id" : The MQTT client-id of the sending node
+* "port-id" : The port on the receiving node that the message is to be applied.
+* "state" : The state being requested to be changed or the current state being reported.
+* "metadata" : Optional. Varies by message type.
+
+Each message type is documented separately. 
+
+Here are some example MQTT-LCP message bodies with their associates message topics:<br />
+
+Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
+Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
+"node-id": "mqtt-registry", "state": {"reported": "run"}, 
+"metadata": {
+"current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8}, "fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}
+`<br />
+
+Topic: `dt/trains/ping/mqtt-broker-supervisor`<br />
+Body: `{"ping": {"version": "1.0", "timestamp": 1590338760, "session-id": "dt:1590338760", "node-id": "mqtt-broker-supervisor", "state": {"reported": "ping"}}}
+`<br />
+
+Topic: `dt/trains/sensor/mqtt-rfid2/track-0`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track-0", "state": {"reported": "0078592d5c50"}, "metadata": {"type": "rfid"}}}
+`<br />
+
+Topic: `cmd/trains/switch/harris-1/siding-north-east/req`<br />
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle1/res", "state": {"desired": "close"}}}`<br />
+
+Topic: `cmd/trains/node/throttle1/res`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"desired": "close", "reported": "closed"}}}`<br />
+
+Topic: `dt/trains/sensor/harris-1/siding-north-east`<br />
+Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"reported": "closed"}}}`<br />
+
+
+
