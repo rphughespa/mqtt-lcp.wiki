@@ -10,7 +10,7 @@ MQTT-LCP
   * [Signal Messages](MQTT-LCP-Messages-Signal)
   * [Switch Messages](MQTT-LCP-Messages-Switch)
   * [Track Messages](MQTT-LCP-Messages-Track)
-* [MQTT-LCP Samples](MQTT-LCP-Sample-Applications)
-  * [Python Platform](MQTT-LCP-Sample-Applications-Python)
+* [MQTT-LCP Samples](MQTT-LCP-Samples)
+  * [Python Platform](MQTT-LCP-Samples-Python)
      * [MQTT-LCP Folder](MQTT-LCP-Samples-MQTT-LCP)
 
