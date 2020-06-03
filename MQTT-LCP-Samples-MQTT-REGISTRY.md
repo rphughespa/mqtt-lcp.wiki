@@ -41,5 +41,15 @@ Another periodic publication is the Fastclock message
 
 * **fastclock** : <br />The fastclock message contains both the current date/time information but also a "fastclock" time and date.  The fastclock runs faster that real time by a specified ratio. Fasttime can be paused, reset to the current time, or resumed via standard command request messages.
 
+### Monitoring
+
+In order to to produce report that have real time data, the MQTT-REGISTRY subscribes to various messages:
+
+* **PING** : <br /> Every node application publishes a "PING" message on periodically.  The frequency of the "PING"s is configuable on a per node basis.  "PING"s are used to produce the "DASHBOARD" report.
+
+* **SENSOR** : <br /> Sensor message note the change of state of items on the layout. MQTT-REGISTRY uses thsi information to enhance the "TURNOUT", "SENSOR" and "SIGNALS" report.
+
+* **INVENTORY** : <br />
+
 
 
