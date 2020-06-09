@@ -1,7 +1,7 @@
 # MQTT-LCP Samples MQTT-SUPERVISOR
 ## MQTT-SUPERVISOR
 
-The MQTT-SUPERVISOR is a special purpose node application.  It should be install and run on all node computers that run a "real" operating system (not Arduino or ESP32).
+The MQTT-SUPERVISOR is a special purpose node application.  It should be installed and run on all node computers that run a "real" operating system (not Arduino or ESP32).
 
 The MQTT-SUPERVISOR responds to two messages: SHUTDOWN and REBOOT.  When a SHUTDOWN message is received, the MQTT-SUPERVISOR node app execute the operating system shutdown command: "sudo halt", "sudo shutdwon -h now", etc.
 
