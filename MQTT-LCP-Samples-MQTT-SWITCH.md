@@ -28,16 +28,16 @@ If a device can have it state changed quickly, then a single data message is pub
 ### Message Sequences
 
 #### Simple, quick reacting switch:
-* > > > Command request
+* ---> Command request
 * ... Move switch
-* < < < Command response
-* < < < Data reported, final
+* <--- Command response
+* <--- Data reported, final
 
 #### Slow device
-* > > > Command request
-* < < < Data reported, inconsistent
+* ---> Command request
+* <--- Data reported, inconsistent
 * ... Start switch movement
 * ... Motion finished
-* < < < Command response
-* < < < Data reported, final
+* <--- Command response
+* <--- Data reported, final
 
