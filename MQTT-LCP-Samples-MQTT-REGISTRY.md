@@ -49,7 +49,7 @@ In order to to produce report that have real time data, the MQTT-REGISTRY subscr
 
 * **SENSOR** : <br /> Sensor message note the change of state of items on the layout. MQTT-REGISTRY uses thsi information to enhance the "TURNOUT", "SENSOR" and "SIGNALS" report.
 
-* **INVENTORY** : <br />
+* **INVENTORY** : <br /> When the MQTT-REGISTRY application first receives a "PING" from an node application the registry application will publish an "INVENTORY" message directed to the newly recognized node application. In response to the "INVENTORY" request, the node application responds with an inventory list of the sensors, switches it manages. 
 
 
 
