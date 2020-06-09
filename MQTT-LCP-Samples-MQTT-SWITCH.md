@@ -3,10 +3,9 @@
 
 The MQTT-SWITCH application is the interface to hardware devices that have simple binary states.  On/off. open/close, throw/close.
 
-
-
 How a state request actually acts on a given switch should be configurable.  For example, a "throw" request may move one servo clockwise, while another needs to move counter-clockwise.
 
+### Command: Request / Response Messages
 The messaging to the MQTT-SWITCH application should be standard command request/response pairs.
 
 The new state of the device being requested is noted in the "desired" tag in the request message.  The resultant state is noted in the "reported" tag in the response message.
@@ -19,4 +18,24 @@ The MQTT-SWITCH application considers the "desired" state of "open", "on", and "
 * on : on
 * off : off
 * throw : thrown
+
+### Data Messages
+
+In addition to processing command message pairs, the MQTT-SWITCH application also publishes out data ("dta/...") messages.  The may be one or two data messages published per command pair messages processed.
+
+If a device can have it state changed quickly, then a single data message is published indicating the same "reported" value as contained in the response message. But, if the state of the device take a while to change, a stall motor or servo attached to a turnout, then another data message is needed. This second data message will report "inconsistent" as the state of the switch.  This message is sent BEFORE the slow operation starts.  Whne the operation is finished, the the standard data message is send.
+ 
+### Message Sequences
+
+#### Simple, quick reacting switch:
+* >>> Command request
+* <<< Command response
+* <<< Data reported, final
+
+#### Slow device
+* >>> Command request
+* <<< Data reported, inconsistent
+* ... motion finished
+* <<< Command reponse
+* <<< Data reported, final
 
