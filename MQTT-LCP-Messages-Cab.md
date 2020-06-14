@@ -39,7 +39,7 @@ When a loco is acquired it assumed:
 To move an acquired loco, the throttle sends:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"speed":12, "direction":"forward"}}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
 Response:<br />
@@ -51,7 +51,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:15
 Loco function can be activated by the throttle sending:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"function":5, "action":"on"}}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
 Response:<br />
@@ -66,7 +66,7 @@ Consists are acquired by a simple extension of the single loco acquire.  Just in
 > Any loco that should not have functions applied to it should be marked as "no" in the function section of the consist list.
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": "acquire"}, `<br />`"metadata":{"dcc-id":"1234", "name":"prr-gg1-green-1234", "consist":[`<br />`{"dcc-id":"1234", "name":"prr-gg1-green-1234", "direction":"forward", "functions":"yes"},`<br />`
 {"dcc-id":"3467", "name":"prr-e8a-green-3467", "direction":"forward", "functions":"yes"},`<br />`
 {"dcc-id":"3477", "name":"prr-e8b-green-3477", "direction":"reverse", "functions":"no"},`<br />`
