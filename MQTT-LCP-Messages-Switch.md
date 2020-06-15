@@ -7,6 +7,14 @@ A slight extension also allows the "SWITCH" message to be used for the control o
 
 To request that a layout item be changed, a "SWITCH' request message.  The action requested in noted in the "state" tag. The action is designated as "desired".  When the action request is processed a "SWITCH" response is returned.  The state of the response has both the "desired" and "reported" (before and after).
 
+Although the "SWITCH" requests are usually used to operate a turnout they can also be used to manipulate other binary type devices like light bulbs.  To that end, the "desired" state can consist of a number of synonym pairs:
+
+* open / close
+* throw / close
+* on / off
+* activate / deactivate
+* 1 / 0
+
 If an error is detected, the response should show "error" as the reported state and a metadata tag call "message" should contain the explanation of the error. 
 
 When addressing turntable movement requests, the state requested should contain a "track" entry and an "end" entry to designate "head" or "tail" alignment.
