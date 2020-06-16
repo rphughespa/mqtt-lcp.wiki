@@ -7,7 +7,7 @@ The throttles themself could be a native MQTT-LCP nodes or they could be physica
 
 Since we have processing happening at both the throttle end and at the command center end, the CAB messages are rather simple.  Basically, a throttle "acquires" one or more locos. Then the throttle sends command to move the loco(s) forward or backwards at a certain speed step.  Optionally, the loco(s) can be commanded to execute one or more of its build-in functions.
 
-Older throttle devices only could control on trains(consist) at a time.  However, newer throttle devices can control server sets of locos at the same time.  For the sake of sanity, lets separate the messaging for the throttle from the messaging to control locos.
+Older throttle devices only could control one train(consist) at a time.  However, newer throttle devices can control server sets of locos at the same time.  For the sake of sanity, lets separate the messaging for the throttle from the messaging to control locos.
 
 A physical throttle device will be identified via the "node-id" property in the messages it sends.  Each group of locos controlled as a single entity will be called a cab.  Each cab will be identified in the messaging via the "port-id" property. Each cab can control a single loco or a consist of locos.  In th case of a consist, the "port-id" would be the id of the lead loco. A single physical throttle device can have many cabs but each must have a unique "port-id".
 
