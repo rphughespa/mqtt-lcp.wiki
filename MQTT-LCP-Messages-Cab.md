@@ -7,9 +7,9 @@ The throttles themself could be a native MQTT-LCP nodes or they could be physica
 
 Since we have processing happening at both the throttle end and at the command center end, the CAB messages are rather simple.  Basically, a throttle "acquires" one or more locos. Then the throttle sends command to move the loco(s) forward or backwards at a certain speed step.  Optionally, the loco(s) can be commanded to execute one or more of its build-in functions.
 
-Older throttle devices only could control one train(consist) at a time.  However, newer throttle devices can control server sets of locos at the same time.  For the sake of sanity, lets separate the messaging for the throttle from the messaging to control locos.
+Older throttle devices only could control one train(consist) at a time.  However, newer throttle devices can control server sets of locos at the same time.  For the sake of sanity, lets separate the messaging for the throttle device from the messaging to control locos.
 
-A physical throttle device will be identified via the "node-id" property in the messages it sends.  Each group of locos controlled as a single entity will be called a cab.  Each cab will be identified in the messaging via the "port-id" property. Each cab can control a single loco or a consist of locos.  In th case of a consist, the "port-id" would be the id of the lead loco. A single physical throttle device can have many cabs but each must have a unique "port-id".
+A physical throttle device will be identified via the "node-id" property in the messages it sends.  Each group of locos controlled as a single entity will be called a cab.  Each cab will be identified in the messaging via the "port-id" property. Each cab can control a single loco or a consist of locos.  In the case of a consist, the "port-id" would be the id of the lead loco. A single physical throttle device can have many cabs but each must have a unique "port-id".
 
 > Please note the lack of commands to activate dcc stationary decoders to throw/close turnouts.  If a command station is to control stationary decoders the dcc bridge node connected to the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node would be controlled by the same type of messaging.      
 
@@ -23,7 +23,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 
 Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "throttle", `<br />`"state": {"desired": "connect", "reported": "disconnected"},`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "throttle", `<br />`"state": {"desired": "connect", "reported": "connected"},`<br />
 
 Sensor:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/throttle`<br />
@@ -61,11 +61,14 @@ To move an acquired loco, the throttle sends:
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234/req`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"speed":12, "direction":"forward"}}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"speed":12, "direction":"forward"}}, `<br />`"metadata":{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
 Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": {"speed":12, "direction":"forward"}, "reported": {"speed":12, "direction":"forward"}},`<br />"metadata":{"dcc-id":"1234", "name":"prr-gg1-green-1234"}}}`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": {"speed":12, "direction":"forward"}, "reported": {"speed":12, "direction":"forward"}},`<br />`"metadata":{"dcc-id":"1234", "name":"prr-gg1-green-1234"}}}`<br />
+
+* stop: speed = 0
+* emergency stop: speed = -1
 
 ## Loco Functions
 
