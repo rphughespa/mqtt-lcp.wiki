@@ -26,9 +26,9 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:
 
 Request to report command station status:<br />
 Topic: `cmd/trains/sensor/mqtt-dcc-bridge/track/req`<br />
-Body:`{"sensor”: {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "track", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": "report”}}}`<br />
+Body:`{"sensor”: {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "track", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": "report”}, "metadata":{"type":"power"}}}`<br />
 
 Response to Report request:<br />
 Topic: `cmd/trains/node/throttle1/res`<br />
-Body: `{"sensor”: {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "track", `<br />`"state": {"desired": "report, "reported": "report}, `<br />`"metadata":{“power":”on”}}}`<br />
+Body: `{"sensor”: {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "track", `<br />`"state": {"desired": "report, "reported": "report}, `<br />`"metadata":{“power":”on”}, "metadata":{"type":"power"}}}`<br />
 
