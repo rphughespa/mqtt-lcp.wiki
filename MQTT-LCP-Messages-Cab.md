@@ -7,11 +7,32 @@ The throttles themself could be a native MQTT-LCP nodes or they could be physica
 
 Since we have processing happening at both the throttle end and at the command center end, the CAB messages are rather simple.  Basically, a throttle "acquires" one or more locos. Then the throttle sends command to move the loco(s) forward or backwards at a certain speed step.  Optionally, the loco(s) can be commanded to execute one or more of its build-in functions.
 
+Older throttle devices only could control on trains(consist) at a time.  However, newer throttle devices can control server sets of locos at the same time.  For the sake of sanity, lets separate the messaging for the throttle from the messaging to control locos.
+
+A physical throttle device will be identified via the "node-id" property in the messages it sends.  Each group of locos controlled as a single entity will be called a cab.  Each cab will be identified in the messaging via the "port-id" property. Each cab can control a single loco or a consist of locos.  In th case of a consist, the "port-id" would be the id of the lead loco. A single physical throttle device can have many cabs but each must have a unique "port-id".
+
 > Please note the lack of commands to activate dcc stationary decoders to throw/close turnouts.  If a command station is to control stationary decoders the dcc bridge node connected to the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node would be controlled by the same type of messaging.      
+
+## Connect / Disconnect Throttle Device
+
+Each throttle device must connect to the command station node.  Once connected they can manipulate locos:
+
+Request:<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "throttle", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": "connect"}, `<br />
+
+Response:<br />
+Topic: `cmd/trains/node/throttle-1/res`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "throttle", `<br />`"state": {"desired": "connect", "reported": "disconnected"},`<br />
+
+Sensor:<br />
+Topic: `dt/trains/sensor/mqtt-dcc-bridge/throttle`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344155", "node-id": "mqtt-dcc-bridge", "port-id": "throttle", `<br />`"state": {"reported": "connected"}, `<br />
+
 
 ## Acquire / Release Locos
 
-To acquire, reserve, a loco for its use, the throttle node will send a request to the command center bridge app:
+Once connected, a throttle may acquire (reserve), a loco for its use. Each "ACQUIRE" represents a new logical "CAB". The throttle node will send a request to the command center bridge app:
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234/req`<br />
@@ -21,7 +42,7 @@ Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": "acquire", "reported": "acquired"},`<br />`"metadata":{"dcc-address":"1234", "name":"prr-gg1-green-1234"}}}`<br />
 
-> The "port" used for a loco can be either its dcc address, "1234" or its name in the roster, "prr-gg1-green-1234".  Using loco names in MQTT topics mandates they conform to MQTT naming rules (lowercase a-z, 0-9, and hyphen). Both the dcc address and roster name should appear in the metatdata
+> The "port" used for a loco can be either its dcc address, "1234" or its name in the roster, "prr-gg1-green-1234".  Using loco names in MQTT topics mandates they conform to MQTT naming rules (lowercase a-z, 0-9, and hyphen). Both the dcc address and roster name should appear in the metadata
 
 Sensor:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
