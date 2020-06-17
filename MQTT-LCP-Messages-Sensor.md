@@ -47,8 +47,7 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 
 Command station track power:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/track`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track", "state": {"reported": "off"}, "metadata":{"type": "power"}}}
-`<br /> 
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track", "state": {"reported": {"power":"off"}}`<br /> 
 
 In addition to reporting state of stationary components of the layout, the sensor message can be used to report the state of locos.
 
