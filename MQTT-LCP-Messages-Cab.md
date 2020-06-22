@@ -48,7 +48,10 @@ Sensor:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344155", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"reported": "acquired"}, `<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234", "throttle":"throttle-1"}}}`<br />
 
-> A SENSOR message is only published when a loco(s) is acquired and released.  It not published on other cab requests.
+What if the loco is already in use?<br />The command stations will report a state of "busy" if the loco (or any loco ins a consist list) is currently is use by another throttle. At that point the requesting throttle has three options
+*  Accept that the loco is busy and choose another loco to control.
+*  "STEAL" : Request that command station pass control of the loco from its exiting throttle to the requesting throttle. 
+*  "SHARE" : Request the the command station allows both the existing throttle and the requesting throttle both control the loco at the same time. 
 
 ## Move a Loco
 
