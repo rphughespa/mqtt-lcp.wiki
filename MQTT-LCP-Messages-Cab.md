@@ -48,10 +48,14 @@ Sensor:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344155", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"reported": "acquired"}, `<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234", "throttle":"throttle-1"}}}`<br />
 
-What if the loco is already in use?<br />The command stations will report a state of "busy" if the loco (or any loco ins a consist list) is currently is use by another throttle. At that point the requesting throttle has three options
+What if the loco is already in use?
+
+The command stations will report a state of "busy" if the loco (or any loco in a consist list) is currently is use by another throttle. At that point the requesting throttle has three options
 *  Accept that the loco is busy and choose another loco to control.
 *  "STEAL" : Request that command station pass control of the loco from its exiting throttle to the requesting throttle. 
 *  "SHARE" : Request the the command station allows both the existing throttle and the requesting throttle both control the loco at the same time. 
+
+> "STEAL" and "SHARE"?<br /><br />It seems that different systems deal with "busy" locos in different ways. Some systems implement a "STEAL" operation that moves control of a busy loco from one throttle to a second throttle.  Other systems also do a "STEAL" operation that in practice is implemented as two throttles sharing access to the same loco.<br /><br />For MQTT-LCP messaging purposes, "STEAL" and "SHARE" are defined as separate operations.  It is up to the throttles and command stations to decide whether and how either or both "STEAL" / "SHARE" are implemented.
 
 ## Move a Loco
 
