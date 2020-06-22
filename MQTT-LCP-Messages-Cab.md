@@ -11,7 +11,7 @@ Older throttle devices only could control one train(consist) at a time.  However
 
 A physical throttle device will be identified via the "node-id" property in the messages it sends.  Each group of locos controlled as a single entity will be called a cab.  Each cab will be identified in the messaging via the "port-id" property. Each cab can control a single loco or a consist of locos.  In the case of a consist, the "port-id" would be the id of the lead loco. A single physical throttle device can have many cabs but each must have a unique "port-id".
 
-> Please note the lack of commands to activate dcc stationary decoders to throw/close turnouts.  If a command station is to control stationary decoders the dcc bridge node connected to the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node would be controlled by the same type of messaging.      
+> Please note the lack of CAB commands to activate dcc stationary decoders that throw/close turnouts.  If a command station is to control stationary decoders the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node would be controlled by the same type of messaging.      
 
 ## Connect / Disconnect Throttle Device
 
