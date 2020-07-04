@@ -1,63 +1,53 @@
 # MQTT-LCP Samples MQTT-DCC-BRIDGE
 ## MQTT-DCC-BRIDGE
 
-The MQTT-DCC-BRIDGE application is the interface to a dcc command station running the DCC++ base station program. 
+The MQTT-DCC-BRIDGE application is the interface to a DCC command station running the DCC++ base station program. The node translate MQTT messages into commands for the DCC++ command station.
+
+
+MQTT-DCC_BRIDGE supports:
+
+*  Control track power
+*  Multiple throttle connections
+*  Each throttle can control multiple sets (CABs) of locos
+*  Single locos or consists
+*  STEAL and SHARE locos
+*  Loco functions 0-28 supported
+*  Control dcc accessory decoders
 
 ### MQTT Messaging
 
 On the MQTT side of the node, three classes of messages are processed:
 
-*  TRACK messsages
+*  TRACK messages
 *  SWITCH Messages
 *  CAB messages
 
 #### TRACK Messages
 
-The TRACK messages are used to control power to the track.  The power can be turned on or off via messaging.  The current state of the power can be reported via message request.
+The TRACK messages are used to control power to the track.  The power can be turned on or off via messaging.  The current state of the power can be reported via request/response message pairs.
 
 ### SWITCH Messages
 
-Switch devices connected to accessory dcc decoders.  Standard MQTT-LCP SWITCH messaging is applied to move the switch on/off, open/close, throw/close.
+Switch message allow devices connected to accessory dcc decoders to be manipulated.  Standard MQTT-LCP SWITCH messaging is utilized to move switches on/off, open/close, throw/close.
 
 ### CAB Messages
 
-The heart of the node involes controlling locos on the track.  Various CAB messages are used in these processes.
+The heart of the node involves controlling locos on the track.  Various CAB messages are used in these processes.
 
-How a state request actually acts on a given switch should be configurable.  For example, a "throw" request may move one servo clockwise, while another needs to move counter-clockwise.
+A throttle must first connect to the node via a CONNECT message.  Once connected, the throttle can establish one or more CABS.  
 
-### Command: Request / Response Messages
-The messaging to the MQTT-SWITCH application should be standard command request/response pairs.
+A CAB is a single loco or a group of locos (consist) that are manipulated together. CAB are established via an ACQUIRE request.  If the locos being requested are not currently in use by another CAB, the acquire is granted.  If any of the locos are not available, a BUSY response will be returned.  Throttles can respond to BUSY response with either a STEAL of the locos or a SHARE.
 
-The new state of the device being requested is noted in the "desired" tag in the request message.  The resultant state is noted in the "reported" tag in the response message.
+A STEAL request removes control of the locos from the current owning throttle and places them under control of the new throttle.
 
-The MQTT-SWITCH application considers the "desired" state of "open", "on", and "throw" as synonyms.  "Close", "off" are also synonyms. However, the "reported" state should match the "desired" state:
+A SHARE request allows more than one throttle to manipulate and or monitor the same locos.
 
-* _Desired_ : _Reported_
-* open : opened
-* close : closed
-* on : on
-* off : off
-* throw : thrown
+When either a STEAL or SHARE request is executed the original owning throttle is notified of the change.
 
-### Data Messages
+CAB messages are also used to move locos.  A movement request set the speed and direction of the loco.  Speed may be 0-128.  A speed of -1 is an emergency stop.  Movement can be FORWARD or REVERSE.
 
-In addition to processing command message pairs, the MQTT-SWITCH application also publishes out data ("dta/...") messages.  There may be one or two data messages published per command pair messages processed.
+Cab messages are also used to turn loco functions (0-28) on or off.
 
-If a device can have it state changed quickly, then a single data message is published indicating the same "reported" value as contained in the response message. But, if the state of the device take a while to change, a stall motor or servo attached to a turnout, then another data message is needed. This second data message will report "inconsistent" as the state of the switch.  This message is sent BEFORE the slow operation starts.  When the operation is finished, the the standard data message is send.
- 
-### Message Sequences
 
-#### Simple, quick reacting switch:
-* ---> Command request
-* ... Move switch
-* <--- Command response
-* <--- Data reported, final
 
-#### Slow device
-* ---> Command request
-* <--- Data reported, inconsistent
-* ... Start switch movement
-* ... Motion finished
-* <--- Command response
-* <--- Data reported, final
 
