@@ -37,7 +37,7 @@ The heart of the node involves controlling locos on the track.  Various CAB mess
 
 A throttle must first connect to the node via a CONNECT message.  Once connected, the throttle can establish one or more CABS.  
 
-A CAB is a single loco or a group of locos (consist) that are manipulated together. CAB are established via an ACQUIRE request.  If the locos being requested are not currently in use by another CAB, the acquire is granted.  If any of the locos are not available, a BUSY response will be returned.  Throttles can respond to BUSY response with either a STEAL of the locos or a SHARE.
+A CAB is a single loco or a group of locos (consist) that are manipulated together. CABs are established via an ACQUIRE request.  If the locos being requested are not currently in use by another CAB, the acquire is granted.  If any of the locos are not available, a BUSY response will be returned.  Throttles can respond to BUSY response with either a STEAL of the locos or a SHARE.
 
 A STEAL request removes control of the locos from the current owning throttle and places them under control of the new throttle.
 
