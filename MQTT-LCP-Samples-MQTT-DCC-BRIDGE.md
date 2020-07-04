@@ -3,6 +3,7 @@
 
 The MQTT-DCC-BRIDGE application is the interface to a DCC command station running the DCC++ base station program. The node translate MQTT messages into commands for the DCC++ command station.
 
+[[https://github.com/rphughespa/mqtt-lcp/blob/master/images/mqtt-dcc-bridge.png|alt=mqtt-dcc-bridge]]
 
 MQTT-DCC_BRIDGE supports:
 
