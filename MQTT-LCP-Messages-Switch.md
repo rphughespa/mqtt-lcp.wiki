@@ -49,6 +49,6 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:
 
 Rotate the head of a turntable to track 12:<br />
 Topic: `cmd/trains/switch/harris-1/roundhouse/req`<br />
-Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "roundhouse", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": {"track":"12", "head":"head"}}}}`<br /> 
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "roundhouse", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": "rotate"}, "metadata": {"track":"12", "end":"head"}}}`<br /> 
 
 
