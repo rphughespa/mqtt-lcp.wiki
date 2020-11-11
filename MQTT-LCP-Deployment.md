@@ -2,7 +2,15 @@
 
 ## MQTT Computers
 
-There are several different type of computers used in this MQTT LCP deployment.  The bulk of the computers involved are Raspberry PI 4 computers.  Using a single primary device simplifies management of the layout.  Why PI4?  It is cheap and extremely well supported both in the software it can run but also in accessory hardware available.
+There are several different type of computers used in this MQTT LCP deployment.  The bulk of the computers involved are Raspberry PI 4 computers.  Using a single primary device simplifies management of the layout.  
+
+Why PI4?  
+* It is cheap 
+* Extremely well supported both in the software it can run but also in accessory hardware available
+* Supports 1GB wired Ethernet
+* Supports multiple i2c buses
+* Supports several USB connections
+
 
 The MQTT LCP deployment described here is made up of 6 different type of PI4's:
 
