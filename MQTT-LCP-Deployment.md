@@ -6,6 +6,7 @@ There are several different type of computers used in this MQTT LCP deployment. 
 
 Why PI4?  
 * It is cheap 
+* It is relatively powerful.  It can run several application at the same time.
 * Extremely well supported both in the software it can run but also in accessory hardware available
 * Supports 1GB wired Ethernet
 * Supports multiple i2c buses
