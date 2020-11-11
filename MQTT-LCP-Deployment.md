@@ -12,12 +12,26 @@ Why PI4?
 * Supports several USB connections
 
 
-The MQTT LCP deployment described here is made up of 6 different type of PI4's:
+The MQTT LCP deployment described here is made up of 6 different uses of PI4's:
 
-* MQTT Throttle : A PI4 with a PI 7" touch screen running an throttle application node that communicates to the DCC command station using MQTT LCP messaging.  
+* MQTT LCP Throttle : A PI4 with a PI 7" touch screen running a throttle application node that communicates to the DCC command station using MQTT LCP messaging.  
 * MQTT LCP Broker : A PI4 running two different software applications:
-* * Mosquitto : An freeware MQTT broker.
-* * Mqtt DCC Command : An application node that received it comand svia MQTT LCP messaging.  The node translated those commands into one of two different backends that drive DCC out to the track:
-* * * DCC++ Backend : Interface via USB to an Arduino running DCC++ software.
-* * * WiThrottle Backend : Makes WiThrottle client connection to a WiThrottle server that drives the DCC out to the track.  One client connection is made to the WiThrottle server for each throttle connection made to the MQQT DCC Command node.   
+* * Mosquitto - An freeware MQTT broker.
+* * MQTT Regsitry - A central data storage/distribution application node.  Persists data and distributes data to other nodes.
+* MQTT  LCP Command Station : A PI4 that provides Command Station functionality
+* * Mqtt DCC Command - An application node that receives throttle commands via MQTT LCP messaging.  The node translates those commands into one needed by two different backends that drive DCC out to the track:
+* * * DCC++ Backend - Interface via USB to an Arduino running DCC++ software.
+* * * WiThrottle Backend - Makes WiThrottle client connection to a WiThrottle server that in trun drives DCC out to the track.  One client connection is made to the WiThrottle server for each throttle connection made to the MQT DCC Command node.  
+* MQTT LCP Tower : Controls various track side devices.  A layout will generally have mode than one Tower computer in its deployment.
+* * MQTT Servo - Application node that controls I2C connected servers for turnouts
+* * MQTT Switch - Application node that controls switch motors via 5v IO logic.
+* * MQTT Sensor - Application node that responds to various 5v IO sensors.
+* * MQTT Signal - Application node that control signal light via 5v IO logic.
+* * MQTT Railcom - Application node that responds to Railcom messages received via USB interface.
+* * MQTT Dispatcher - Application that supports train movement control via warrants.
+* MQTT LCP Bridge - Bridges MQTT LCP to other model railroad protocols
+* * MQTT LCC Bridge - Converts simple LCC switch and sensor messages to/from MQTT LCP 
+* * MQTT Loconet Bridge - Converts simple Loconet switch and sensor messages to/from MQTT LCP 
+* * MQTT Withrottle Server - Allows WiThrottle clients WIFI throttles to connect and converts WiTHrottle messages to/from MQTT LCP messages.
+
 
