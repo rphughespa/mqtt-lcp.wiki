@@ -6,12 +6,13 @@
 This repository contains information and code that can be used to control various parts of a model railroad layout using MQTT messaging. It is proposed that off-the-shelf small single board computers (SBC) and micro-controllers be used as communication nodes on a layout. These various computers provide the communication "plumbing" between various existing model railroad hardware devices.
 
 
-[[https://github.com/rphughespa/mqtt-lcp/blob/master/images/mqtt-lcp.png|alt=mqtt-lcp]]
+[[https://github.com/rphughespa/mqtt-lcp/blob/master/images/mqtt-lcp-deployment.png|alt=mqtt-lcp-deployment]]
+
 The MQTT-LCP protocol covers most, if not all, aspects of operating a model railroad using computers: controlling locos, operating turnouts and turntables, setting signals, and reading sensors. MQTT-LCP is arguably a very complete model railroad bus protocol.
 
-The nodes communicate via TCP (either WI-FI or wired Ethernet) using the MQTT messaging protocol. On the hardware interface side of the nodes, most will interact with other model railroad hardware via the I2C serial bus or the USB serial bus. 
+The implementation consist of various software nodes deployed on a few computer devices.  The devices communicate via TCP (either WI-FI or wired Ethernet) using the MQTT messaging protocol. On the hardware interface side of the nodes, most will interact with other model railroad hardware via the I2C serial bus or the USB serial bus. 
 
-Some nodes will be specialized to interface with existing model railroad buses.  These nodes will "bridge" between the MQTT-LCP protocol and other protocols.  "Bridges" for DCC++, WiThrottle, LocoNet, and LCC are planned. With the exception of WiThrottle, the bridges will connect via USB connections to interface devices on the the other buses. 
+Some nodes will be specialized to interface with existing model railroad buses.  These nodes will "bridge" between the MQTT-LCP protocol and other protocols.  "Bridges" for WiThrottle, LocoNet, and LCC are planned. With the exception of WiThrottle, the bridges will connect via USB connections to interface devices on the the other buses. 
 
 The messaging protocol described here is a based on an [Amazon AWS MQTT whitepaper](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf).
 
