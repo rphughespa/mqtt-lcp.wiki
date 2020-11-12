@@ -42,10 +42,11 @@ The MQTT LCP deployment described here consists of 6 different uses of PI4's:
 * * MQTT Loconet Bridge - Converts simple Loconet switch and sensor messages to/from MQTT LCP 
 * * MQTT Withrottle Server - Allows WiThrottle clients throttles to connect and converts WiThrottle messages to/from MQTT LCP messages.
 
-Note:
+Notes:
 
-Although the tower computer can run many different application nodes at the same time, in the real world there is a limitation on how many devices can actually be connected to a RPI4 at the same time.  Out of the box, the RPI4s support a single I2C bus. Other buses can be established using GPIO pins.  To keep some sanity, only one application node should "own" any single I2C bus at a time. Therefore, depending on individual needs, the logic from multiple nodes may have to be combined into fewer, multiple purpose nodes.  
+1. Although the tower computer can run many different application nodes at the same time, in the real world there is a limitation on how many devices can actually be connected to a RPI4 at the same time.  Out of the box, the RPI4s support a single I2C bus. Other buses can be established using GPIO pins.  To keep some sanity, only one application node should "own" any single I2C bus at a time. Therefore, depending on individual needs, the logic from multiple nodes may have to be combined into fewer, multiple purpose nodes.  For example, a common tool used for adding 5vIO logic to a RPI4 is a device call a port expander.  A popular device is the MCP23017 which has 16 IO ports.  It is easy to host 4-8 of these on a single RPI4 I2C bus. Thus yielding 64-128 IO ports.  With that many ports available on one bus, combining the application nodes that use 5v IO logic into a single application might make sense.
 
-For example, a common tool used for adding 5vIO logic to a RPI4 is a device call a port expander.  A popular device is the MCP23017 which has 16 IO ports.  It is easy to host 4-8 of these on a single RPI4 I2C bus. Thus yielding 64-128 IO ports.  With that many ports available on one bus, combining the application nodes that use 5v IO logic into a single application might make sense.
+2. In addition to the application nodes listed above, each computer also runs a Supervisor application node. This node just subscribes to "shutdown" and "reboot" MQTT-LCP messages.  When either is received, the Supervisor node does a clean shutdown or reboot of the computer it is hosted on.  This allows for a single MQTT-LCP broadcast message to force a clean shutdown of the entire layout at the same time.
+
 
 
