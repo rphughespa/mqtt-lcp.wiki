@@ -54,22 +54,24 @@ For example, let assume a given node represents a tower.  In our example layout 
 
 Command message topics might look like this:
 
-* "cmd/node/bayside-switches/req"
-* "cmd/node/bayside-signals/req"   
+* "cmd/trains/node/bayside-switches/req"
+* "cmd/trains/node/bayside-signals/req"   
 
 ## Message Topics
 
 The message topics used in MQTT-LCP follow a simple, multi-level pattern suggested by [Amazon AWS MQTT whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf)
 
-"msg-type/trains/topic-type/node/port/cmd-type"
+"msg-type/trains/topic-type/node-id/port-id/cmd-type"
+
 
 * msg-type: MQTT-LCP follows the pattern recommended in the AWS:
   - "cmd": a message requesting an action or a response to a request for an action. (see command type)
   - "dt": a message containing data that may be of interest to other MQTT-LCP nodes
 * "trains" : All MQTT-LCP topics have "trains" as their second level topic.
 * topic_type: The type of message:
-  - "node" - a message to a specific MQTT-LCP node application, used in "res" type messages
-  - "registry - fastclock and other messages of general interest to all nodes
+  - "node" - a message to a specific MQTT-LCP node application, used in "command" type messages
+  - "registry - registry messages
+  - "fastclock" - fastclock message
   - "ping" - a message published by all MQTT-LCP node periodically
   - "sensor" - a message published containing data from a sensor
   - "track" - a message published to control track power
@@ -80,8 +82,8 @@ The message topics used in MQTT-LCP follow a simple, multi-level pattern suggest
 > Why "switch" and not "turnout"?<br />Many model railroad bus system use the term "turnout" to represent the motor that changes the state of a track turnout. The associated commands are often "throw" and "close".  This metafore is twisted a bit to control other devices like lights or animation controlled by stationary DCC decoders.  So instead of turning a light "on/off", they use the turnout commands "throw/close".<br />
 MQTT-LCP take a more generic case of "switch" representing anything that has a binary state.  "Open/close", "throw/close", "on/off", "activate/deactivate", and "1/0" can be all used within a switch request/response. Turnouts commands can be "throw" and "close" while light bulbs can be "on" and "off".  Whatever makes sense in a particular context.       
 
-* node: The MQTT client name.
-* port: The device port on the node being referenced
+* node-id: The MQTT client name.
+* port-id: The device port on the node being referenced
 * cmd-type: only used on "cmd" type messages.  Indicates type of command:
   - "req": request for an action to be taken. "throw a turnout"
   - "res": response to an action request. "turnout was thrown" or "Opps, could not throw turnout"
@@ -108,19 +110,28 @@ Each message type is documented separately.
 
 Here are some example MQTT-LCP message bodies with their associates message topics:<br />
 
-Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
+Topic: `dt/trains/fastclock/mqtt-registry`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
 "node-id": "mqtt-registry", "state": {"reported": "run"}, 
-"metadata": {
-"current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8}, "fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}
+"metadata": {"fastclock": {
+"current": {"epoch": 1605207418, "datetime": "2020-11-12T13:56:58"}, 
+"fastclock":{"epoch": 1605213628, "datetime": "2020-11-12T15:40:28"},
+"ratio": 4}}}}
 `<br />
 
-Topic: `dt/trains/ping/mqtt-broker-supervisor`<br />
-Body: `{"ping": {"version": "1.0", "timestamp": 1590338760, "session-id": "dt:1590338760", "node-id": "mqtt-broker-supervisor", "state": {"reported": "ping"}}}
+Topic: `dt/trains/ping/mqtt-registry`<br />
+Body: `{"ping":{"node-id":"mqtt-registry","state":{"reported":"ping"},"timestamp":1605207768,"version":"1.0"}}`<br />
+
+Topic: `dt/trains/sensor/bayside-sensors/steel-mill-siding`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", 
+"node-id": "bayside-switches", "port-id": "steel-mill-siding", "state": {"reported": "detected"}, 
+"metadata": {"type": "rfid", id:"123498764567"}}}
 `<br />
 
-Topic: `dt/trains/sensor/mqtt-rfid2/track-0`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track-0", "state": {"reported": "0078592d5c50"}, "metadata": {"type": "rfid"}}}
+Topic: `dt/trains/sensor/bayside-sensors/block-1`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", 
+"node-id": "bayside-sensors", "port-id": "block-1", "state": {"reported": "occupied"}, <br />
+"metadata": {"type": "railcom", "loco":{"id":"1234", "facing":"nornal"}}}}}
 `<br />
 
 Topic: `cmd/trains/switch/harris-1/siding-north-east/req`<br />
