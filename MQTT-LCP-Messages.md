@@ -12,7 +12,7 @@ The "something" could be a signal: "signal 123 is now set to approach".  Or it c
 
 The "something" could also be a "ping" message proclaiming that the node is alive and running well. Or a "fastclock" message that nodes can consume to synchronize times across the layout.
 
-Data type messages always begin with the prefix "dt":
+Data type message topics always begin with the prefix "dt":
 * "dt/.../.../..." - data message
 
 ## Command messages
@@ -21,7 +21,7 @@ The other broad class of messages are "commands".  These messages are intended t
 
 > Since MQTT topics are being used to control message flow, the requesting node does not really know which actual node will respond to the command request. Any physical node could have subscribed to the topic in question.
 
-Command messages begin with the prefix of "cmd". Whether a "command" message is a request or response is indicated by the last term of the topic: 
+Command message topics begin with the prefix of "cmd". Whether a "command" message is a request or response is indicated by the last term of the topic: 
 * "cmd/.../.../.../req" - command request
 * "cmd/.../.../.../res" - command response
 
