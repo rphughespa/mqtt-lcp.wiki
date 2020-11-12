@@ -6,7 +6,7 @@
 This repository contains information and code that can be used to control various parts of a model railroad layout using MQTT messaging. It is proposed that off-the-shelf small single board computers (SBC) and micro-controllers be used as communication nodes on a layout. These various computers provide the communication "plumbing" between various existing model railroad hardware devices.
 
 
-[[https://github.com/rphughespa/mqtt-lcp/blob/master/images/mqtt-lcp-deployment.png|alt=mqtt-lcp-deployment]]
+[[https://github.com/rphughespa/mqtt-lcp/blob/master/images/mqtt-lcp.png|alt=mqtt-lcp]]
 
 The MQTT-LCP protocol covers most, if not all, aspects of operating a model railroad using computers: controlling locos, operating turnouts and turntables, setting signals, and reading sensors. MQTT-LCP is arguably a very complete model railroad bus protocol.
 
