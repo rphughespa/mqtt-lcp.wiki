@@ -111,37 +111,48 @@ Each message type is documented separately.
 Here are some example MQTT-LCP message bodies with their associates message topics:<br />
 
 Topic: `dt/trains/fastclock/mqtt-registry`<br />
-Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
-"node-id": "mqtt-registry", "state": {"reported": "run"}, 
-"metadata": {"fastclock": {
-"current": {"epoch": 1605207418, "datetime": "2020-11-12T13:56:58"}, 
-"fastclock":{"epoch": 1605213628, "datetime": "2020-11-12T15:40:28"},
-"ratio": 4}}}}
+Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br /> 
+`"node-id": "mqtt-registry",`<br />
+`"state": {"reported": "run"},`<br /> 
+`"metadata": {"fastclock": {`<br />
+`"current": {"epoch": 1605207418, "datetime": "2020-11-12T13:56:58"},`<br /> 
+`"fastclock":{"epoch": 1605213628, "datetime": "2020-11-12T15:40:28"},`<br />
+`"ratio": 4}}}}
 `<br />
 
 Topic: `dt/trains/ping/mqtt-registry`<br />
-Body: `{"ping":{"node-id":"mqtt-registry","state":{"reported":"ping"},"timestamp":1605207768,"version":"1.0"}}`<br />
+Body: `{"ping":{"node-id":"mqtt-registry","timestamp":1605207768,"version":"1.0"},`<br />
+`"state":{"reported":"ping"}}`<br />
 
 Topic: `dt/trains/sensor/bayside-sensors/steel-mill-siding`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", 
-"node-id": "bayside-sensors", "port-id": "steel-mill-siding", "state": {"reported": "detected"}, 
-"metadata": {"type": "rfid", id:"123498764567"}}}
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-sensors", "port-id": "steel-mill-siding",`<br /> 
+`"state": {"reported": "detected"},`<br /> 
+`"metadata": {"type": "rfid", id:"123498764567"}}}
 `<br />
 
 Topic: `dt/trains/sensor/bayside-sensors/block-1`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", 
-"node-id": "bayside-sensors", "port-id": "block-1", "loco-id":"1234", "state": {"reported": "occupied"}, <br />
-"metadata": {"type": "railcom", "facing":"nornal"}}}
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br /> 
+`"node-id": "bayside-sensors", "port-id": "block-1", "loco-id":"1234",`<br />
+`"state": {"reported": "occupied"},`<br />
+`"metadata": {"type": "railcom", "facing":"nornal"}}}
 `<br />
 
 Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
-Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "desktop-throttle", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle-1/res", "state": {"desired": "close"}}}`<br />
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br /> 
+`"node-id": "desktop-throttle", "port-id": "siding-north-east",`<br /> 
+`"res-topic": "cmd/trains/node/throttle-1/res",`<br /> 
+`"state": {"desired": "close"}}}`<br />
 
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "bayside-switches", "port-id": "siding-north-east", "state": {"desired": "close", "reported": "closed"}}}`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+`"node-id": "bayside-switches", "port-id": "siding-north-east",`<br /> 
+`"state": {"desired": "close", "reported": "closed"}}}`<br />
 
 Topic: `dt/trains/signal/bayside-signals/block1`<br />
-Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "bayside-signals", "port-id": "block-1", "state": {"reported": "approach"}}}`<br />
+Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
+`"node-id": "bayside-signals", "port-id": "block-1",`<br /> 
+`"state": {"reported": "approach"}}}`<br />
 
 
 
