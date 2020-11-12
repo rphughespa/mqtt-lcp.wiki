@@ -4,6 +4,8 @@
 
 There are two basic types of messages in MQTT-LCP: "command" and "data".
 
+### Data messages
+
 The "data" type messages are used to report information from one node to other nodes on the layout the concerning the state of "something". The data messages are intended to be one-to-many.  
 
 The "something" could be a signal: "signal 123 is now set to approach".  Or it could be a turnout: "turnout 123 has been closed". Or it could be a loco: "loco 123 has been released by throttle one".
@@ -12,6 +14,8 @@ The "something" could also be a "ping" message proclaiming that the node is aliv
 
 Data type messages always begin with the prefix "dt":
 * "dt/.../.../..." - data message
+
+## Command messages
 
 The other broad class of messages are "commands".  These messages are intended to be one-to-one type messages. One node requests another node perform an operation. "Set signal 123 to approach".  The subscribing node processes the command request and publishes a response. "Signal 123 has been set to approach". 
 
