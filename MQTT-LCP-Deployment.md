@@ -16,11 +16,11 @@ Why RPI4?
 
 The MQTT LCP deployment described here consists of 6 different uses of PI4's:
 
-* MQTT LCP Throttle : A PI4 with a PI 7" touch screen. 
-* MQTT LCP Broker : A PI4 running two different software applications:
-* MQTT  LCP Command Station : A PI4 that provides command station functionality
-* MQTT LCP Tower : Controls various track side devices.  A layout will generally have mode than one tower computer in its deployment.
-* MQTT LCP Bridge - Bridges MQTT LCP to other model railroad protocols
+* [MQTT LCP Throttle : A PI4 with a PI 7" touch screen.](MQTT-LCP-BRIDGE)
+* [MQTT LCP Broker : A PI4 running two different software applications.](MQTT-LCP-BROKER)
+* [MQTT  LCP Command Station : A PI4 that provides command station functionality.](MQTT-LCP-COMMAND-STATION)
+* [MQTT LCP Tower : Controls various track side devices.](MQTT-LCP-TOWER)
+* [MQTT LCP Bridge - Bridges MQTT LCP to other model railroad protocols.](MQTT-LCP-BRIDGE)
 
 Notes:
 
