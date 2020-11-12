@@ -34,8 +34,8 @@ Some common topic subscriptions ("node-one" is just an example node name):
 * cmd/trains/node/node-one/* - subscribe to all messages directly to node-one
 * cmd/trains/node/all/* - subscribes to messages directed in general to all nodes ("shutdown", etc)
 * cmd/trains/switch/node-one/+ - subscribe to all switch messages for node-one.
-* dta/trains/sensor/* - subscribe to all sensor messages
-* dta/trains/registry/+/fastclock - subscribe to fastclock messages
+* dt/trains/sensor/* - subscribe to all sensor messages
+* dt/trains/registry/+/fastclock - subscribe to fastclock messages
 
 
 ## Nodes and Ports
