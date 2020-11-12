@@ -13,6 +13,7 @@ Why RPI4?
 * Supports multiple I2C buses
 * Supports several USB connections
 
+[[https://github.com/rphughespa/mqtt-lcp/blob/master/images/mqtt-lcp-deployment.png|alt=mqtt-lcp-deployment]]
 
 The MQTT LCP deployment described here consists of 6 different uses of PI4's:
 
