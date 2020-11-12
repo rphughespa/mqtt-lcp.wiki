@@ -21,7 +21,7 @@ The other broad class of messages are "commands".  These messages are intended t
 
 > Since MQTT topics are being used to control message flow, the requesting node does not really know which actual node will respond to the command request. Any physical node could have subscribed to the topic in question.
 
-Whether a "command" message is a request or response is indicated by the last term of the topic: 
+Command messages begin with the prefix of "cmd". Whether a "command" message is a request or response is indicated by the last term of the topic: 
 * "cmd/.../.../.../req" - command request
 * "cmd/.../.../.../res" - command response
 
