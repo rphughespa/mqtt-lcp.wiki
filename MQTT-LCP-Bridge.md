@@ -1,7 +1,8 @@
 # MQTT-LCP Bridge
 
-## MQTT Bridge
+## Interface to other protocols
+
+The MQTT-LCP Bridge computer hosts several application nodes that connect the MQTT-LCP protocol with other model railroad protocols.
 
 [[https://github.com/rphughespa/mqtt-lcp/blob/master/images/mqtt-lcp-bridge.png|alt=mqtt-lcp-bridge]]
 
-There are many different type of computers used in a MQTT deployment.  This example is primary based on Raspberry PI 4 computers.  Using a single primary device simplifies management of the layout.  
