@@ -50,12 +50,12 @@ In the context of MQTT-LCP, the term "NODE" refers to an instance of an applicat
 
 A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
 
-For example, let assume a given node represents a tower.  In my area there was a tower called "harris". So, I will configure this node to identify itself to the broker as "harris".  Also assume that I connectEd 8 servo switch machines via I2C to the computer running "harris". Lastly, I configure "harris" to manipulate these servos. One servo controls the turnout at track 5. Another servo controls the turnout at a steel mill. 
+For example, let assume a given node represents a tower.  In our example layout lets say there is an area called "bayside".  So you might call the computer controlling devices in this are of the layout as "bayside-tower".  Lets also assume that there are a set of switches controlled by a node application running on "bayside-tower" computer.  We can give this application the node name (mqtt client id) of "bayside-switches".  If we also control signals from the "bacside-tower" computer, we might give that application node the node name of "bayside-signals".
 
-Message topics might look like this:
+Command message topics might look like this:
 
-* "cmd/switch/harris/track-5/req"
-* "cmd/switch/harris/steel-mill/req"   
+* "cmd/node/bayside-switches/req"
+* "cmd/node/bayside-signals/req"   
 
 ## Message Topics
 
@@ -65,7 +65,7 @@ The message topics used in MQTT-LCP follow a simple, multi-level pattern suggest
 
 * msg-type: MQTT-LCP follows the pattern recommended in the AWS:
   - "cmd": a message requesting an action or a response to a request for an action. (see command type)
-  - "dta": a message containing data that may be of interest to other MQTT-LCP nodes
+  - "dt": a message containing data that may be of interest to other MQTT-LCP nodes
 * "trains" : All MQTT-LCP topics have "trains" as their second level topic.
 * topic_type: The type of message:
   - "node" - a message to a specific MQTT-LCP node application, used in "res" type messages
