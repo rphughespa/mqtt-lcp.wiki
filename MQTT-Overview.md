@@ -1,8 +1,8 @@
 # MQTT Overview
 
-MQTT-LCP is a specialization the the industry standard MQTT protocol. 
+MQTT-LCP is a specialization of the industry standard MQTT protocol. 
 
-MQTT is a publish-subscribe messaging protocol.  The design consists of a cental message "broker" and one or more "client" nodes. 
+MQTT is a publish-subscribe messaging protocol.  The design consists of a central message "broker" and one or more "client" nodes. 
 
 Messages that are sent and received consist of a topic and a body.  The topic classifies the type of the message being send. The body is the message information payload being passed from sender to receiver.
 
