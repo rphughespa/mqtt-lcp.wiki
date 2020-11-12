@@ -124,7 +124,7 @@ Body: `{"ping":{"node-id":"mqtt-registry","state":{"reported":"ping"},"timestamp
 
 Topic: `dt/trains/sensor/bayside-sensors/steel-mill-siding`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", 
-"node-id": "bayside-switches", "port-id": "steel-mill-siding", "state": {"reported": "detected"}, 
+"node-id": "bayside-sensors", "port-id": "steel-mill-siding", "state": {"reported": "detected"}, 
 "metadata": {"type": "rfid", id:"123498764567"}}}
 `<br />
 
@@ -134,14 +134,14 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 "metadata": {"type": "railcom", "loco":{"id":"1234", "facing":"nornal"}}}}}
 `<br />
 
-Topic: `cmd/trains/switch/harris-1/siding-north-east/req`<br />
-Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle1/res", "state": {"desired": "close"}}}`<br />
+Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle-1/res", "state": {"desired": "close"}}}`<br />
 
-Topic: `cmd/trains/node/throttle1/res`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"desired": "close", "reported": "closed"}}}`<br />
+Topic: `cmd/trains/node/throttle-1/res`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "bayside-switches", "port-id": "siding-north-east", "state": {"desired": "close", "reported": "closed"}}}`<br />
 
-Topic: `dt/trains/sensor/harris-1/siding-north-east`<br />
-Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "harris-1", "port-id": "siding-north-east", "state": {"reported": "closed"}}}`<br />
+Topic: `dt/trains/signal/bayside-signals/block1`<br />
+Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "bayside-signals", "port-id": "block-1", "state": {"reported": "approach"}}}`<br />
 
 
 
