@@ -19,11 +19,11 @@ Each cab will be identified in the messaging via the "port-id" property. Each ca
 
 ## Connect / Disconnect Throttle Device
 
-Each throttle device must connect to the command station node.  Once connected they can manipulate locos:
+Each physical throttle device must connect to the command station node.  Once connected they can acquire and manipulate locos:
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "throttle", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": "connect"}, `<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "desktop-throttle", "res-topic": "cmd/trains/node/desktop-throttle-/res", `<br />`"state": {"desired": "connect"}, `<br />
 
 Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
