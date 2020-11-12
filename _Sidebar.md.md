@@ -4,7 +4,7 @@
   * [MQTT-LCP Bridge](MQTT-LCP-BRIDGE)
   * [MQTT-LCP Broker](MQTT-LCP-Broker)
   * [MQTT-LCP Command Station](MQTT-LCP-Command-Station)
-  * [MQTT-LCP Throttle] (MQTT-LCP-THROTTLE)
+  * [MQTT-LCP Throttle](MQTT-LCP-THROTTLE)
   * [MQTT-LCP Tower](MQTT-LCP-TOWER)
 * [MQTT-LCP Mesaging](MQTT-LCP-Messages)
   * [Cab Messages](MQTT-LCP-Messages-Cab)
