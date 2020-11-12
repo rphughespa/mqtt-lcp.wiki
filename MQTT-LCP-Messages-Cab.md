@@ -144,10 +144,12 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:15
 
 ## Consists
 
-Consists are acquired by a simple extension of the single loco acquire. Just send multiple aquire command for a single cab id.  The first loco acquired for the cab is assumed to be the lead loco.  If you need to designate another loco as the lead, send a "set lead" request.
-The "light" function function 0, is only sent to the lead loco if one is designated.  If a lead loco is not been assign, the light function is sent to the first loco acquired for the cab when in normal direction or the last loco in the cab if in reverse direction.
+Consists are acquired by a simple extension of the single loco acquire. Just send multiple aquire commands for a single cab id.  The first loco acquired for the cab is assumed to be the lead loco.  If you need to designate another loco as the lead, send a "set lead" request.
+The "light" function function 0, is only sent to the lead loco if one is designated.  If a lead loco has not been assigned, the light function is sent to the first loco acquired for the cab when in normal direction or the last loco in the cab if in reverse direction.
 
 All other function are sent to all locos unless they were acquired with the metadata tag: "functions":"no".
+
+If you only want to send a specific loco a function request just include the "loco-id" in the function request command.
 
 Loco can also be acquired with the metadata tag: "direction":"reverse" indication it is facing an opposite direction to the rest of the consist.  Direction requests sent to these locos will be reversed from the direction command sent to the other members of the consist.
   
@@ -186,6 +188,28 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 `"res-topic": "cmd/trains/node/throttle-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1", "loco-id":"3333"`<br />
 `"state": {"desired": "set-lead"}}}`<br />
+
+Set Function 5 Request:
+
+> Only sent to locos 1111, 2222, and 4444. Loco 3333 has function disabled
+
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1"`<br />
+`"state": {"desired": {"function":5, "action":"on"}}}`<br />
+
+Set Function 8 Request:
+
+> Only sent to locos 2222 because "loco-id" is specified in request.
+
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1", "loco-id":"2222"`<br />
+`"state": {"desired": {"function":8, "action":"on"}}}`<br />
+
+
 
 
 
