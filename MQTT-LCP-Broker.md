@@ -1,7 +1,7 @@
 # MQTT-LCP Broker
 
-## MQTT Broker
+## Central Server
 
-There are many different type of computers used in a MQTT deployment.  This example is primary based on Raspberry PI 4 computers.  Using a single primary device simplifies management of the layout.  
+The MQTT-LCP computer hosts two core application needed by the other nodes.
 
 [[https://github.com/rphughespa/mqtt-lcp/blob/master/images/mqtt-lcp-broker.png|alt=mqtt-lcp-broker]]
