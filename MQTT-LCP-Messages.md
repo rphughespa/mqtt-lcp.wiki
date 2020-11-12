@@ -130,8 +130,8 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 
 Topic: `dt/trains/sensor/bayside-sensors/block-1`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", 
-"node-id": "bayside-sensors", "port-id": "block-1", "state": {"reported": "occupied"}, <br />
-"metadata": {"type": "railcom", "loco":{"id":"1234", "facing":"nornal"}}}}}
+"node-id": "bayside-sensors", "port-id": "block-1", "loco-id":"1234", "state": {"reported": "occupied"}, <br />
+"metadata": {"type": "railcom", "facing":"nornal"}}}
 `<br />
 
 Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
