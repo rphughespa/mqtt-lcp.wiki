@@ -1,7 +1,7 @@
 # MQTT-LCP Tower
 
-## MQTT Tower
+## Control track side devices
 
-There are many different type of computers used in a MQTT deployment.  This example is primary based on Raspberry PI 4 computers.  Using a single primary device simplifies management of the layout.  
+A MQTT-LCP Tower computer host one or more application nodes that interface MQTT-LCP messages with various switches and sensor conneted to the tracks.
 
 [[https://github.com/rphughespa/mqtt-lcp/blob/master/images/mqtt-lcp-tower.png|alt=mqtt-lcp-tower]]
