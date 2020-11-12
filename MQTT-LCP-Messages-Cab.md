@@ -23,11 +23,11 @@ Each physical throttle device must connect to the command station node.  Once co
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "desktop-throttle", "res-topic": "cmd/trains/node/desktop-throttle-/res", `<br />`"state": {"desired": "connect"}, `<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "desktop-throttle", "res-topic": "cmd/trains/node/desktop-throttle/res", `<br />`"state": {"desired": "connect"}, `<br />
 
 Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "throttle", `<br />`"state": {"desired": "connect", "reported": "connected"},`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", `<br />`"state": {"desired": "connect", "reported": "connected"},`<br />
 
 Sensor:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-bridge/throttle`<br />
