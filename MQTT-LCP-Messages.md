@@ -74,7 +74,6 @@ The message topics used in MQTT-LCP follow a simple, multi-level pattern suggest
   - "fastclock" - fastclock message
   - "ping" - a message published by all MQTT-LCP node periodically
   - "sensor" - a message published containing data from a sensor
-  - "track" - a message published to control track power
   - "cab" - a message published to control a loco direction/speed/functions
   - “signal” - set a signal to specific aspect 
   - "switch" - a message to control a binary device like a turnout or a light bulb
