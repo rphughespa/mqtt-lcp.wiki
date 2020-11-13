@@ -11,9 +11,17 @@ Older throttle devices only could control one train(consist) at a time.  However
 
 A physical throttle device will be identified via the "node-id" property in the messages it sends.  Each group of locos controlled as a single entity will be called a cab.
 
-> Note: The Withrottle protocol uses the term "multi-throttle". 
+> Note: Loco dcc ids are handled in different ways in model railroad protocols. One protocol appends a "S" or "L" to the dcc id to explicitly designate the address as short of long.  Other protocols use an implicit methods.  Addresses less than 128 are short addresses.  128 and higher address are long addresses. MQTT-LCP take the latter, implicit approach.  
+
+> In the MQTT-LCP JSON message payloads, dcc ids are coded as strings containing 1-4 integer digits (no leading zeros).<br />
+* Examples:
+* * "loco-id" : "345"
+* * "loco-id" : "1234"
+* not -
+* * "loco-id" : 345
+* * "loco-id" : "0345"
  
-Each cab will be identified in the messaging via the "port-id" property. Each cab can control a single loco or a consist of locos.  In the case of a consist, the "port-id" would be the id of the lead loco. A single physical throttle device can have many cabs but each must have a unique "port-id".
+Each cab will be identified in the messaging via the "port-id" property. Each cab can control a single loco or a consist of locos.  A single physical throttle device can have many cabs but each must have a unique "port-id".
 
 > Please note the lack of CAB commands to activate dcc stationary decoders that throw/close turnouts.  If a command station is to control stationary decoders the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node would be controlled by the same type of messaging.      
 
@@ -24,7 +32,8 @@ Each physical throttle device must connect to the command station node.  Once co
 Connect Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"node-id": "desktop-throttle", "res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "desktop-throttle",`<br />
 `"state": {"desired": "connect"}}`<br />
 
 Response:<br />
@@ -42,7 +51,8 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:
 Disconnect Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"node-id": "desktop-throttle", "res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "desktop-throttle",`<br />
 `"state": {"desired": "disconnect"}}`<br />
 
 ## Acquire / Release Locos
@@ -51,14 +61,15 @@ Once connected, a throttle may acquire (reserve), a loco for its use. Each "ACQU
 
 > Note: To be compatible with withrottle devices, a single character is used to differentiate between the cab names.  BY conventions the unique character used is the last character of the cab name. Use names like "cab-1", cab-a", etc. Cab names must be unique within any given throttle.
 
-The throttle node will send an acquire request to the command center bridge app:
+The throttle node will publish an acquire request to the command center bridge app:
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",'<br />
-'"res-topic": "cmd/trains/node/desktop-throttle/res",'<br />
-'"node-id": "desktop-throttle", "port-id": "cab-1","loco-id":"1234",`<br /> 
-`"state": {"desired": "acquire"}, `<br />`"metadata":{"name":"prr-gg1-green-1234"}}}`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1","loco-id":"1234",`<br /> 
+`"state": {"desired": "acquire"},`<br />
+`"metadata":{"name":"prr-gg1-green-1234"}}}`<br />
 
 Response:<br />
 Topic: `cmd/trains/node/throttle-1/res`<br />
@@ -86,10 +97,28 @@ To steal a loco a throttle issues another acuire type request but uses "steal" a
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",'<br />
-'"res-topic": "cmd/trains/node/desktop-throttle/res",'<br />
-'"node-id": "desktop-throttle", "port-id": "cab-1","loco-id":"1234",`<br /> 
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1","loco-id":"1234",`<br /> 
 `"state": {"desired": `"**steal**`"}, `<br />`"metadata":{"name":"prr-gg1-green-1234"}}}`<br />
+
+To release a loco, publish a release request:
+
+Release a single loco Request:<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1","loco-id":"1234",`<br /> 
+`"state": {"desired": "release"}}}`<br />
+
+Release a all locos acquired by a cab Request:<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1",`<br /> 
+`"state": {"desired": "release"}}}`<br />
+
+> Note: When a throttle disconnects, all loco acquired by its cabs will be released.
 
 ## Move a Loco
 
