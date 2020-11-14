@@ -15,41 +15,37 @@ A physical throttle device will be identified via the "node-id" property in the 
 
 > In the MQTT-LCP JSON message payloads, dcc ids are coded as strings containing 1-4 integer digits (no leading zeros).<br />
 * Examples:
-* * "loco-id" : "345"
-* * "loco-id" : "1234"
+* * "identity" : "345"
+* * "identity" : "1234"
 * not -
-* * "loco-id" : 345
-* * "loco-id" : "0345"
- 
-Each cab will be identified in the messaging via the "port-id" property. Each cab can control a single loco or a consist of locos.  A single physical throttle device can have many cabs but each must have a unique "port-id".
+* * "identity" : 345  - not a string
+* * "identity" : "0345"  - leading zero
 
-> Please note the lack of CAB commands to activate dcc stationary decoders that throw/close turnouts.  If a command station is to control stationary decoders the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node would be controlled by the same type of messaging.      
+Because the command station handle many different throttle at one time, wee need to make a sligh change to the message topics and bodies to accommodate throttles. The CAB messages use a slightly different topic structure that other messages.  Instead of  ".../node-id/port-id/..." type topics, CAB messages use ".../node-id/throttle-id/cab-id/..." structure.  In the message bodies, "node-id" is used for the "throttle-id" and "port-id" is used for the "cab-id". 
+ 
+Each logicl cab can control a single physical loco or a consist of locos.  A single physical throttle device can have many cabs but each must have a unique "port-id".
+
+> Please note the lack of CAB commands to activate dcc stationary decoders that throw/close turnouts.  If a command station controls stationary decoders the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node would be controlled by the same type of messaging.      
 
 ## Connect / Disconnect Throttle Device
 
 Each physical throttle device must connect to the command station node.  Once connected they can acquire and manipulate locos:
 
 Connect Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "desktop-throttle",`<br />
 `"state": {"desired": "connect"}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/throttle-1/res`<br />
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
-`"node-id": "mqtt-dcc-command", `<br />
+`"node-id": "desktop-throttle", `<br />
 `"state": {"desired": "connect", "reported": "connected"}}`<br />
 
-Sensor:<br />
-Topic: `dt/trains/sensor/mqtt-dcc-command/throttle`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344155",`<br />
-`"node-id": "mqtt-dcc-bridge", "port-id": "throttle",`<br />
-`"state": {"reported": "connected"}} `<br />
-
 Disconnect Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "desktop-throttle",`<br />
@@ -59,63 +55,63 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 
 Once connected, a throttle may acquire (reserve), a loco for its use. Each "ACQUIRE" represents adding a loco to a "CAB". 
 
-> Note: To be compatible with withrottle devices, a single character is used to differentiate between the cab names.  BY conventions the unique character used is the last character of the cab name. Use names like "cab-1", cab-a", etc. Cab names must be unique within any given throttle.
+> Note: Cab names must be unique within any given throttle. To be compatible with withrottle devices, a single character is used to differentiate between the cab names.  BY convention the unique character used is the last character of the cab name. Use names like "cab-1", cab-a", etc. 
 
-The throttle node will publish an acquire request to the command center bridge app:
+The throttle node will publish an acquire request to the command center application node:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1","loco-id":"1234",`<br /> 
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"1234",`<br /> 
 `"state": {"desired": "acquire"},`<br />
 `"metadata":{"name":"prr-gg1-green-1234"}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/throttle-1/res`<br />
+Topic: `cmd/trains/node/desktop-throttle/cab-1/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
-`"node-id": "mqtt-dcc-command", "port-id":"cab-1", "loco-id": "1234",`<br />
+`"node-id": "desktop-throttle", "port-id":"cab-1", "identity": "1234",`<br />
 `"state": {"desired": "acquired", "reported": "acquired"}}}}`<br />
 
-> The "port" used for a loco should be its dcc address, "1234".  Unlike withrottle, both long and short ids are simple integers without the leading "L",or "S".  Any dcc id less that 127 is assumed to be a short address.
+> The "identity" used for a loco should be its dcc address, "1234".  Unlike withrottle, both long and short ids are simple integers without the leading "L",or "S".  Any dcc id less that 127 is assumed to be a short address.
 
 Sensor:<br />
-Topic: `dt/trains/sensor/mqtt-dcc-command/1234`<br />
+Topic: `dt/trains/sensor/mqtt-dcc-command/desktop-throttle/cab-1`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344155",`<br />
-`"node-id": "mqtt-dcc-command", "port-id": "cab-1", "loco-id":"1234",`<br />
-`"state": {"reported": "acquired"},`<br />
-`metadata:{"name":"prr-gg1-green-1234", "throttle":"desktop-throttle"}}}`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"1234",`<br />
+`"state": {"reported": "acquired"}}}`<br />
+
 
 What if the loco is already in use?
 
-The command stations will report a state of "steel-needed" if the loco (or any loco in a consist list) is currently is use by another throttle. At that point the requesting throttle has two options:
+The command station will report a state of "steel-needed" if the loco (or any loco in a consist list) is currently is use by another throttle. At that point the requesting throttle has two options:
 
 *  Accept that the loco is busy and choose another loco to control.
 *  "STEAL" : Request that command station pass control of the loco from its exiting throttle to the requesting throttle. 
 
-To steal a loco a throttle issues another acuire type request but uses "steal" as the desired state:
+To steal a loco a throttle issues another acquire type request but uses "steal" as the desired state:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1","loco-id":"1234",`<br /> 
-`"state": {"desired": `"**steal**`"}, `<br />`"metadata":{"name":"prr-gg1-green-1234"}}}`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1","identity":"1234",`<br /> 
+`"state": {"desired": "`**steal**`"}, `<br />`"metadata":{"name":"prr-gg1-green-1234"}}}`<br />
 
 To release a loco, publish a release request:
 
 Release a single loco Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1","loco-id":"1234",`<br /> 
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1","identity":"1234",`<br /> 
 `"state": {"desired": "release"}}}`<br />
 
 Release a all locos acquired by a cab Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1",`<br /> 
+`"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"*all"`<br /> 
 `"state": {"desired": "release"}}}`<br />
 
 > Note: When a throttle disconnects, all loco acquired by its cabs will be released.
@@ -130,16 +126,16 @@ When a loco is acquired it assumed:
 To move an acquired loco, the throttle sends commands to set the direction or speed of the loco(s) in the cab:
 
 Direction Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1",`<br />
 `"state": {"desired": {"direction":"forward"}}}`<br />
 
 Speed Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1",`<br />
 `"state": {"desired": {"speed":12}}}`<br />
 
@@ -147,7 +143,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 * emergency stop: speed = -1
 
 Speed Response:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/trains/node/desktop-throttle/cab-1/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "cab-1",`<br />
 `"state": {"desired": {"speed":12}, "reported": {"speed":12}}}`<br />
@@ -159,83 +155,83 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:15
 Loco function can be activated by the throttle sending:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1",`<br />
 `"state": {"desired": {"function":5, "action":"on"}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/throttle-1/res`<br />
+Topic: `cmd/trains/node/desktop-throttle/cab-1/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
-`"node-id": "mqtt-dcc-bridge", "port-id": "1234",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1",`<br />
 `"state": {"desired": {"function":5, "action":"on"}, "reported": {"function":5, "action":"on"}}}`<br />
 
 ## Consists
 
-Consists are acquired by a simple extension of the single loco acquire. Just send multiple aquire commands for a single cab id.  The first loco acquired for the cab is assumed to be the lead loco.  If you need to designate another loco as the lead, send a "set lead" request.
+Consists are acquired by a simple extension of the single loco acquire. Just send multiple acquire commands for a single cab id.  The first loco acquired for the cab is assumed to be the lead loco.  If you need to designate another loco as the lead, send a "set lead" request.
 The "light" function function 0, is only sent to the lead loco if one is designated.  If a lead loco has not been assigned, the light function is sent to the first loco acquired for the cab when in normal direction or the last loco in the cab if in reverse direction.
 
 All other function are sent to all locos unless they were acquired with the metadata tag: "functions":"no".
 
-If you only want to send a specific loco a function request just include the "loco-id" in the function request command.
+If you only want to send a specific loco a function request just include the "identity" in the function request command.
 
-Loco can also be acquired with the metadata tag: "direction":"reverse" indication it is facing an opposite direction to the rest of the consist.  Direction requests sent to these locos will be reversed from the direction command sent to the other members of the consist.
+Loco can also be acquired with the metadata tag: "direction":"reverse" indicating it is facing an opposite direction to the rest of the consist.  Direction requests sent to these locos will be reversed from the direction command sent to the other members of the consist.
   
   
 Acquire First Loco Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1", "loco-id":"1111"`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"1111"`<br />
 `"state": {"desired": "acquire"}}}`<br />
 
 Acquire Second Loco Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1", "loco-id":"2222"`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"2222"`<br />
 `"state": {"desired": "acquire"}}}`<br />
 
 Acquire Third Loco Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1", "loco-id":"3333"`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"3333"`<br />
 `"state": {"desired": "acquire"}, "metadata":{"functions":"no"}}}`<br />
 
 Acquire Fourth loco Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1", "loco-id":"4444"`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"4444"`<br />
 `"state": {"desired": "acquire"}, "metadata":{"direction":"reversed"}}}`<br />
 
 Set Third Loco as Lead Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1", "loco-id":"3333"`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"3333"`<br />
 `"state": {"desired": "set-lead"}}}`<br />
 
 Set Function 5 Request:
 
-> Only sent to locos 1111, 2222, and 4444. Loco 3333 has function disabled
+> Only sent to locos 1111, 2222, and 4444. Loco 3333 has functions disabled
 
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1"`<br />
 `"state": {"desired": {"function":5, "action":"on"}}}`<br />
 
 Set Function 8 Request:
 
-> Only sent to locos 2222 because "loco-id" is specified in request.
+> Only sent to locos 2222 because "identity" is specified in request.
 
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/throttle/req`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/throttle-1/res",`<br />
-`"node-id": "desktop-throttle", "port-id": "cab-1", "loco-id":"2222"`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-1//res",`<br />
+`"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"2222"`<br />
 `"state": {"desired": {"function":8, "action":"on"}}}`<br />
 
 
