@@ -46,7 +46,7 @@ Some common topic subscriptions:
 * dt/trains/registry/+/fastclock - subscribe to fastclock messages
 
 
-## Nodes and Ports
+## Nodes
 
 An MQTT-LCP network consists of physical computers connected to the TCP communications bus (WI-FI or wired Ethernet). One of these computers runs the MQTT broker software. The other computers run applications that do messaging with the broker and interface to model railroad hardware (signals, buttons, switch motors, etc).  These applications may be running singly on a small computer like a ESP32 or Raspberry PI Zero or may be multi-tasked with other applications on larger computers like a Raspberry PI 4 (or clones).
 
@@ -65,11 +65,17 @@ Command message topics might look like this:
 * "cmd/trains/node/bayside-switches/req"
 * "cmd/trains/node/bayside-signals/req"   
 
+
+## Ports
+
+Ports are logical representations of physical devices controlled by a application node.  An example would be a servo controlling a turnout.  A command request message published to the "bayside-switches" node might have a port specification of "steel-mill" that represents the siding turnout to the "steel mill" in the "bayside" section of the layout.
+
+
 ## Message Topics
 
 The message topics used in MQTT-LCP follow a simple, multi-level pattern suggested by [Amazon AWS MQTT whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf)
 
-msg-type/trains/topic-type/node-id/subtopic/cmd-type
+msg-type/trains/topic-type/node-id/port-id/cmd-type
 
 
 * msg-type: MQTT-LCP follows the pattern recommended in the AWS:
@@ -86,32 +92,39 @@ msg-type/trains/topic-type/node-id/subtopic/cmd-type
   - “signal” - set a signal to specific aspect 
   - "switch" - a message to control a binary device like a turnout or a light bulb
 * node-id: The name of the application node.
-* subtopic: Optional identifier a node may require for its own internal routing
-  -  cmd/trains/desktop-throttle/cab-1/res - a response send to "desktop-throttle" that the node will route internally to "cab-1"
+* port-id: Optional identifier for a port controlled by a node.
+  -  dt/trains/sensor/bayside-sensors/steel-mill - a "sensor" data message about the "steel-mill" port on the "bayside-sensors" node.
 * cmd-type: only used on "cmd" type messages.  Indicates type of command:
   - "req": request for an action to be taken. "throw a turnout"
   - "res": response to an action request. "turnout was thrown" or "Error, could not throw turnout"
   
-> Why "switch" and not "turnout"?<br />Many model railroad bus system use the term "turnout" to represent the motor that changes the state of a track turnout. The associated commands are often "throw" and "close".  This metafore is twisted a bit to control other devices like lights or animation controlled by stationary DCC decoders.  So instead of turning a light "on/off", they use the turnout commands "throw/close".<br />
+> Why "switch" and not "turnout"?<br />Many model railroad bus system use the term "turnout" to represent the motor that changes the state of a track turnout. The associated commands are often "throw" and "close".  This metaphor is twisted a bit to control other devices like lights or animation controlled by stationary DCC decoders.  So instead of turning a light "on/off", they use the turnout commands "throw/close".<br />
 MQTT-LCP take a more generic case of "switch" representing anything that has a binary state.  "Open/close", "throw/close", "on/off", "activate/deactivate", and "1/0" can be all used within a switch request/response. Turnouts commands can be "throw" and "close" while light bulbs can be "on" and "off".  Whatever makes sense in a particular context.       
 
 
 ## Message Body
 
-Message topics are used to control the routing of the messages.  They are similar to the address on a snail-mail envelop on the "to:" on an email.  The MQTT-LCP message body contains the contents of the message.
+MQTT message topics are used to control the routing of the messages.  They are similar to the address on a snail-mail envelop or the "to:" on an email.  
+
+The MQTT message body, on the other hand, contains the contents of the message.
 
 MQTT-LCP uses a JSON formatted message body.  Each message body's JSON conforms to a format suggested by the [Amazon AWS Whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf) 
 
 There are some common elements in all the MQTT-LCP JSON message bodies:
 
-* root-element : Type of message ("sensor", "ping", "switch", etc)
+* root-element : Type of message ("sensor", "ping", "switch", etc), matches topic type in the message topic.
 * "version" : version number of MQTT-LCP JSON format
-* "timestamp" : time message was sent in seconds since the epoch (real time, not fastclock)
+* "timestamp" : time message was sent in seconds since the unix epoch (real time, not fastclock)
 * "session-id" : a unique identifier for the message. 
-> Exception: The session-id in a response must match the session-id of the corresponding request message
-* "node-id" : The MQTT client-id of the sending node
-* "port-id" : The port on the receiving node that the message is to be applied.
+> Exception: The session-id in a response must match the session-id of the corresponding request message.
+* "node-id" : The application node id to receive the message. Matches node-id in message topics.
+* "port-id" : The port on the receiving node to which the message is to be applied.  Matches port-id in the message topic
+* "identity" : Optional. The identificatio of a specific item like a loco or rfid tag.
+* "res-topic" " Message topic to be used in the response to a command request.  The "return address".
 * "state" : The state being requested to be changed or the current state being reported.
+* * State has two sub elements:
+* * * desired : The state to which the port is to be changed: "close", "off", etc. Used in command type messages
+* * * reported : The current state of a port: "closed", "off", etc.  Used command response and data messages
 * "metadata" : Optional. Varies by message type.
 
 Each message type is documented separately. 
@@ -120,7 +133,7 @@ Here are some example MQTT-LCP message bodies with their associates message topi
 
 Topic: `dt/trains/fastclock/mqtt-registry`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br /> 
-`"node-id": "mqtt-registry",`<br />
+`"node-id:": "mqtt-registry",`<br />
 `"state": {"reported": "run"},`<br /> 
 `"metadata": {"fastclock": {`<br />
 `"current": {"epoch": 1605207418, "datetime": "2020-11-12T13:56:58"},`<br /> 
@@ -134,22 +147,22 @@ Body: `{"ping":{"node-id":"mqtt-registry","timestamp":1605207768,"version":"1.0"
 
 Topic: `dt/trains/sensor/bayside-sensors/steel-mill-siding`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-sensors", "port-id": "steel-mill-siding",`<br /> 
+`"node-id": "bayside-sensors", "port-id": "steel-mill-siding","identity":"123498764567"`<br /> 
 `"state": {"reported": "detected"},`<br /> 
-`"metadata": {"type": "rfid", id:"123498764567"}}}
+`"metadata": {"type": "rfid"}}}
 `<br />
 
 Topic: `dt/trains/sensor/bayside-sensors/block-1`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br /> 
-`"node-id": "bayside-sensors", "port-id": "block-1", "loco-id":"1234",`<br />
-`"state": {"reported": "occupied"},`<br />
+`"node-id": "bayside-sensors", "port-id": "block-1", "identity":"1234",`<br />
+`"state": {"reported": "entered"},`<br />
 `"metadata": {"type": "railcom", "facing":"nornal"}}}
 `<br />
 
 Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br /> 
 `"node-id": "desktop-throttle", "port-id": "siding-north-east",`<br /> 
-`"res-topic": "cmd/trains/node/throttle-1/res",`<br /> 
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br /> 
 `"state": {"desired": "close"}}}`<br />
 
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
@@ -157,7 +170,7 @@ Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req
 `"node-id": "bayside-switches", "port-id": "siding-north-east",`<br /> 
 `"state": {"desired": "close", "reported": "closed"}}}`<br />
 
-Topic: `dt/trains/signal/bayside-signals/block1`<br />
+Topic: `dt/trains/signal/bayside-signals/block-1`<br />
 Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
 `"node-id": "bayside-signals", "port-id": "block-1",`<br /> 
 `"state": {"reported": "approach"}}}`<br />
