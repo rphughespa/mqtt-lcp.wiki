@@ -8,7 +8,7 @@ There are two basic types of messages in MQTT-LCP: "command" and "data".
 
 The "data" type messages are used to report information from one node to other nodes on the layout the concerning the state of "something". The data messages are intended to be one-to-many.  
 
-The "something" could be a signal: "signal 123 is now set to approach".  Or it could be a turnout: "turnout 123 has been closed". Or it could be a loco: "loco 123 has been released by throttle one".
+The "something" could be a signal: "signal block-1 is now set to approach".  Or it could be a turnout: "turnout steel-mill has been closed". Or it could be a loco: "loco 123 has been released by throttle one".
 
 The "something" could also be a "ping" message proclaiming that the node is alive and running well. Or a "fastclock" message that nodes can consume to synchronize times across the layout.
 
@@ -17,7 +17,7 @@ Data type message topics always begin with the prefix "dt":
 
 ## Command messages
 
-The other broad class of messages are "commands".  These messages are intended to be one-to-one type messages. One node requests another node perform an operation. "Set signal 123 to approach".  The subscribing node processes the command request and publishes a response. "Signal 123 has been set to approach". 
+The other broad class of messages are "commands".  These messages are intended to be one-to-one type messages. One node requests another node perform an operation. "Set signal block-1 to approach".  The subscribing node processes the command request and publishes a response. "Signal 123 has been set to approach". 
 
 > Since MQTT topics are being used to control message flow, the requesting node does not really know which actual node will respond to the command request. Any physical node could have subscribed to the topic in question.
 
@@ -29,11 +29,19 @@ Command message topics begin with the prefix of "cmd". Whether a "command" messa
 
 > MQTT does have a built in mechanism to ensure messages are delivered.  It is callEd Quality if Service (QOS).  It is a mechanism handled in the low level MQTT client library code.  Depending which client library you are using you may see different levels of support for QOS.  The lowest level of QOS, level 0 is fine to use for MQTT-LCP.
 
-Some common topic subscriptions ("node-one" is just an example node name):
 
-* cmd/trains/node/node-one/* - subscribe to all messages directly to node-one
+> In the examples a common set of names are used:<br />
+> * bayside - a section of the layout called "bayside"<br />
+> * bayside-tower - a computer running node application that deal with devices in the "bayside" section of the layout<br />
+> * bayside-switches - a node application controlling switches in "bayside"<br />
+> * bayside-sensors - a node application reporting data from sensors in "bayside"<br />
+> * desktop-throttle - a node application that represents a physical throttle<br />
+
+Some common topic subscriptions:
+
+* cmd/trains/node/bayside-switches/* - subscribe to all messages directed to node "bayside-switches"
 * cmd/trains/node/all/* - subscribes to messages directed in general to all nodes ("shutdown", etc)
-* cmd/trains/switch/node-one/+ - subscribe to all switch messages for node-one.
+* cmd/trains/switch/bayside-switches/+ - subscribe to all switch messages for "bayside-switches".
 * dt/trains/sensor/* - subscribe to all sensor messages
 * dt/trains/registry/+/fastclock - subscribe to fastclock messages
 
@@ -44,13 +52,13 @@ An MQTT-LCP network consists of physical computers connected to the TCP communic
 
 In the context of MQTT-LCP, the term "NODE" refers to an instance of an application running on a computer connected to the TCP bus. One computer may host multiple "NODES".
 
-> Your client node must have a unique name among all client nodes connecting to your broker. A best practice is to limit the client name to 20 characters consisting of lowercase a-z, 0-9, and hyphen. 
+> Your MQTT client must have a unique name among all client nodes connecting to your broker. A best practice is to limit the client name to 20 characters consisting of lowercase a-z, 0-9, and hyphen. The MQTT client names does not have to match the logical node name you use in NQTT-LCP but it is recommended to make them the same.  Application node "bayside-switches" is registered with MQTT as client "bayside-switches".
 
-> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "mypi4.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications. 
+> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "bayside-tower.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications as you may be running multiple application on one computer. Eg "bayside-tower" may be hosting both "bayside-switches" and "bayside-sensors". 
 
 A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
 
-For example, let assume a given node represents a tower.  In our example layout lets say there is an area called "bayside".  So you might call the computer controlling devices in this are of the layout as "bayside-tower".  Lets also assume that there are a set of switches controlled by a node application running on "bayside-tower" computer.  We can give this application the node name (mqtt client id) of "bayside-switches".  If we also control signals from the "bacside-tower" computer, we might give that application node the node name of "bayside-signals".
+For example, let assume a given node represents a prototype tower.  In our example layout lets say there is an area called "bayside".  So you might call the computer controlling devices in this are of the layout as "bayside-tower".  Lets also assume that there are a set of switches controlled by a node application running on "bayside-tower" computer.  We can give this application the node name (mqtt client id) of "bayside-switches".  If we also control signals from the "bayside-tower" computer, we might give that application node the node name of "bayside-signals".
 
 Command message topics might look like this:
 
@@ -61,7 +69,7 @@ Command message topics might look like this:
 
 The message topics used in MQTT-LCP follow a simple, multi-level pattern suggested by [Amazon AWS MQTT whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf)
 
-"msg-type/trains/topic-type/node-id/port-id/cmd-type"
+msg-type/trains/topic-type/node-id/subtopic/cmd-type
 
 
 * msg-type: MQTT-LCP follows the pattern recommended in the AWS:
@@ -77,16 +85,17 @@ The message topics used in MQTT-LCP follow a simple, multi-level pattern suggest
   - "cab" - a message published to control a loco direction/speed/functions
   - “signal” - set a signal to specific aspect 
   - "switch" - a message to control a binary device like a turnout or a light bulb
-
+* node-id: The name of the application node.
+* subtopic: Optional identifier a node may require for its own internal routing
+  -  cmd/trains/desktop-throttle/cab-1/res - a response send to "desktop-throttle" that the node will route internally to "cab-1"
+* cmd-type: only used on "cmd" type messages.  Indicates type of command:
+  - "req": request for an action to be taken. "throw a turnout"
+  - "res": response to an action request. "turnout was thrown" or "Error, could not throw turnout"
+  
 > Why "switch" and not "turnout"?<br />Many model railroad bus system use the term "turnout" to represent the motor that changes the state of a track turnout. The associated commands are often "throw" and "close".  This metafore is twisted a bit to control other devices like lights or animation controlled by stationary DCC decoders.  So instead of turning a light "on/off", they use the turnout commands "throw/close".<br />
 MQTT-LCP take a more generic case of "switch" representing anything that has a binary state.  "Open/close", "throw/close", "on/off", "activate/deactivate", and "1/0" can be all used within a switch request/response. Turnouts commands can be "throw" and "close" while light bulbs can be "on" and "off".  Whatever makes sense in a particular context.       
 
-* node-id: The MQTT client name.
-* port-id: The device port on the node being referenced
-* cmd-type: only used on "cmd" type messages.  Indicates type of command:
-  - "req": request for an action to be taken. "throw a turnout"
-  - "res": response to an action request. "turnout was thrown" or "Opps, could not throw turnout"
-  
+
 ## Message Body
 
 Message topics are used to control the routing of the messages.  They are similar to the address on a snail-mail envelop on the "to:" on an email.  The MQTT-LCP message body contains the contents of the message.
