@@ -6,7 +6,8 @@ The "PING" message is published periodically (every few seconds) from each MQTT-
 
 An example:
 
-Topic: `dt/trains/ping/mqtt-broker-supervisor`<br />
-Body: `{"ping": {"version": "1.0", "timestamp": 1590338760, "session-id": "dt:1590338760", "node-id": "mqtt-broker-supervisor", "state": {"reported": "ping"}}}
-`<br />
+Topic: `dt/trains/ping/bayside-switches`<br />
+Body: `{"ping": {"version": "1.0", "timestamp": 1590338760, "session-id": "dt:1590338760",`<br />
+`"node-id": "bayside-switches",`<br />
+`"state": {"reported": "ping"}}}`<br />
 
