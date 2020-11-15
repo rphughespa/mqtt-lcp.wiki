@@ -24,58 +24,49 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 `<br />
 
 Railcom Block Detector:<br />
-TopRailcom Block Detector:<br />
 Topic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-sensord", "port-id": "block-5-main", identity":"1234",`<br />
 `"state": {"reported": "entered"},`<br /> 
-`"metadata": {"type": "ic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
+`"metadata":{"type":"railcom"}}}
+
+Transponding Block Detector:<br />
+Topic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-sensord", "port-id": "block-5-main", identity":"1234",`<br />
 `"state": {"reported": "entered"},`<br /> 
-`"metadata": {"type": "railcom"}}}`<br />
-
-Transponding Block Detector:<br />
-Topic: `dt/trains/sensor/mqtt-rfid2/block-5-main`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "entere"}, , "metadata": {"type": "transponding"}}}
-`<br />
+`"metadata":{"type":"transponding"}}}`<br />
 
 Block Detector, Clear:<br />
-Topic: `dt/trains/sensor/mqtt-rfid2/block-5-main`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "clear"}}}
-`<br />
+Topic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-sensors", "port-id": "block-5-main",`<br />
+`"state": {"reported": "clear"}}}`<br />
 
-Spot Detector, RFID:<br />
-Topic: `dt/trains/sensor/mqtt-rfid2/block-5-entry`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-entry", "state": {"reported": "0078592d5c50"}, "metadata": {"type": "rfid"}}}
+RFID Detector: <br />
+Topic: `dt/trains/sensor/bayside-sensors/block-5-entry`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-sensors", "port-id": "block-5-entry", "identity":"0078592d5c50"`<br />
+`"state": {"reported": "detected"}, "metadata": {"type": "rfid"}}}
 `<br /> 
 
 Spot Detector IR, reed switch:<br />
-Topic: `dt/trains/sensor/mqtt-rfid2/block-5-entry`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-entry", "state": {"reported": "detected"}}}
-`<br /> 
+Topic: `dt/trains/sensor/bayside-sensors/block-5-entry`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-sensors", "port-id": "block-5-entry", '<br />
+`"state": {"reported": "detected"}}}`<br /> 
 
 Command station track power:<br />
-Topic: `dt/trains/sensor/mqtt-dcc-bridge/track`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "track", "state": {"reported": {"power":"off"}}`<br /> 
-
-In addition to reporting state of stationary components of the layout, the sensor message can be used to report the state of locos.
-
-Command station loco acquired:<br />
-Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-dcc-bridge", "port-id": "1234", "state": {"reported": "acquired"}, “metadata”:{“dcc-address”:”1234”, “name”:”prr-gg1-green-1234”}}}
-`<br /> 
-
-Command station loco released:<br />
-Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-dcc-bridge", "port-id": "1234", "state": {"reported": "released”}, “metadata”:{“dcc-address”:”1234”, “name”:”prr-gg1-green-1234”}}}
-`<br /> 
-
-Nodes that the "publish" sensor data message should also respond to command request for a report of the current state of the item in question.
+Topic: `dt/trains/sensor/mqtt-dcc-command/track`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "mqtt-dcc-command", "port-id": "power", `<br />
+`"state": {"reported": "off"}`<br /> 
 
 
+The registry keeps subscribes to all sensor messages and keeps an up to date list of the current statuses.  THis list can be obtained by request the sensor list from the registry.
+  
 Request for a sensor report:<br />
-Topic: `cmd/trains/sensor/harris-1/siding-north-east/req`<br />
+Topic: `cmd/trains/registry/harris-1/siding-north-east/req`<br />
 Body:`{"sensor": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": "report"}}}`<br />
 
 Response to a report request:<br />
