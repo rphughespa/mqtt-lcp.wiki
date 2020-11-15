@@ -5,29 +5,12 @@ NODE messages are targeted directly to a node application, not to any attached h
 
 ## Node Responses
 
-When a node sends a request type command it expects a command response.  The request to generally targeted to a specific port attached to a specific node.  The response to the request is directed back to the requesting node. The requesting node can then decide what actions are needed if a desired action has been taken, if an error has been reported or no response is received at all.
+When a node sends a request type command it expects a command response.  The request to generally targeted to a specific port attached to a specific node.  The response to the request is directed back to the requesting node using the "responde-to" data item in the request message body. The requesting node can then decide what actions are needed if a desired action has been taken, if an error has been reported or no response is received at all.
 
-### Session ID
-
-Two particular parts of the request body are very import in the request/response pair.  First, the request body must contain a session id that requestor uses to match responses to outstanding request.  A requestor may have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnout in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
-
-### Response-Topic
-
-The other important part of the request is the "response-topic".  It is used by the responder to properly "topic" its response.  Using a snail-mail, it is the return address.  The “from” in an email. 
-
-It is recommended that the response topic be the in this form:
-
-Topic: `cmd/trains/node/node-id'<br />
-
-To receive the responses, the requesting node would subscribe to:
-
-Subscribe: `cmd/trains/node/node-id`<br>
-
-Thereafter no matter what kind of request (track, cab,switch) was made by the requestor node, the responses could be received at one point in app. 
 
 ## Supervisor Commands
 
-With several computers running on the layout it is helpful to have a bit of automated control of the computers.  Especially with the Raspberry PI's and their clones.  It is important for these computers the They be shutdown cleanly.  Unlike ESP32s and Arduinos, "Pulling the plug" on a PI is a bad idea.
+With several computers running on the layout it is helpful to have a bit of automated control of the computers.  Especially with the Raspberry PI's and their clones.  It is important for these computers that they be shutdown cleanly.  Unlike ESP32s and Arduinos, "Pulling the plug" on a PI is a bad idea.
 
 There are two control commands a throttle can send to nodes: Shutdown, and Reboot:
 
@@ -41,9 +24,11 @@ On Linux:<br />`sudo shutdown -h now`<br />On Raspbian:<br />`sudo halt`<br />
 
 Shutdown:<br />
 Request: `cmd/trains/node/all/reg`<br />
-Body: `{"command": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "shutdown"}}}`<br />
+Body: `{"command": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093",`<br />
+'"node-id": "*all",`<br />
+`"state": {"desired": "shutdown"}}}`<br />
 
-> No response is expected from a shutdown or reboot command request
+> No response is expected from a shutdown or reboot command request, therefore no "response-to".
 
 ### Reboot
 
