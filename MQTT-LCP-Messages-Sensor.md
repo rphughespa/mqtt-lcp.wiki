@@ -6,28 +6,38 @@ One of the most important aspects of using computers to control a model railroad
 
 To answer these question many devices have been build that create electrical signals that represent the state of a part of the layout.  The MQTT-LCP sensor message is designed so we can translate these electrical signals into data that can be shared with nodes on the layout.
 
-The basic sensor message is very simple. It is a "dta" message that reports it data in the "state" tag of the body. The identity of the item being reported is encoded in the "node" and "port" tags. It should always be published whenever some state has changed.
+The basic sensor message is very simple. It is a "data" message that reports it data in the "state" tag of the body. The identity of the item being reported is encoded in the "node" and "port" tags. It should always be published whenever some state has changed.
 
 Examples:
 
 Switch:<br />
-Topic: `dt/trains/sensor/mqtt-rfid2/steel-mill-siding`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "steel-mill-siding", "state": {"reported": "thrown"}}}
-`<br />
+Topic: `dt/trains/sensor/bayside-sensors/steel-mill-siding`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-sensors", "port-id": "steel-mill-siding",`<br />
+`"state": {"reported": "thrown"}}}`<br />
 
 Simple Block Detector:<br />
-Topic: `dt/trains/sensor/mqtt-rfid2/block-5-main`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "occupied"}}}
+Topic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-sensors", "port-id": "block-5-main",`<br />
+`"state": {"reported": "occupied"}}}
 `<br />
 
 Railcom Block Detector:<br />
-Topic: `dt/trains/sensor/mqtt-rfid2/block-5-main`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "9876"}, , "metadata": {"type": "railcom"}}}
-`<br />
+TopRailcom Block Detector:<br />
+Topic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-sensord", "port-id": "block-5-main", identity":"1234",`<br />
+`"state": {"reported": "entered"},`<br /> 
+`"metadata": {"type": "ic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-sensord", "port-id": "block-5-main", identity":"1234",`<br />
+`"state": {"reported": "entered"},`<br /> 
+`"metadata": {"type": "railcom"}}}`<br />
 
 Transponding Block Detector:<br />
 Topic: `dt/trains/sensor/mqtt-rfid2/block-5-main`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "9876"}, , "metadata": {"type": "transponding"}}}
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121", "node-id": "mqtt-rfid2", "port-id": "block-5-main", "state": {"reported": "entere"}, , "metadata": {"type": "transponding"}}}
 `<br />
 
 Block Detector, Clear:<br />
