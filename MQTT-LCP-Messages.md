@@ -49,6 +49,8 @@ Some common topic subscriptions:
 
 Neither MQTT nor MQTT-LCP prescribe any single naming convention.  Both allow great flexibility in assigning names.  Although lower case "a-z", "0-9" and "-" is the recommended character set for names, how you use them is up to you.  For example you could use "m101" to identify a switch, or "steel-mill-siding" or "switch-101", or "bayside/steel-mill-siding", etc. 
 
+If your devices participate in club or meet-up events, you might may to adopt a simple prefix for your names.  Instead of "m101" or "bayside/steel-mill-siding" you might prepend you initials or other code: "abc-m101" or "abc-bayside/steel-mill-sidign".
+
 A difficulty in assigning names arises is when we use hardware contentrator in our layouts.  Assume that in a theoretical world we would have a single addressable compute device per hardware gizmo we deploy.  For each switch would have its own addessable inteligence. In terms of MQTT that might translate to an individual computer, say an esp32, attached to each switch motor.  THis arrangment might work but in the real world it would be a bit expensive and might have network issues with dozens of WIFI devices networked on your layout.
 
 Most of us use some sort of device control concentrator.  A stall motor controller that interfaces to 4 stall motors.  A server controller that controls 8 servos.  An Railcom reader that has 16 block detectors.  A single compute device may interface to one or more of these concentrator. MQTT messages need to get to the correct concentrator to tell it which of its connected devices to manipulate. 
@@ -71,17 +73,17 @@ For example, let assume a given node represents a prototype tower.  In our examp
 
 Command message topics might look like this:
 
-* "cmd/trains/node/bayside-switches/req"
-* "cmd/trains/node/bayside-signals/req"   
+* "cmd/trains/node/bayside-switches/steel-mill-siding/req"
+* "cmd/trains/node/bayside-signals/eb-main/req"   
 
 
 ## Ports
 
-Ports are logical representations of physical devices controlled by a application node.  An example would be a servo controlling a turnout.  A command request message published to the "bayside-switches" node might have a port specification of "steel-mill" that represents the siding turnout to the "steel mill" in the "bayside" section of the layout. 
+Ports are logical representations of physical devices controlled by a application node.  An example would be a servo controlling a turnout.  A command request message published to the "bayside-switches" node might have a port specification of "steel-mill-siding" that represents the siding turnout to the "steel mill" siding in the "bayside" section of the layout. 
 
-The application node "bayside-switches" would do the translation between "steel-mill" to whatever is needed address the controlling hardware device. For example, "steel-mill" might translate into "set pin 7 high on the "a" block of the port expander at address 0x78 on i2c bus 1".  
+The application node "bayside-switches" would do the translation between "steel-mill-siding" to whatever is needed address the controlling hardware device. For example, "steel-mill-siding" might translate into "set pin 7 high on the "a" block of the port expander at address 0x78 on i2c bus 1".  
 
-All of theses details are hidden from the node that published the request to move the turnout.  All requestor needs to know is "bayside-switches/steel-mill".  
+All of theses details are hidden from the node that published the request to move the turnout.  All requestor needs to know is "bayside-switches/steel-mill-siding".  
 
 
 
