@@ -59,9 +59,10 @@ Example:
 Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br /> 
 `"node-id": "mqtt-registry", "state": {"reported": "run"},`<br /> 
-`"metadata": {'<br />
+`"metadata": {`<br />
 `"current": {"epoch": 1590338228, "datetime": "2020-05-24T12:37:08},`<br />
 `"fastclock": {"epoch": 1590338272, "datetime": 2020-05-24T12:37:52}, "ratio": 4}}}}`<br />
+
 > "epoch" - seconds since Unix epoch (00:00:00 UTC on 1 January 1970)<br />
 "datetime" - ISO8601 format of local date and time (no time zone info)  
 
@@ -69,15 +70,24 @@ The fastclock can be stopped and reset (set to current time) via command request
 
 Stop the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "pause"}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+` "res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+` "node-id": "mqtt-registry", "port-id": "fastclock",`<br />
+` "state": {"desired": "pause"}}}`<br />
 
 Restart the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "run"}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+` "res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+` "node-id": "mqtt-registry", "port-id": "fastclock",`<br />
+` "state": {"desired": "run"}}}`<br />
 
 Reset the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "reset"}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+` "res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+` "node-id": "mqtt-registry", "port-id": "fastclock",`<br />
+` "state": {"desired": "reset"}}}`<br />
 
 ### Dashboard Message
 
