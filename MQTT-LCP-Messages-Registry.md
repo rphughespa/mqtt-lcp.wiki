@@ -19,13 +19,13 @@ The response from the registry node might be:
 
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
-` "node-id": "desktop-throttle",'<br />
+` "node-id": "desktop-throttle",`<br />
 ` "state": {"desired": {"report":"switches}, "reported": {"report":"switches}},`<br />
-` "metadata": {"name": "switches", "description": "collection of switches",'<br />
-`"items": [`<br />
-`{"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-east", "sensor": "dt/trains/sensor/bayside/siding-north-east"}},`<br />
-` {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-west", "sensor": "dt/trains/sensor/bayside/siding-north-west"}},`<br />
-` {"node-id": "bayside", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/bayside/siding-south-east", "sensor": "dt/trains/sensor/bayside1/siding-south-east"}},`<br />
+` "metadata": {"name": "switches", "description": "collection of switches",`<br />
+`"items": [`<br /><br />
+`{"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-east", "sensor": "dt/trains/sensor/bayside/siding-north-east"}},`<br /><br />
+` {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-west", "sensor": "dt/trains/sensor/bayside/siding-north-west"}},`<br /><br />
+` {"node-id": "bayside", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/bayside/siding-south-east", "sensor": "dt/trains/sensor/bayside1/siding-south-east"}},`<br /><br />
 ` {"node-id": "bayside", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/bayside/siding-south-west", "sensor": "dt/trains/sensor/bayside/siding-south-west"}}]}}}`<br />
 
 The response has information about four switches: Siding North East, Siding North West, Siding South East and Siding South West. For each switch the blocks attached to the entry, through and diverge aspect of the turnout are listed.  Also included is the topic to be used to send command to the switch and the topic subscription to monitor the status of the switch.
