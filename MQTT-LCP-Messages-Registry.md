@@ -21,14 +21,16 @@ Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
 ` "node-id": "desktop-throttle",`<br />
 ` "state": {"desired": {"report":"switches}, "reported": {"report":"switches}},`<br />
-` "metadata": {"name": "switches", "description": "collection of switches",`<br />
-`"items": [`<br /><br />
-`{"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-east", "sensor": "dt/trains/sensor/bayside/siding-north-east"}},`<br /><br />
-` {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-west", "sensor": "dt/trains/sensor/bayside/siding-north-west"}},`<br /><br />
-` {"node-id": "bayside", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/bayside/siding-south-east", "sensor": "dt/trains/sensor/bayside1/siding-south-east"}},`<br /><br />
-` {"node-id": "bayside", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/bayside/siding-south-west", "sensor": "dt/trains/sensor/bayside/siding-south-west"}}]}}}`<br />
+`"metadata": {`<br />
+`"inventory": {'<br />
+`"switches": {`<br /><br />
+`{"bayside/siding-north-east": {"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-east", "sensor": "bayside/siding-north-east"}},`<br /><br />
+`{"bayside/siding-north-west": {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-west", "sensor": "bayside/siding-north-west"}},`<br /><br />
+`{"bayside/siding-south-east": {"node-id": "bayside", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "South-east", "through": "north", "diverge": "siding-south"}, "command-topic": "cmd/trains/switch/bayside/siding-south-east", "sensor": "bayside/siding-south-east"}},`<br /><br />
+`{"bayside/siding-south-west": {"node-id": "bayside", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "north", "diverge": "siding-south"}, "command-topic": "cmd/trains/switch/bayside/siding-south-west", "sensor": "bayside/siding-south-west"}},`<br /><br />
+` {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": }}}}`<br />
 
-The response has information about four switches: Siding North East, Siding North West, Siding South East and Siding South West. For each switch the blocks attached to the entry, through and diverge aspect of the turnout are listed.  Also included is the topic to be used to send command to the switch and the topic subscription to monitor the status of the switch.
+The response has information about four switches: Siding North East, Siding North West, Siding South East and Siding South West. For each switch the blocks attached to the entry, through and diverge aspect of the turnout are listed.  Also included is the topic to be used to send command to the switch and the name of the sensor to monitor for the status of the switch.
 
 In addition to switch information, the registry node should report many different types of information:
 
@@ -109,30 +111,35 @@ Body: `{"registry": {"version": "1.0", "timestamp": 1590446006, "session-id": "d
 
 ### Discovery
 
-The information about signals, switches, and sensor definition data is fairly static.  It does not really change during the operation of the layout.  It can be stored in a persistent store, file system or database.  However, on startup of the layout the registry can collect this information dynamically from the nodes connected to the layout.  
+The information about signals, switches, and sensor definition data is fairly static.  It does not really change during the operation of the layout.  It can be stored in a persistent store, file system or database.  
 
-If configured to do so, the registry should send a each node a request for an "inventory" of what devices that node supports.  The request is sent just after the registry detects the first "ping" from a node after startup.  The "inventory" transaction follows the standard command request / response procedures.
+However, on startup of the layout the registry application can update this information by collecting information dynamically from the nodes connected to the layout.  
 
-Report Inventory:
+If configured to do so, the registry should send a each node a request for an "inventory" of what devices that node supports.  The request is sent just after the registry detects the first "ping" from a application node after it starts up.  The "inventory" transaction follows the standard command request / response procedures.
+
+Report Inventory request from registry to application node:
 
 Topic : `cmd/trains/node/bayside-switches/report/req`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 ` "res-topic": "cmd/trains/node/mqtt-registry/inventory/res",`<br />
-` "node-id": "throttle-one", "port-id":"report",`<br />
+` "node-id": "bayside-switches", "port-id":"report",`<br />
 ` "state": {"desired": {"report":"inventory"}}}}`<br />
 
 The response from the node might be:
+"inventory":{"sensors":{"siding-north":{"description":"siding north block","node-id":"mqtt-railcom","port-id":"siding-north","reported":"unknown","sensor-topic":"dt/trains/sensor/mqtt-railcom/siding-north","timestamp":0},"siding_south":{"description":"siding south block","node-id":"mqtt-railcom","port-id":"siding_south","reported":"unknown","sensor-topic":"dt/trains/sensor/mqtt-railcom/siding_south","timestamp":0}}}},"node-id":"mqtt-railcom","session-id":"req:1605462368","state":{"desired":{"report":"inventory"},"reported":{"report":"inventory"}},"timestamp":1605462368,"version":"1.0"}}
 
 Topic: `cmd/trains/node/mqtt-registry/inventory/res`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
 `"node-id": "mqtt-registry","port-id":"inventory",`<br />
 ` "state": {"desired": {"report":"inventory"}, "reported": {"report":"inventory"}},`<br />
-` "metadata": {"name": "switches", "description": "collection of switches",'<br />
-`"items": [`<br /><br />
-`{"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-east", "sensor": "dt/trains/sensor/bayside/siding-north-east"}},`<br /><br />
-` {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-west", "sensor": "dt/trains/sensor/bayside/siding-north-west"}},`<br /><br />
-` {"node-id": "bayside", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/bayside/siding-south-east", "sensor": "dt/trains/sensor/bayside1/siding-south-east"}},`<br /><br />
-` {"node-id": "bayside", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/bayside/siding-south-west", "sensor": "dt/trains/sensor/bayside/siding-south-west"}}]}}}`<br />
+` "metadata": {`<br />
+`"inventory": {'<br />
+`"switches": {`<br /><br />
+`{"bayside/siding-north-east": {"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-east", "sensor": "bayside/siding-north-east"}},`<br /><br />
+`{"bayside/siding-north-west": {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-west", "sensor": "bayside/siding-north-west"}},`<br /><br />
+`{"bayside/siding-south-east": {"node-id": "bayside", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "South-east", "through": "north", "diverge": "siding-south"}, "command-topic": "cmd/trains/switch/bayside/siding-south-east", "sensor": "bayside/siding-south-east"}},`<br /><br />
+`{"bayside/siding-south-west": {"node-id": "bayside", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "north", "diverge": "siding-south"}, "command-topic": "cmd/trains/switch/bayside/siding-south-west", "sensor": "bayside/siding-south-west"}},`<br /><br />
+` {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": }}}}`<br />
 
 
   
