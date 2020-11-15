@@ -67,20 +67,25 @@ In the context of MQTT-LCP, the term "NODE" refers to an instance of an applicat
 
 > To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "bayside-tower.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications as you may be running multiple applications on one computer. Eg "bayside-tower" may be hosting both "bayside-switches" and "bayside-sensors". 
 
-Depending on the layout and the devices deployed you might have a instance where one piece of hardware control devices in several sections of the layout.  Lets assume there are three sections in the layout, "bayside", "city", "rural".  It is possible that there might be a single servo concentrator that controls turnout servos in all three sections.  How can we address these turnout servo in the context of their sections.  How do we throw the turnout at the "steel mill" in "bayside" using "bayside/steel-siding" and close the turnout at "track 1" at the "station" in the "city" using "city/station-track-1" if both servos are connected to the same computer?
-
-The answer lies the magic of MQTT.  A application node must connect to MQTT using a unique client name.  But, that client node can subscribe to any number of topics.  If our example, lets call our program, application node, "mqtt-servos".  The we have that node subscribe to:
-* cmd/trains/node/mqtt-servos/*
-   
 A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
 
-For example, let assume a given node represents a prototype tower.  In our example layout lets say there is an area called "bayside".  So you might call the computer controlling devices in this are of the layout as "bayside-tower".  Lets also assume that there are a set of switches controlled by a node application running on "bayside-tower" computer.  We can give this application the node name (mqtt client id) of "bayside-switches".  If we also control signals from the "bayside-tower" computer, we might give that application node the node name of "bayside-signals".
+For example, lets assume a given node represents a prototype tower.  In our example layout lets say there is an area called "bayside".  So you might call the computer controlling devices in this are of the layout as "bayside-tower".  Lets also assume that there are a set of switches controlled by a node application running on "bayside-tower" computer.  We can give this application the node name (mqtt client id) of "bayside-switches".  If we also control signals from the "bayside-tower" computer, we might give that application node the node name of "bayside-signals".
 
 Command message topics might look like this:
 
 * "cmd/trains/node/bayside-switches/steel-mill-siding/req"
 * "cmd/trains/node/bayside-signals/eb-main/req"   
 
+Depending on the layout and the devices deployed you might have a instance where one piece of hardware controls devices in several sections of the layout.  Lets assume there are three sections in the layout, "bayside", "city", "rural".  It is possible that there might be a single servo concentrator that controls turnout servos in all three sections.  How can we address these turnout servo in the context of their sections?  How do we throw the turnout at the "steel mill" siding in "bayside" using "bayside/steel-siding" and close the turnout at "track 1" at the "station" in the "city" using "city/station-track-1" if both servos are connected to the same computer?
+
+The answer lies the magic of MQTT topics.  A application node must connect to MQTT using a unique client name.  But, that client node can subscribe to any number of topics.  If our example, lets call our program, application node, "mqtt-servos".  Then we have that node subscribe to:
+
+* cmd/trains/node/mqtt-servos/# - messages sent to the application node itself
+* cmd/trains/switches/bayside/# - messages sent to "bayside" switches
+* cmd/trains/swicthes/city/# - messages sent to "city" switches
+* cmd/trains/swicthes/rural/# - messages sent to "rural" switches
+
+The MQTT topics make it easy to adapt a logical view of the layout devices into the actual hardware needed to manipulate them.
 
 ## Ports
 
