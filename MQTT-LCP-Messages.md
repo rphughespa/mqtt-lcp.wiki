@@ -47,9 +47,9 @@ Some common topic subscriptions:
 
 ## A Rose by any other name...
 
-Neither MQTT nor MQTT-LCP prescribe any single nameing convention.  Both allow great flexibility in assigning names.  Although the lower case "a-z", "0-9" and "-" is the recommended character set for names, how you use them is up to you.  For example you could use "m101" to identify a switch, or "steel-mill-siding" or "switch-101", or "bayside/steel-mill-siding", etc. 
+Neither MQTT nor MQTT-LCP prescribe any single naming convention.  Both allow great flexibility in assigning names.  Although lower case "a-z", "0-9" and "-" is the recommended character set for names, how you use them is up to you.  For example you could use "m101" to identify a switch, or "steel-mill-siding" or "switch-101", or "bayside/steel-mill-siding", etc. 
 
-Where the difficulty in assign names arrises is when we use hardware contentrator in our layouts.  Assume is a theoretical world we would have a single addressable compute device per hardware gizmo we deploy.  For each switch would have its own addessable inteligence. In terms of MQTT that might translate to an individual computer, say an esp32, attached to each switch motor.  It might work but in the real world it would be a bit expensive and might have network issues with dozens of devices network on your layout.
+A difficulty in assigning names arises is when we use hardware contentrator in our layouts.  Assume that in a theoretical world we would have a single addressable compute device per hardware gizmo we deploy.  For each switch would have its own addessable inteligence. In terms of MQTT that might translate to an individual computer, say an esp32, attached to each switch motor.  THis arrangment might work but in the real world it would be a bit expensive and might have network issues with dozens of WIFI devices networked on your layout.
 
 Most of us use some sort of device control concentrator.  A stall motor controller that interfaces to 4 stall motors.  A server controller that controls 8 servos.  An Railcom reader that has 16 block detectors.  A single compute device may interface to one or more of these concentrator. MQTT messages need to get to the correct concentrator to tell it which of its connected devices to manipulate. 
 
@@ -59,11 +59,11 @@ To express this multiple levels of addressing, MQTT-LCP uses the terms "node" an
 
 An MQTT-LCP network consists of physical computers connected to the TCP communications bus (WI-FI or wired Ethernet). One of these computers runs the MQTT broker software. The other computers run applications that do messaging with the broker and interface to model railroad hardware (signals, buttons, switch motors, etc).  These applications may be running singly on a small computer like a ESP32 or Raspberry PI Zero or may be multi-tasked with other applications on larger computers like a Raspberry PI 4 (or clones).
 
-In the context of MQTT-LCP, the term "NODE" refers to an instance of an application running on a computer connected to the TCP bus. One computer may host multiple "NODES".
+In the context of MQTT-LCP, the term "NODE" refers to an instance of an application running on a computer connected to the TCP bus. One computer may host multiple "NODES". Each "NODE" would have its own client connect to the MQTT broker.
 
 > Your MQTT client must have a unique name among all client nodes connecting to your broker. A best practice is to limit the client name to 20 characters consisting of lowercase a-z, 0-9, and hyphen. The MQTT client names does not have to match the logical node name you use in NQTT-LCP but it is recommended to make them the same.  Application node "bayside-switches" is registered with MQTT as client "bayside-switches".
 
-> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "bayside-tower.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications as you may be running multiple application on one computer. Eg "bayside-tower" may be hosting both "bayside-switches" and "bayside-sensors". 
+> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "bayside-tower.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications as you may be running multiple applications on one computer. Eg "bayside-tower" may be hosting both "bayside-switches" and "bayside-sensors". 
 
 A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
 
@@ -77,15 +77,12 @@ Command message topics might look like this:
 
 ## Ports
 
-Ports are logical representations of physical devices controlled by a application node.  An example would be a servo controlling a turnout.  A command request message published to the "bayside-switches" node might have a port specification of "steel-mill" that represents the siding turnout to the "steel mill" in the "bayside" section of the layout.
+Ports are logical representations of physical devices controlled by a application node.  An example would be a servo controlling a turnout.  A command request message published to the "bayside-switches" node might have a port specification of "steel-mill" that represents the siding turnout to the "steel mill" in the "bayside" section of the layout. 
 
-## A Rose by any other name...
+The application node "bayside-switches" would do the translation between "steel-mill" to whatever is needed address the controlling hardware device. For example, "steel-mill" might translate into "set pin 7 high on the "a" block of the port expander at address 0x78 on i2c bus 1".  
 
-Neither MQTT nor MQTT-LCP prescribe any single nameing convention.  Both allow great flexibility in assigning names.  Although the lower case "a-z", "0-9" and "-" is the recommended character set for names, how you use them is up to you.  For example you could use "m101" to identify a switch, or "steel-mill-siding" or "switch-101", or "bayside/steel-mill-siding", etc. 
+All of theses details are hidden from the node that published the request to move the turnout.  All requestor needs to know is "bayside-switches/steel-mill".  
 
-Where the difficulty in assign names arrises is when we use hardware contentrator in our layouts.  Assume is a theoretical world we would have a single addressable compute device per hardware gizmo we deploy.  For each switch would have its own addessable inteligence. In terms of MQTT that might translate to an individual computer, say an esp32, attached to each switch motor.  It might work but in the real world it would be a bit expensive and might have network issues with dozens of devices network on your layout.
-
-Most of us use some sort of device control concentrator.  A stall motor controller that interfaces to 4 stall motors.  A server controller that controls 8 servos.  An Railcom reader that has 16 block detectors.  A single compute device may interface to one or more of the concentrator.
 
 
 ## Message Topics
