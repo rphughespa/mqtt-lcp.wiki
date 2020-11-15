@@ -24,36 +24,36 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 `<br />
 
 Railcom Block Detector:<br />
-Topic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
+Topic: `dt/trains/sensor/bayside-sensors/block-6-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-sensord", "port-id": "block-5-main", identity":"1234",`<br />
+`"node-id": "bayside-sensord", "port-id": "block-6-main", identity":"1234",`<br />
 `"state": {"reported": "entered"},`<br /> 
 `"metadata":{"type":"railcom"}}}
 
 Transponding Block Detector:<br />
-Topic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
+Topic: `dt/trains/sensor/bayside-sensors/block-7-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-sensord", "port-id": "block-5-main", identity":"1234",`<br />
+`"node-id": "bayside-sensord", "port-id": "block-7-main", identity":"1234",`<br />
 `"state": {"reported": "entered"},`<br /> 
 `"metadata":{"type":"transponding"}}}`<br />
 
 Block Detector, Clear:<br />
-Topic: `dt/trains/sensor/bayside-sensors/block-5-main`<br />
+Topic: `dt/trains/sensor/bayside-sensors/block-8-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-sensors", "port-id": "block-5-main",`<br />
+`"node-id": "bayside-sensors", "port-id": "block-8-main",`<br />
 `"state": {"reported": "clear"}}}`<br />
 
 RFID Detector: <br />
-Topic: `dt/trains/sensor/bayside-sensors/block-5-entry`<br />
+Topic: `dt/trains/sensor/bayside-sensors/block-9-entry`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-sensors", "port-id": "block-5-entry", "identity":"0078592d5c50"`<br />
+`"node-id": "bayside-sensors", "port-id": "block-9-entry", "identity":"0078592d5c50"`<br />
 `"state": {"reported": "detected"}, "metadata": {"type": "rfid"}}}
 `<br /> 
 
 Spot Detector IR, reed switch:<br />
-Topic: `dt/trains/sensor/bayside-sensors/block-5-entry`<br />
+Topic: `dt/trains/sensor/bayside-sensors/block-10-entry`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-sensors", "port-id": "block-5-entry", '<br />
+`"node-id": "bayside-sensors", "port-id": "block-10-entry", '<br />
 `"state": {"reported": "detected"}}}`<br /> 
 
 Command station track power:<br />
@@ -72,4 +72,31 @@ Body:`{"sensor": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:
 Response to a report request:<br />
 Topic: `cmd/trains/node/throttle1/res`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", `<br />`"state": {"desired": "report", "reported": "closed"}}}`<br />
+---
+Report Switches:
+
+Topic : `cmd/trains/registry/mqtt-registry/report/req`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br /> 
+`"node-id": "mqtt-registry", "port-id":"report"`<br />
+`"state": {"desired": {"report":"sensors"}}}`<br />
+
+The response from the registry node might be:
+
+
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
+` "node-id": "desktop-throttle",`<br />
+` "state": {"desired": {"report":"sensors}, "reported": {"report":"sensors}},`<br />
+`"metadata": {`<br />
+`"inventory": {`<br />
+`"sensors": {`<br /><br />
+`{"bayside-sensors/steel-mill-siding":'<br />
+`{"node-id": "bayside-sensors", "port-id": "steel-mill-siding", "description": "Siding North East",`<br />
+`"reported": "thrown", "sensor-topic": "dt/trains/sensor/bayside-sensors/steel-mill-siding"}},`<br /><br />
+
+`{"bayside/siding-north-west": {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-west", "sensor": "bayside/siding-north-west"}},`<br /><br />
+`{"bayside/siding-south-east": {"node-id": "bayside", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "South-east", "through": "north", "diverge": "siding-south"}, "command-topic": "cmd/trains/switch/bayside/siding-south-east", "sensor": "bayside/siding-south-east"}},`<br /><br />
+`{"bayside/siding-south-west": {"node-id": "bayside", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "north", "diverge": "siding-south"}, "command-topic": "cmd/trains/switch/bayside/siding-south-west", "sensor": "bayside/siding-south-west"}},`<br /><br />
+` {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": }}}}`<br />
 
