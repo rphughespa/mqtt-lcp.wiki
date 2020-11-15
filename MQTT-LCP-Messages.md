@@ -32,9 +32,13 @@ Command message topics begin with the prefix of "cmd". Whether a "command" messa
 
 Two particular parts of the request body are very import in the request/response pair.  First, the request body must contain a session id that requestor uses to match responses to outstanding request.  A requestor may have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnout in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
 
-### Respond-to
+### Session ID
 
-The other important part of the request is the "response-topic".  It is used by the responder to properly "topic" its response.  Using a snail-mail, it is the return address.  The “from” in an email. 
+Two particular parts of the request body are very import in the request/response pair.  First, the request body must contain a session id that requestor uses to match responses to outstanding request.  A requestor may have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnout in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
+
+### Respond To
+
+The other important part of the request is the "respond-to".  It is used by the responder as the topic os the response it publishes to the requestor.  In snail-mail terms, it is the return address or in email it is the “from”. 
 
 It is recommended that the response topic be the in this form:
 
