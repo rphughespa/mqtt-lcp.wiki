@@ -60,8 +60,10 @@ Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br /> 
 `"node-id": "mqtt-registry", "state": {"reported": "run"},`<br /> 
 `"metadata": {'<br />
-`"current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8},`<br />
-`"fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}`<br />
+`"current": {"epoch": 1590338228, "datetime": "2020-05-24T12:37:08},`<br />
+`"fastclock": {"epoch": 1590338272, "datetime": 2020-05-24T12:37:52}, "ratio": 4}}}}`<br />
+> "epoch" - seconds since Unix epoch (00:00:00 UTC on 1 January 1970)<br />
+"datetime" - ISO8601 format of local date and time (no time zone info)  
 
 The fastclock can be stopped and reset (set to current time) via command request sent to the regsitry:
 
