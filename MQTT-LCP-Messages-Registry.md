@@ -9,15 +9,26 @@ An example exchange might be to request a list of switches(turnouts) on the layo
 Report Switches:
 
 Topic : `cmd/trains/registry/mqtt-registry/report/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": {"report":"switches"}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br /> 
+`"node-id": "mqtt-registry", "port-id":"report"`<br />
+`"state": {"desired": {"report":"switches"}}}`<br />
 
 The response from the registry node might be:
 
 
-Topic: `cmd/trains/node/throttle-one/res`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139", "node-id": "mqtt-registry", "state": {"desired": {"report":"switches}, "reported": {"report":"switches}},`<br />` "metadata": {"name": "switches", "description": "collection of switches", "items": [`<br />`{"node-id": "harris01", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-east", "sensor": "dt/trains/sensor/harris01/siding-north-east"}},`<br />` {"node-id": "harris01", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-west", "sensor": "dt/trains/sensor/harris01/siding-north-west"}},`<br />` {"node-id": "harris01", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-east", "sensor": "dt/trains/sensor/harris01/siding-south-east"}},`<br />` {"node-id": "harris01", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-west", "sensor": "dt/trains/sensor/harris01/siding-south-west"}}]}}}`<br />
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
+` "node-id": "desktop-throttle",'<br />
+` "state": {"desired": {"report":"switches}, "reported": {"report":"switches}},`<br />
+` "metadata": {"name": "switches", "description": "collection of switches",'<br />
+`"items": [`<br />
+`{"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-east", "sensor": "dt/trains/sensor/bayside/siding-north-east"}},`<br />
+` {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/bayside/siding-north-west", "sensor": "dt/trains/sensor/bayside/siding-north-west"}},`<br />
+` {"node-id": "bayside", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/bayside/siding-south-east", "sensor": "dt/trains/sensor/bayside1/siding-south-east"}},`<br />
+` {"node-id": "bayside", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/bayside/siding-south-west", "sensor": "dt/trains/sensor/bayside/siding-south-west"}}]}}}`<br />
 
-The response has information about four switches: Siding North East, Siding North West, Siding South East and Siding South West. For each switch the blocks attached to the entry, through and diverge aspect of the turnout are listed.  Also included is the topic to be used to send command to the switch and the topic to subscribe to to monitor the status of the switch.
+The response has information about four switches: Siding North East, Siding North West, Siding South East and Siding South West. For each switch the blocks attached to the entry, through and diverge aspect of the turnout are listed.  Also included is the topic to be used to send command to the switch and the topic subscription to monitor the status of the switch.
 
 In addition to switch information, the registry node should report many different types of information:
 
@@ -46,11 +57,11 @@ Since the fastclock can be paused, the "state" tag reports whether the fast cloc
 Example:
 
 Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
-Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
-"node-id": "mqtt-registry", "state": {"reported": "run"}, 
-"metadata": {
-"current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8}, "fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}
-`<br />
+Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br /> 
+`"node-id": "mqtt-registry", "state": {"reported": "run"},`<br /> 
+`"metadata": {'<br />
+`"current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8},`<br />
+`"fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}`<br />
 
 The fastclock can be stopped and reset (set to current time) via command request sent to the regsitry:
 
