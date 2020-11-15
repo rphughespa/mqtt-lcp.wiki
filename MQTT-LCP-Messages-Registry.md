@@ -22,7 +22,7 @@ Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "r
 ` "node-id": "desktop-throttle",`<br />
 ` "state": {"desired": {"report":"switches}, "reported": {"report":"switches}},`<br />
 `"metadata": {`<br />
-`"inventory": {'<br />
+`"inventory": {`<br />
 `"switches": {`<br /><br />
 `{"bayside/siding-north-east": {"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-east", "sensor": "bayside/siding-north-east"}},`<br /><br />
 `{"bayside/siding-north-west": {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-west", "sensor": "bayside/siding-north-west"}},`<br /><br />
@@ -133,7 +133,7 @@ Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "r
 `"node-id": "mqtt-registry","port-id":"inventory",`<br />
 ` "state": {"desired": {"report":"inventory"}, "reported": {"report":"inventory"}},`<br />
 ` "metadata": {`<br />
-`"inventory": {'<br />
+`"inventory": {`<br />
 `"switches": {`<br /><br />
 `{"bayside/siding-north-east": {"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-east", "sensor": "bayside/siding-north-east"}},`<br /><br />
 `{"bayside/siding-north-west": {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-west", "sensor": "bayside/siding-north-west"}},`<br /><br />
