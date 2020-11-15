@@ -6,6 +6,8 @@ One of the most important aspects of using computers to control a model railroad
 
 To answer these question many devices have been build that create electrical signals that represent the state of a part of the layout.  The MQTT-LCP sensor message is designed so we can translate these electrical signals into data that can be shared with nodes on the layout.
 
+## Publish Sensor State Changes
+
 The basic sensor message is very simple. It is a "data" message that reports it data in the "state" tag of the body. The identity of the item being reported is encoded in the "node" and "port" tags. It should always be published whenever some state has changed.
 
 Examples:
@@ -62,13 +64,14 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339128, "session-id": "dt:
 `"node-id": "mqtt-dcc-command", "port-id": "power", `<br />
 `"state": {"reported": "on"}`<br /> 
 
+## Sensor Report
 
-The registry keeps subscribes to all sensor messages and keeps an up to date list of the current statuses.  THis list can be obtained by request the sensor list from the registry.
+The registry subscribes to all sensor messages and maintains an up to date list of the current sensor statuses.  This list can be obtained by making a request for the sensor report from the registry.
   
 Request for a sensor report:<br />
 
 
-Report Switches:
+Report Sensors:
 
 Topic : `cmd/trains/registry/mqtt-registry/report/req`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
@@ -85,37 +88,37 @@ Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "r
 `"metadata": {`<br />
 `"inventory": {`<br />
 `"sensors": {`<br /><br />
-`{"bayside-sensors/steel-mill-siding":'<br />
+`{"bayside-sensors/steel-mill-siding":`<br />
 `{"node-id": "bayside-sensors", "port-id": "steel-mill-siding", "description": "Steel Mill Siding",`<br />
-`"timestamp": 1590339121, '<br />
-`"reported": "thrown", "sensor-topic": "dt/trains/sensor/bayside-sensors/steel-mill-siding"}},`<br /><br />
-`{"bayside-sensors/block-5-main":'<br />
+`"reported": "thrown", "timestamp": 1590339121, `<br />
+`"sensor-topic": "dt/trains/sensor/bayside-sensors/steel-mill-siding"}},`<br /><br />
+`{"bayside-sensors/block-5-main":`<br />
 `{"node-id": "bayside-sensors", "port-id": "block-5-main", "description": "Block 5 Main",`<br />
-`"timestamp": 1590339122, '<br />
-`"reported": "occupied", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-5-main"}},`<br /><br />
-`{"bayside-sensors/block-6-main":'<br />
+`"reported": "occupied", "timestamp": 1590339122, `<br />
+`"sensor-topic": "dt/trains/sensor/bayside-sensors/block-5-main"}},`<br /><br />
+`{"bayside-sensors/block-6-main":`<br />
 `{"node-id": "bayside-sensors", "port-id": "/block-6-main", "description": "Block 6 Main",`<br />
-`"timestamp": 1590339123, '<br />
-`"reported": "entered", "identity": "1234", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-6-main"}},`<br /><br />
-`{"bayside-sensors/block-7-main":'<br />
+`"reported": "entered", "identity": "1234","timestamp": 1590339123,`<br />
+`"sensor-topic": "dt/trains/sensor/bayside-sensors/block-6-main"}},`<br /><br />
+`{"bayside-sensors/block-7-main":`<br />
 `{"node-id": "bayside-sensors", "port-id": "/block-7-main", "description": "Block 7 Main",`<br />
-`"timestamp": 1590339124, '<br />
-`"reported": "exited", "identity": "4321", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-7-main"}},`<br /><br />
-`{"bayside-sensors/block-8-main":'<br />
+`"reported": "exited", "identity": "4321", "timestamp": 1590339124,`<br />
+`"sensor-topic": "dt/trains/sensor/bayside-sensors/block-7-main"}},`<br /><br />
+`{"bayside-sensors/block-8-main":`<br />
 `{"node-id": "bayside-sensors", "port-id": "/block-8-main", "description": "Block 8 Main",`<br />
-`"timestamp": 1590339125, '<br />
-`"reported": "clear", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-8-main"}},`<br /><br />
-`{"bayside-sensors/block-9-entry":'<br />
+`"reported": "clear", "timestamp": 1590339125,`<br />
+`"sensor-topic": "dt/trains/sensor/bayside-sensors/block-8-main"}},`<br /><br />
+`{"bayside-sensors/block-9-entry":`<br />
 `{"node-id": "bayside-sensors", "port-id": "/block-9-entry", "description": "Block 9 Entry",`<br />
-`"timestamp": 1590339126, '<br />
-`"reported": "detected", "identity":"0078592d5c50", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-9-entry"}},`<br /><br />
-`{"bayside-sensors/block-10-entry":'<br />
+`"reported": "detected", "identity":"0078592d5c50", "timestamp": 1590339126,`<br />
+`"sensor-topic": "dt/trains/sensor/bayside-sensors/block-9-entry"}},`<br /><br />
+`{"bayside-sensors/block-10-entry":`<br />
 `{"node-id": "bayside-sensors", "port-id": "/block-10-entry", "description": "Block 10 Entry",`<br />
-`"timestamp": 1590339127, '<br />
-`"reported": "detected", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-10-entry"}},`<br /><br />
-`{"bayside-sensors/mqtt-dcc-command/power":'<br />
+`"reported": "detected", "timestamp": 1590339127,`<br />
+`"sensor-topic": "dt/trains/sensor/bayside-sensors/block-10-entry"}},`<br /><br />
+`{"bayside-sensors/mqtt-dcc-command/power":`<br />
 `{"node-id": "mqtt-dcc-command", "port-id": "power", "description": "Command Station Power",`<br />
-`"timestamp": 1590339128, '<br />
-`"reported": "on", "sensor-topic": "dt/trains/sensor/mqtt-dcc-command/power"}},`<br /><br />
- }}}}`<br />
+`"reported": "on", "timestamp": 1590339128,`<br />
+`"sensor-topic": "dt/trains/sensor/mqtt-dcc-command/power"}},`<br /><br />
+ `}}}}`<br />
 
