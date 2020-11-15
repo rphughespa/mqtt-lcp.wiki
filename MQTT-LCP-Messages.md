@@ -165,7 +165,7 @@ There are some common elements in all the MQTT-LCP JSON message bodies:
 * "node-id" : The application node id to receive the message. Matches node-id in message topics.
 * "port-id" : The port on the receiving node to which the message is to be applied.  Matches port-id in the message topic
 * "identity" : Optional. The identificatio of a specific item like a loco or rfid tag.
-* "res-topic" " Message topic to be used in the response to a command request.  The "return address".
+* "respond-to" " Message topic to be used in the response to a command request.  The "return address".
 * "state" : The state being requested to be changed or the current state being reported.
 * * State has two sub elements:
 * * * desired : The state to which the port is to be changed: "close", "off", etc. Used in command type messages
@@ -207,7 +207,7 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br /> 
 `"node-id": "desktop-throttle", "port-id": "siding-north-east",`<br /> 
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br /> 
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br /> 
 `"state": {"desired": "close"}}}`<br />
 
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
