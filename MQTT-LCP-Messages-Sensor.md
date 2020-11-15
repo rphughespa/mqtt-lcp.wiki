@@ -33,8 +33,8 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 Transponding Block Detector:<br />
 Topic: `dt/trains/sensor/bayside-sensors/block-7-main`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-sensord", "port-id": "block-7-main", identity":"1234",`<br />
-`"state": {"reported": "entered"},`<br /> 
+`"node-id": "bayside-sensord", "port-id": "block-7-main", identity":"4321",`<br />
+`"state": {"reported": "exited"},`<br /> 
 `"metadata":{"type":"transponding"}}}`<br />
 
 Block Detector, Clear:<br />
@@ -66,13 +66,8 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 The registry keeps subscribes to all sensor messages and keeps an up to date list of the current statuses.  THis list can be obtained by request the sensor list from the registry.
   
 Request for a sensor report:<br />
-Topic: `cmd/trains/registry/harris-1/siding-north-east/req`<br />
-Body:`{"sensor": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": "report"}}}`<br />
 
-Response to a report request:<br />
-Topic: `cmd/trains/node/throttle1/res`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "siding-north-east", `<br />`"state": {"desired": "report", "reported": "closed"}}}`<br />
----
+
 Report Switches:
 
 Topic : `cmd/trains/registry/mqtt-registry/report/req`<br />
@@ -83,7 +78,6 @@ Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "r
 
 The response from the registry node might be:
 
-
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
 ` "node-id": "desktop-throttle",`<br />
@@ -92,8 +86,24 @@ Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "r
 `"inventory": {`<br />
 `"sensors": {`<br /><br />
 `{"bayside-sensors/steel-mill-siding":'<br />
-`{"node-id": "bayside-sensors", "port-id": "steel-mill-siding", "description": "Siding North East",`<br />
+`{"node-id": "bayside-sensors", "port-id": "steel-mill-siding", "description": "Steel Mill Siding",`<br />
 `"reported": "thrown", "sensor-topic": "dt/trains/sensor/bayside-sensors/steel-mill-siding"}},`<br /><br />
+`{"bayside-sensors/block-5-main":'<br />
+`{"node-id": "bayside-sensors", "port-id": "block-5-main", "description": "Block 5 Main",`<br />
+`"reported": "occupied", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-5-main"}},`<br /><br />
+`{"bayside-sensors/block-6-main":'<br />
+`{"node-id": "bayside-sensors", "port-id": "/block-6-main", "description": "Block 6 Main",`<br />
+`"reported": "entered", "identity": "1234", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-6-main"}},`<br /><br />
+`{"bayside-sensors/block-7-main":'<br />
+`{"node-id": "bayside-sensors", "port-id": "/block-7-main", "description": "Block 7 Main",`<br />
+`"reported": "exited", "identity": "4321", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-7-main"}},`<br /><br />
+`{"bayside-sensors/block-8-main":'<br />
+`{"node-id": "bayside-sensors", "port-id": "/block-8-main", "description": "Block 8 Main",`<br />
+`"reported": "clear", "sensor-topic": "dt/trains/sensor/bayside-sensors/block-8-main"}},`<br /><br />
+
+
+
+
 
 `{"bayside/siding-north-west": {"node-id": "bayside", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-west", "sensor": "bayside/siding-north-west"}},`<br /><br />
 `{"bayside/siding-south-east": {"node-id": "bayside", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "South-east", "through": "north", "diverge": "siding-south"}, "command-topic": "cmd/trains/switch/bayside/siding-south-east", "sensor": "bayside/siding-south-east"}},`<br /><br />
