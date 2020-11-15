@@ -28,7 +28,23 @@ Command message topics begin with the prefix of "cmd". Whether a "command" messa
 > Response? Why do nodes need to send a response?<br />Please remember that MQTT is a distributed message system. The node making a request does not directly communicate with the node that will perform the operation.  All messaging is indirect via a broker computer.  Without a response mechanism, the requestor does not know if its request was even received let alone successfully carried out. 
 
 > MQTT does have a built in mechanism to ensure messages are delivered.  It is callEd Quality if Service (QOS).  It is a mechanism handled in the low level MQTT client library code.  Depending which client library you are using you may see different levels of support for QOS.  The lowest level of QOS, level 0 is fine to use for MQTT-LCP.
+### Session ID
 
+Two particular parts of the request body are very import in the request/response pair.  First, the request body must contain a session id that requestor uses to match responses to outstanding request.  A requestor may have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnout in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
+
+### Respond-to
+
+The other important part of the request is the "response-topic".  It is used by the responder to properly "topic" its response.  Using a snail-mail, it is the return address.  The “from” in an email. 
+
+It is recommended that the response topic be the in this form:
+
+Topic: `cmd/trains/node/node-id'<br />
+
+To receive the responses, the requesting node would subscribe to:
+
+Subscribe: `cmd/trains/node/node-id`<br>
+
+Thereafter no matter what kind of request (track, cab,switch) was made by the requestor node, the responses could be received at one point in app. 
 
 > In the examples a common set of names are used:<br />
 > * bayside - a section of the layout called "bayside"<br />
