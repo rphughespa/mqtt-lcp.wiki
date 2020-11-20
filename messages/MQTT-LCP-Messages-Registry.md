@@ -9,13 +9,19 @@ An example exchange might be to request a list of switches(turnouts) on the layo
 Report Switches:
 
 Topic : `cmd/trains/registry/mqtt-registry/report/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "report"},"metadata":{"type":"switches"}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "throttle-one",`<br />
+`"state": {"desired": "report"},"metadata":{"type":"switches"}}}`<br />
 
 The response from the registry node might be:
 
-
 Topic: `cmd/trains/node/throttle-one/res`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139", "node-id": "mqtt-registry", "state": {"desired": "report", "reported": "report"},`<br />` "metadata": {"name": "switches", "description": "collection of switches", "items": [`<br />`{"node-id": "harris01", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-east", "sensor": "dt/trains/sensor/harris01/siding-north-east"}},`<br />` {"node-id": "harris01", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-west", "sensor": "dt/trains/sensor/harris01/siding-north-west"}},`<br />` {"node-id": "harris01", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-east", "sensor": "dt/trains/sensor/harris01/siding-south-east"}},`<br />` {"node-id": "harris01", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-west", "sensor": "dt/trains/sensor/harris01/siding-south-west"}}]}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-registry",`<br />
+`"state": {"desired": "report", "reported": "report"},`<br />
+`"metadata": {"name": "switches", "description": "collection of switches",`<br />
+`"items": [`<br />`{"node-id": "harris01", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-east", "sensor": "dt/trains/sensor/harris01/siding-north-east"}},`<br />` {"node-id": "harris01", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-west", "sensor": "dt/trains/sensor/harris01/siding-north-west"}},`<br />` {"node-id": "harris01", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-east", "sensor": "dt/trains/sensor/harris01/siding-south-east"}},`<br />` {"node-id": "harris01", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-west", "sensor": "dt/trains/sensor/harris01/siding-south-west"}}]}}}`<br />
 
 The response has information about four switches: Siding North East, Siding North West, Siding South East and Siding South West. For each switch the blocks attached to the entry, through and diverge aspect of the turnout are listed.  Also included is the topic to be used to send command to the switch and the topic to subscribe to to monitor the status of the switch.
 
