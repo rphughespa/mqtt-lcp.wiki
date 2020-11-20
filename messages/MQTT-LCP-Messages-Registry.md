@@ -94,7 +94,7 @@ The registry subscribes to all PING messages published by the node applications.
 Topic: `dt/trains/registry/mqtt-registry/dashboard`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590446006, "session-id": "dt1590446006",`<br />
 `"node-id": "mqtt-registry","port-id":"dashboard",`<br />
-`"state": {"desired": "report", "reported": "report"},`<br />
+`"state":{"reported":{"report":"dashboard"}},`<br />
 `"metadata": {"name": "dashboard", "description": "dashboard of running applications",`<br />
 `"nodes": {`<br />
 `"mqtt-broker-supervisor":{"node-id": "mqtt-broker-supervisor", "timestamp": 1590445994, "status": "run"},`<br />
