@@ -1,4 +1,4 @@
-# MQTT-LCP Messages Cab
+# MQTT-LCP Cab Messages
 ## Cab Messages
 
 CAB messages are used by throttles to pass requests to the command center.  It is assumed the actual physical command center is attached to a node application that is part of the MQTT-LCP network.
