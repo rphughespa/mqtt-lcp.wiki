@@ -95,15 +95,14 @@ Topic: `dt/trains/registry/mqtt-registry/dashboard`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590446006, "session-id": "dt1590446006",`<br />
 `"node-id": "mqtt-registry","port-id":"dashboard",`<br />
 `"state": {"desired": "report", "reported": "report"},`<br />
-`"metadata": {"name": "dashboard", "description": "dashboard of running applications",'<br />
-`"items": [`<br />
-`{"node-id": "mqtt-broker-supervisor", "timestamp": 1590445994, "state": "run"},`<br />
-`{"node-id": "mqtt-registry", "timestamp": 1590445994, "state": "run"},`<br />
-`{"node-id": "mqtt-zero1-supervisor", "timestamp": 0, "state": "error"},`<br />
-`{"node-id": "mqtt-zero2-supervisor", "timestamp": 1590445997, "state": "run"},`<br />
-`{"node-id": "mqtt-zero3-supervisor", "timestamp": 1590445993, "state": "run"},`<br />
-`{"node-id": "mqtt-rfid1", "timestamp": 0, "state": "error"},`<br />
-`{"node-id": "mqtt-rfid2", "timestamp": 0, "state": "error"}]}}}`<br />
+`"metadata": {"name": "dashboard", "description": "dashboard of running applications",`<br />
+`"nodes": {`<br />
+`"mqtt-broker-supervisor":{"node-id": "mqtt-broker-supervisor", "timestamp": 1590445994, "status": "run"},`<br />
+`"mqtt-registry":{"node-id": "mqtt-registry", "timestamp": 1590445994, "status": "run"},`<br />
+`"mqtt-bayside-tower-supervisor":{"node-id": "mqtt-zero1-supervisor", "timestamp": 0, "status": "error"},`<br />
+`"mqtt-city-tower-supervisor":{"node-id": "mqtt-zero2-supervisor", "timestamp": 1590445997, "status": "run"},`<br />
+`"mqtt-rural-tower-supervisor": {"node-id": "mqtt-zero3-supervisor", "timestamp": 1590445993, "status": "run"}}}}`<br />
+
 
 ### Discovery
 
