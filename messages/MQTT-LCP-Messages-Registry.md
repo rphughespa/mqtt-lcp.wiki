@@ -11,7 +11,7 @@ Report Switches:
 Topic : `cmd/trains/registry/mqtt-registry/report/req`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
-`"node-id": "throttle-one",`<br />
+`"node-id": "mqtt-registry","port-id":"report", `<br />
 `"state": {"desired": {"report":"switches"}`<br />
 
 
@@ -19,7 +19,7 @@ The response from the registry node might be:
 
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
-`"node-id": "mqtt-registry",`<br />
+`"node-id": "desktop-throttle",`<br />
 `"state":{"desired":{"report":"switches"},"reported":{"report":"switches"}},`<br />
 `"metadata": {"name": "switches", "description": "collection of switches",`<br />
 `"items": [`<br />
@@ -56,26 +56,36 @@ Since the fastclock can be paused, the "state" tag reports whether the fast cloc
 
 Example:
 
-Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br /> 
-`"node-id": "mqtt-registry", "state": {"reported": "run"},'<br /> 
-`"metadata": {
-`"current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8},`<br />
-`"fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}`<br />
+`"node-id:": "mqtt-registry",`<br />
+`"state": {"reported": "run"},`<br /> 
+`"metadata": {"fastclock": {`<br />
+`"current": {"epoch": 1605207418, "datetime": "2020-11-12T13:56:58"},`<br /> 
+`"fastclock":{"epoch": 1605213628, "datetime": "2020-11-12T15:40:28"},`<br />
+`"ratio": 4}}}}`<br />
 
 The fastclock can be stopped and reset (set to current time) via command request sent to the regsitry:
 
 Stop the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "pause"}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
+`"state": {"desired": "pause"}}}`<br />
 
 Restart the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "run"}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",'<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
+`"state": {"desired": "run"}}}`<br />
 
 Reset the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "port-id": "fastclock", "res-topic": "cmd/trains/node/throttle-one/res", "state": {"desired": "reset"}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
+`"state": {"desired": "reset"}}}`<br />
 
 ### Dashboard Message
 
