@@ -40,7 +40,7 @@ In addition to switch information, the registry node should report many differen
 * switches : definition of track turnouts and other switches
 * warrants : definition of layout warrants used to automate how a loco can travel from point A to point B
 * dashboard : collection of last ping times from nodes: who is up and running and who is not
-* sensors :  [Sensor Messages](MQTT-LCP-Messages-Sensor), a collection of sensor states
+* sensors : see [Sensor Messages](MQTT-LCP-Messages-Sensor), a collection of sensor state messages
 
 Of course, the metadata section of the report responses will vary by information type being reported.
 
