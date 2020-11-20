@@ -34,7 +34,7 @@ Each physical throttle device must connect to the command station node.  Once co
 Connect Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "desktop-throttle",`<br />
 `"state": {"desired": "connect"}}`<br />
 
@@ -47,7 +47,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:15
 Disconnect Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "desktop-throttle",`<br />
 `"state": {"desired": "disconnect"}}`<br />
 
@@ -62,7 +62,7 @@ The throttle node will publish an acquire request to the command center applicat
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"1234",`<br /> 
 `"state": {"desired": "acquire"},`<br />
 `"metadata":{"name":"prr-gg1-green-1234"}}}`<br />
@@ -94,7 +94,7 @@ To steal a loco a throttle issues another acquire type request but uses "steal" 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1","identity":"1234",`<br /> 
 `"state": {"desired": "`**steal**`"}, `<br />`"metadata":{"name":"prr-gg1-green-1234"}}}`<br />
 
@@ -103,14 +103,14 @@ To release a loco, publish a release request:
 Release a single loco Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1","identity":"1234",`<br /> 
 `"state": {"desired": "release"}}}`<br />
 
 Release a all locos acquired by a cab Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"*all"`<br /> 
 `"state": {"desired": "release"}}}`<br />
 
@@ -128,14 +128,14 @@ To move an acquired loco, the throttle sends commands to set the direction or sp
 Direction Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1",`<br />
 `"state": {"desired": {"direction":"forward"}}}`<br />
 
 Speed Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1",`<br />
 `"state": {"desired": {"speed":12}}}`<br />
 
@@ -157,7 +157,7 @@ Loco function can be activated by the throttle sending:
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1",`<br />
 `"state": {"desired": {"function":5, "action":"on"}}}`<br />
 
@@ -182,35 +182,35 @@ Loco can also be acquired with the metadata tag: "direction":"reverse" indicatin
 Acquire First Loco Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"1111"`<br />
 `"state": {"desired": "acquire"}}}`<br />
 
 Acquire Second Loco Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"2222"`<br />
 `"state": {"desired": "acquire"}}}`<br />
 
 Acquire Third Loco Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"3333"`<br />
 `"state": {"desired": "acquire"}, "metadata":{"functions":"no"}}}`<br />
 
 Acquire Fourth loco Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"4444"`<br />
 `"state": {"desired": "acquire"}, "metadata":{"direction":"reversed"}}}`<br />
 
 Set Third Loco as Lead Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"3333"`<br />
 `"state": {"desired": "set-lead"}}}`<br />
 
@@ -220,7 +220,7 @@ Set Function 5 Request:
 
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1"`<br />
 `"state": {"desired": {"function":5, "action":"on"}}}`<br />
 
@@ -230,7 +230,7 @@ Set Function 8 Request:
 
 Topic: `cmd/trains/cab/mqtt-dcc-bridge/desktop-throttle/cab-1/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-1//res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/cab-1//res",`<br />
 `"node-id": "desktop-throttle", "port-id": "cab-1", "identity":"2222"`<br />
 `"state": {"desired": {"function":8, "action":"on"}}}`<br />
 
