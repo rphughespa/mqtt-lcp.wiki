@@ -30,7 +30,7 @@ Some Examples:
 Request a turnout be closed:<br />
 Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />'
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "siding-north-east",`<br />
 `"state": {"desired": "close"}}}`<br />
 
@@ -66,7 +66,7 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:
 Rotate the head of a turntable to track 12:<br />
 Topic: `cmd/trains/switch/bayside/roundhouse/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/throttle1/res", `<br />
+`"respond-to": "cmd/trains/node/throttle1/res", `<br />
 `"node-id": "desktop-throttle", "port-id": "roundhouse",`<br />
 `"state": {"desired": {"end":"head", "track":12}}}}`<br /> 
 
