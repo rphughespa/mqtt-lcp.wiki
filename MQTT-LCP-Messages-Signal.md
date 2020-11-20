@@ -27,7 +27,9 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:
 
 > A signal's state is manipulated by "SIGNAL" command requests and responses. However, the status of a signal is reported via "SENSOR" data messages.
 
-## Sensor Report
+## Sensor Report for Signals
 
-The registry subscribes to all sensor messages from signals changes and maintains an up to date list of the current signal statuses.  This list can be obtained by making a request for the sensor report from the registry.
+The registry subscribes to all sensor messages from signal changes and maintains an up to date list of the current signal statuses.  This list can be obtained by making a request for the sensor report from the registry.
+
+See [Sensor Messages](MQTT-LCP-Messages-Sensor).
   
