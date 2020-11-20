@@ -58,6 +58,13 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339127, "session-id": "dt:
 `"node-id": "bayside-sensors", "port-id": "block-10-entry", '<br />
 `"state": {"reported": "detected"}}}`<br /> 
 
+Signal:<br />
+Topic: `dt/trains/sensor/bayside-signals/block-10-entry`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339127, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-signals", "port-id": "block-10-entry", '<br />
+`"state": {"reported": "approach"}}}`<br /> 
+
+
 Command station track power:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-command/power`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339128, "session-id": "dt:1590339121",`<br />
