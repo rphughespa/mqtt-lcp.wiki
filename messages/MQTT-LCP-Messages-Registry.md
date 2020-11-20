@@ -57,11 +57,11 @@ Since the fastclock can be paused, the "state" tag reports whether the fast cloc
 Example:
 
 Topic: `dt/trains/registry/mqtt-registry/fastclock`<br />
-Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228", 
-"node-id": "mqtt-registry", "state": {"reported": "run"}, 
-"metadata": {
-"current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8}, "fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}
-`<br />
+Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br /> 
+`"node-id": "mqtt-registry", "state": {"reported": "run"},'<br /> 
+`"metadata": {
+`"current": {"epoch": 1590338228, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 8},`<br />
+`"fastclock": {"epoch": 1590338272, "year": 2020, "month": 5, "day": 24, "hour": 12, "minutes": 37, "seconds": 52, "ratio": 4}}}}`<br />
 
 The fastclock can be stopped and reset (set to current time) via command request sent to the regsitry:
 
