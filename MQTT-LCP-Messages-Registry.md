@@ -97,12 +97,12 @@ The registry subscribes to all PING messages published by the node applications.
 
 Topic: `dt/trains/registry/mqtt-registry/dashboard`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590446006, "session-id": "dt1590446006",`<br />
-` "node-id": "mqtt-registry", `<br />
+`"node-id": "mqtt-registry", `<br />
 `"state":  {"reported": {"report":"dashboard"}},`<br />
-` "metadata": {"name": "dashboard", "description": "dashboard of running applications",`<br />
-` "items": [`<br />
+`"metadata": {"name": "dashboard", "description": "dashboard of running applications",`<br />
+`"items": [`<br />
 `{"node-id": "mqtt-broker-supervisor", "timestamp": 1590445994, "state": "run"},`<br />
-` {"node-id": "mqtt-registry", "timestamp": 1590445994, "state": "run"}, `<br />
+`{"node-id": "mqtt-registry", "timestamp": 1590445994, "state": "run"}, `<br />
 `{"node-id": "bayside-tower-supervisor", "timestamp": 0, "state": "error"}, `<br />
 `{"node-id": "city-tower-supervisor", "timestamp": 1590445997, "state": "run"}, `<br />
 `{"node-id": "ruals-tower-supervisor", "timestamp": 1590445993, "state": "run"}, `<br />
@@ -121,18 +121,17 @@ Report Inventory request from registry to application node:
 
 Topic : `cmd/trains/node/bayside-switches/report/req`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-` "res-topic": "cmd/trains/node/mqtt-registry/inventory/res",`<br />
-` "node-id": "bayside-switches", "port-id":"report",`<br />
-` "state": {"desired": {"report":"inventory"}}}}`<br />
+`"respond-to": "cmd/trains/node/mqtt-registry/inventory/res",`<br />
+`"node-id": "bayside-switches", "port-id":"report",`<br />
+`"state": {"desired": {"report":"inventory"}}}}`<br />
 
 The response from the node might be:
-"inventory":{"sensors":{"siding-north":{"description":"siding north block","node-id":"mqtt-railcom","port-id":"siding-north","reported":"unknown","sensor-topic":"dt/trains/sensor/mqtt-railcom/siding-north","timestamp":0},"siding_south":{"description":"siding south block","node-id":"mqtt-railcom","port-id":"siding_south","reported":"unknown","sensor-topic":"dt/trains/sensor/mqtt-railcom/siding_south","timestamp":0}}}},"node-id":"mqtt-railcom","session-id":"req:1605462368","state":{"desired":{"report":"inventory"},"reported":{"report":"inventory"}},"timestamp":1605462368,"version":"1.0"}}
 
 Topic: `cmd/trains/node/mqtt-registry/inventory/res`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
 `"node-id": "mqtt-registry","port-id":"inventory",`<br />
-` "state": {"desired": {"report":"inventory"}, "reported": {"report":"inventory"}},`<br />
-` "metadata": {`<br />
+`"state": {"desired": {"report":"inventory"}, "reported": {"report":"inventory"}},`<br />
+`"metadata": {`<br />
 `"inventory": {`<br />
 `"switches": {`<br /><br />
 `{"bayside/siding-north-east": {"node-id": "bayside", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "command-topic": "cmd/trains/switch/bayside/siding-north-east", "sensor": "bayside/siding-north-east"}},`<br /><br />
