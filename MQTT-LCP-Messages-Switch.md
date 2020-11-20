@@ -28,22 +28,22 @@ Some commands might take some time to complete. For example moving a turntable o
 Some Examples:
 
 Request a turnout be closed:<br />
-Topic: `cmd/trains/switch/bayside/siding-north-east/req`<br />
+Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />'
 `"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "desktop-throttle", "port-id": "siding-north-east",`<br />
 `"state": {"desired": "close"}}}`<br />
 
 If a long operation is anticipated, send an “inconsistent” message:<br />
-Topic: `dt/trains/sensor/bayside/siding-north-east`<br />
+Topic: `dt/trains/sensor/bayside-switches/siding-north-east`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
-`"node-id": "bayside", "port-id": "siding-north-east", `<br />
+`"node-id": "bayside-switches", "port-id": "siding-north-east", `<br />
 `"state": {"reported": "inconsistent"}}}`<br />  
 
 Response to a close request:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
-`"node-id": "bayside", "port-id": "siding-north-east", `<br />
+`"node-id": "bayside-switches", "port-id": "siding-north-east", `<br />
 `"state": {"desired": "close", "reported": "closed"}}}`<br />
 
 > Note: The "reported" state should be the past tense, if possible, of the "desired" state.
