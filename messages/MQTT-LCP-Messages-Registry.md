@@ -75,7 +75,7 @@ Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "r
 
 Restart the Fastclock"<br />
 Topic : `cmd/trains/registry/mqtt-registry/fastclock/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",'<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
 `"state": {"desired": "run"}}}`<br />
