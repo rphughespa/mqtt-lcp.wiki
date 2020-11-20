@@ -59,9 +59,9 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339127, "session-id": "dt:
 `"state": {"reported": "detected"}}}`<br /> 
 
 Signal:<br />
-Topic: `dt/trains/sensor/bayside-signals/block-10-entry`<br />
+Topic: `dt/trains/sensor/bayside-signals/block-2-entry`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339127, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-signals", "port-id": "block-10-entry", '<br />
+`"node-id": "bayside-signals", "port-id": "block-2-entry", '<br />
 `"state": {"reported": "approach"}}}`<br /> 
 
 
