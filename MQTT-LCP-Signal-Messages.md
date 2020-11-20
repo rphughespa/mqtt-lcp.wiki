@@ -1,4 +1,4 @@
-# MQTT-LCP Messages Signal
+# MQTT-LCP Signal Messages
 ## Signal Messages
 
 "SIGNAL" messages are used to control railroad signal devices. The "state" parameter in the request body indicates the desired aspect of the signal.  A simply "off/clear/approach/stop" set of aspects can be used or a more complicated set such as "rule-24/rule-32", etc can be used.
