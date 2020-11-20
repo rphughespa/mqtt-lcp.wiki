@@ -7,7 +7,7 @@ Request a signal be set to "approach":<br />
 
 Topic: `cmd/trains/signal/bayside-signals/block-2-entry/req`<br />
 Body: `{"signal": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "bayside-signals", "port-id": "block-2-entry",`<br />
 `"state": {"desired": "approach"}}}`<br />
 
