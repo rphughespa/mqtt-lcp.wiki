@@ -1,4 +1,4 @@
-## MQTT-LCP Node Messages Node
+## MQTT-LCP Node Messages
 ## Node Messages
 
 NODE messages are targeted directly to a node application, not to any attached hardware (like sensors, switches, etc).  There are two classes of NODE messages, responses and commands.
