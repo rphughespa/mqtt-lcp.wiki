@@ -18,8 +18,12 @@ Some commands might take some time to complete. For example moving a turntable o
 Some Examples:
 
 Request a turnout be closed:<br />
-Topic: `cmd/trains/switch/harris-1/siding-north-east/req`<br />
-Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "siding-north-east", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": "close"}}}`<br />
+Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/throttle1/res",`<br />
+`"node-id": "desktop-throttle", "port-id": "siding-north-east",`<br />
+
+`"state": {"desired": "close"}}}`<br />
 
 If a long operation is anticipated, send an “inconsistent” message:<br />
 Topic: `dt/trains/sensor/harris-1/siding-north-east`<br />
