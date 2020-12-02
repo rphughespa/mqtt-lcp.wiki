@@ -112,13 +112,23 @@ If configured to do so, the registry can send a node a request for an "inventory
 
 Report Inventory:
 cmd/trains/node/harris01/
-Topic : `cmd/trains/node/throttle-one/inventory/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-one", "res-topic": "cmd/trains/node/mqtt-registry/inventory/res", "state": {"desired": "inventory"}}}`<br />
+Topic : `cmd/trains/node/bayside-sensors/inventory/req`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"node-id": "bayside-sensors", "port":"inventory",<br />
+`res-topic": "cmd/trains/node/mqtt-registry/inventory/res",'<br />
+`"state": {"desired": "inventory"}}}`<br />
 
 The response from the node might be:
 
 Topic: `cmd/trains/node/mqtt-registry/inventory/res`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139", "node-id": "harris01", "state": {"desired": "inventory", "reported": "inventory"},`<br />` "metadata": {"name": "switches", "description": "collection of switches", "items": [`<br />`{"node-id": "harris01", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-east", "sensor": "dt/trains/sensor/harris01/siding-north-east"}},`<br />` {"node-id": "harris01", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-west", "sensor": "dt/trains/sensor/harris01/siding-north-west"}},`<br />` {"node-id": "harris01", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-east", "sensor": "dt/trains/sensor/harris01/siding-south-east"}},`<br />` {"node-id": "harris01", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-west", "sensor": "dt/trains/sensor/harris01/siding-south-west"}}]}}}`<br />
+Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
+`"node-id": "bayside-sensors", "port":"inventory"`<br />
+`"state": {"desired": {"report":"inventory"}, "reported": {"report":"inventory"}},`<br />
+`"metadata": {"inventory": {"sensors": {`<br />
+`"siding-north-east":{"node-id": "bayside-sensors", "port-id": "siding-north-east", "description": "Siding North East",`<br />
+`"reported":"clear","timestamp":1590444815,"sensor-topic":"dt/trains/sensor/bayside-sensors/siding-north-east"},`<br />
+`"siding-north-west":{"node-id": "bayside-sensors", "port-id": "siding-north-west", "description": "Siding North West"},`<br />
+`"reported":"occupied","timestamp":1590444805,"sensor-topic":"dt/trains/sensor/bayside-sensors/siding-north-west"}}}}`<br />
 
 
 
