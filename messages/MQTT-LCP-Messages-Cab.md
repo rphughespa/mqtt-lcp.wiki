@@ -14,18 +14,27 @@ Since we have processing happening at both the throttle end and at the command c
 To acquire, reserve, a loco for its use, the throttle node will send a request to the command center bridge app:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": "acquire"}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/1234`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-dcc-command", "port-id": "1234", "respond-to": "cmd/trains/node/desktop-throttle/res", `<br />
+`"state": {"desired": "acquire"}, `<br />
+`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/throttle-1/res`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": "acquire", "reported": "acquired"},`<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />
+`"state": {"desired": "acquire", "reported": "acquired"},`<br />
+`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
 
-> The "port" used for a loco can be either its dcc address, "1234" or its name in the roster, "prr-gg1-green-1234".  Using loco names in MQTT topics mandates they conform to MQTT naming rules (lowercase a-z, 0-9, and hyphen). Both the dcc address and roster name should appear in the metatdata
+> The "port" used for a loco can be either its dcc address, "1234" or its name in the roster, "prr-gg1-green-1234".  Using loco names in MQTT topics mandates they conform to MQTT naming rules (lowercase a-z, 0-9, and hyphen). Both the dcc address and roster name should appear in the metadata
 
 Sensor:<br />
-Topic: `dt/trains/sensor/mqtt-dcc-bridge/1234`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344155", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"reported": "acquired"}, `<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234", "throttle":"throttle-1"}}}`<br />
+Topic: `dt/trains/sensor/mqtt-dcc-command/1234`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344155",`<br />
+`"node-id": "mqtt-dcc-command", "port-id": "1234", `<br />
+`"state": {"reported": "acquired"}, `<br />
+`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234", "throttle":"throttle-1"}}}`<br />
 
 > A SENSOR message is only published when a loco(s) is acquired and released.  It not published on other cab requests.
 
@@ -36,27 +45,52 @@ When a loco is acquired it assumed:
 * Direction: Forward
 * Speed Step: 0
 
-To move an acquired loco, the throttle sends:
+To set loco direction forward, the throttle sends:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"speed":12, "direction":"forward"}}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/1234`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res", `<br />
+`"node-id": "mqtt-dcc-command", "port-id": "1234",`<br />
+`"state": {"desired": {"direction":"forward"}}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/throttle-1/res`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": {"speed":12, "direction":"forward"}, "reported": {"speed":12, "direction":"forward"}},`<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />
+`"state": {"desired": {"direction":"forward"}, "reported": {"direction":"forward"}}}}`<br />
 
+To set loco speed, the throttle sends:
+
+Request:<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/1234`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res", `<br />
+`"node-id": "mqtt-dcc-command", "port-id": "1234",`<br />
+`"state": {"desired": {"speed":12}}}}`<br />
+
+Response:<br />
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />
+`"state": {"desired": {"speed":12}, "reported": {"speed":12}}}}`<br />
 ## Loco Functions
 
 Loco function can be activated by the throttle sending:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": {"function":5, "action":"on"}}, `<br />`metadata:{"dcc-id":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/1234`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res", `<br />
+`"node-id": "mqtt-dcc-command", "port-id": "1234",`<br />
+`"state": {"desired": {"function":5, "action":"on"}}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/throttle-1/res`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"desired": {"function":5, "action":"on"}, "reported": {"function":5, "action":"on"}},`<br />`metadata:{"dcc-address":"1234, "name":"prr-gg1-green-1234"}}}`<br />
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />
+`"state": {"desired": {"function":5, "action":"on"}, "reported": {"function":5, "action":"on"}}}}`<br />
+
 
 ## Consists
 
