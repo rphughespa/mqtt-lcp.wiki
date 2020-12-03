@@ -29,7 +29,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:15
 
 ## Acquire / Release Locos
 
-To acquire, reserve, a loco for its use, the throttle node will send a request to the command center node:
+To acquire (reserve) a loco for its use, the throttle node will send a request to the command center node:
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle-a/req`<br />
@@ -60,18 +60,18 @@ To set loco direction forward, the throttle sends:
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle-a`<br />
-Body: '{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `
-`"res-topic": "cmd/trains/node/desktop-throttle/desktop-throttle-a/res",'<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/desktop-throttle-a/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle-a",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",'<br />
-`"state": {"desired": {"direction":"forward"}}}}'
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",`<br />
+`"state": {"desired": {"direction":"forward"}}}}`<br />
 
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/desktop-throttle-a/res`<br />
-Body: '{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"node-id": "desktop-throttle", "port-id": "desktop-throttle-a",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",'<br />
-`"state": {"desired": {"direction":"forward"}, "reported": {"direction":"forward"}}}}'
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",`<br />
+`"state": {"desired": {"direction":"forward"}, "reported": {"direction":"forward"}}}}`<br />
 
 > Note: If no "loco-id" is specified, all locos acquired by the CAB are set to forward.  If only one loco in the consist is to be address, add a "loco-id" property.
 
@@ -80,18 +80,18 @@ To set loco speed, the throttle sends:
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle-a`<br />
-Body: '{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `
-`"res-topic": "cmd/trains/node/desktop-throttle/desktop-throttle-a/res",'<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/desktop-throttle-a/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle-a",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",'<br />
-`"state": {"desired": {"speed":12}}}}'
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",`<br />
+`"state": {"desired": {"speed":12}}}}`<br />
 
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/desktop-throttle-a/res`<br />
-Body: '{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `
+Body: '{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"node-id": "desktop-throttle", "port-id": "desktop-throttle-a",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",'<br />
-`"state": {"desired": {"speed":12}, "reported": {"speed":12}}}}'
+`"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",`<br />
+`"state": {"desired": {"speed":12}, "reported": {"speed":12}}}}`<br />
 
 ## Loco Functions
 
@@ -99,43 +99,53 @@ Loco function can be activated by the throttle sending:
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle-a`<br />
-Body: '{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `
-`"res-topic": "cmd/trains/node/desktop-throttle/desktop-throttle-a/res",'<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/desktop-throttle-a/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle-a",`<br />
 `"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",'<br />
-`"state": {"desired": {"function":5, "state":"on}}}}'
+`"state": {"desired": {"function":5, "state":"on}}}}`<br />
 
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/desktop-throttle-a/res`<br />
-Body: '{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"node-id": "desktop-throttle", "port-id": "desktop-throttle-a",`<br />
 `"res-topic": "cmd/trains/node/desktop-throttle/cab-a/res",`<br />
 `"state": {"desired": {"function":5, "state":"on}, "reported": {"desired": {"function":5, "state":"on}}}}`<br />
+
 ## Consists
 
-Consists are acquired by a simple extension of the single loco acquire.  Just include a consist list in the metadata section of the acquire request. Use the lead loco's id as the port.  Thereafter, any request using the lead loco id will be applied to all locos in the consists.
+Consists are acquired by a simple extension of the single loco acquire.  Just publish an acquire for each loco to be included in the consists.  All locos acquired by a CAB can be moved as a group.
 
-> Any loco not facing in the same direction as the lead loco should be marked as "reverse" in the consist list.
-> Any loco that should not have functions applied to it should be marked as "no" in the function section of the consist list.
+In cases where the loco being added to a consist is not facing in the same direction as the others, add a "direction" property to the acquire reequest:
+
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle-a", "loco-id": "1234",`<br />
+`"state": {"desired": "acquire"}, "metadata":{"direction": "reverse"}}}`<br />
+
+Within a consist, all functions, except lights(F0), are sent to all locos.  If this is not wantis wanted, disable this action on a loco by loco basis by adding a "functions" property to the acquire request:
+
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle-a", "loco-id": "1234",`<br />
+`"state": {"desired": "acquire"}, "metadata":{"functions": "disabled"}}}`<br />
+
+The light function, F0, is only sent to the "lead" loco.  When the direction is "forward", the default "lead" loco is the first loco acquired by the CAB.  When the direction is "reverse", the last loco acquired by the CAB is the default "lead".  
+
+The "lead" loco can be set explicitly by publishing a "set-lead" request:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-bridge/1234`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": "acquire"}, `<br />`"metadata":{"dcc-id":"1234", "name":"prr-gg1-green-1234", "consist":[`<br />`{"dcc-id":"1234", "name":"prr-gg1-green-1234", "direction":"forward", "functions":"yes"},`<br />`
-{"dcc-id":"3467", "name":"prr-e8a-green-3467", "direction":"forward", "functions":"yes"},`<br />`
-{"dcc-id":"3477", "name":"prr-e8b-green-3477", "direction":"reverse", "functions":"no"},`<br />`
-{"dcc-id":"2865", "name":"prr-k4s-2865", "direction":"forward", "functions":"yes"}]}}}`<br />`
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle-a/req`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle-a", "loco-id": "1234",`<br />
+`"state": {"desired": "set-lead"}}}`<br />
+
+
 
 Response:<br />
-Topic: `cmd/trains/node/throttle-1/res`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "1234", "res-topic": "cmd/trains/node/throttle-1/res", `<br />`"state": {"desired": "acquire", "reported":"acquired"}, `<br />`"metadata":{"dcc-id":"1234", "name":"prr-gg1-green-1234", "consist":[`<br />`{"dcc-id":"1234", "name":"prr-gg1-green-1234", "direction":"forward", "functions":"yes"},`<br />`
-{"dcc-id":"3467", "name":"prr-e8a-green-3467", "direction":"forward", "functions":"yes"},`<br />`
-{"dcc-id":"3477", "name":"prr-e8b-green-3477", "direction":"reverse", "functions":"no"},`<br />`
-{"dcc-id":"2865", "name":"prr-k4s-2865", "direction":"forward", "functions":"yes"}]}}}`<br />`
-
-Sensor:<br />
-Topic: `cmd/trains/sensor/mqtt-dcc-bridge/1234`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "dt:1577804155", "node-id": "mqtt-dcc-bridge", "port-id": "1234", `<br />`"state": {"reported":"acquired"}, `<br />`"metadata":{"dcc-id":"1234", "name":"prr-gg1-green-1234", "consist":[`<br />`{"dcc-id":"1234", "name":"prr-gg1-green-1234"},`<br />`
-{"dcc-id":"3467", "name":"prr-e8a-green-3467"},`<br />`
-{"dcc-id":"3477", "name":"prr-e8b-green-3477"},`<br />`
-{"dcc-id":"2865", "name":"prr-k4s-2865"}]}}}`<br />`
+Topic: `cmd/trains/node/desktop-throttle/desktop-throttle-a/res`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-dcc-bridge", "port-id": "desktop-throttle-a", "loco-id": "1234",`<br />
+`"state": {"desired": "set-lead", "reported": "lead-set"}}}`<br />
 
