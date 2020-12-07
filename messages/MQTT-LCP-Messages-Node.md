@@ -11,19 +11,22 @@ When a node sends a request type command it expects a command response.  The req
 
 Two particular parts of the request body are very import in the request/response pair.  First, the request body must contain a session id that requestor uses to match responses to outstanding request.  A requestor may have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnout in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
 
-### Response-Topic
+### Respond-To
 
-The other important part of the request is the "response-topic".  It is used by the responder to properly "topic" its response.  Using a snail-mail, it is the return address.  The “from” in an email. 
+The other important part of the request is the "respond-to" response topic.  It is used by the responder to properly "topic" its response.  Using a snail-mail, it is the return address or the “from” in an email. 
+
 
 It is recommended that the response topic be the in this form:
 
-Topic: `cmd/trains/node/node-id'<br />
+Topic: `cmd/trains/node/desktop-throttle/res'<br />
+
+> "desktop-throttle" is an example of the node id of the requesting node.
 
 To receive the responses, the requesting node would subscribe to:
 
-Subscribe: `cmd/trains/node/node-id`<br>
+Subscribe: `cmd/trains/node/desktop/#`<br>
 
-Thereafter no matter what kind of request (track, cab,switch) was made by the requestor node, the responses could be received at one point in app. 
+Thereafter no matter what kind of request (track, cab,switch) was made by the requester node, the responses could be received at one point in app. 
 
 ## Supervisor Commands
 
