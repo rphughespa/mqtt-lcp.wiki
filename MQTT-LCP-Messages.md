@@ -70,7 +70,7 @@ Neither MQTT nor MQTT-LCP prescribe any single naming convention.  Both allow gr
 
 If your devices participate in club or meet-up events, you might may to adopt a simple prefix for your names.  Instead of "m101" or "bayside/steel-mill-siding" you might prepend you initials or other code: "abc-m101" or "abc-bayside/steel-mill-sidign".
 
-A difficulty in assigning names arises is when we use hardware contentrator in our layouts.  Assume that in a theoretical world we would have a single addressable compute device per hardware gizmo we deploy.  For each switch would have its own addessable inteligence. In terms of MQTT that might translate to an individual computer, say an esp32, attached to each switch motor.  THis arrangment might work but in the real world it would be a bit expensive and might have network issues with dozens of WIFI devices networked on your layout.
+A difficulty in assigning names arises is when we use hardware contentrator in our layouts.  Assume that in a theoretical world we would have a single addressable compute device per hardware gizmo we deploy.  For each switch would have its own addressable intelligence. In terms of MQTT that might translate to an individual computer, say an esp32, attached to each switch motor.  This arrangement might work but in the real world it would be a bit expensive and might have network issues with dozens of WIFI devices networked on your layout.
 
 Most of us use some sort of device control concentrator.  A stall motor controller that interfaces to 4 stall motors.  A server controller that controls 8 servos.  An Railcom reader that has 16 block detectors.  A single compute device may interface to one or more of these concentrator. MQTT messages need to get to the correct concentrator to tell it which of its connected devices to manipulate. 
 
@@ -80,15 +80,15 @@ To express this multiple levels of addressing, MQTT-LCP uses the terms "node" an
 
 An MQTT-LCP network consists of physical computers connected to the TCP communications bus (WI-FI or wired Ethernet). One of these computers runs the MQTT broker software. The other computers run applications that do messaging with the broker and interface to model railroad hardware (signals, buttons, switch motors, etc).  These applications may be running singly on a small computer like a ESP32 or Raspberry PI Zero or may be multi-tasked with other applications on larger computers like a Raspberry PI 4 (or clones).
 
-In the context of MQTT-LCP, the term "NODE" refers to an instance of an application running on a computer connected to the TCP bus. One computer may host multiple "NODES". Each "NODE" would have its own client connect to the MQTT broker.
+In the context of MQTT-LCP, the term "NODE" refers to an instance of an application running on a computer connected to the TCP bus. One computer may host multiple "NODES". Each "NODE" would have its own client connection to the MQTT broker.
 
-> Your MQTT client must have a unique name among all client nodes connecting to your broker. A best practice is to limit the client name to 20 characters consisting of lowercase a-z, 0-9, and hyphen. The MQTT client names does not have to match the logical node name you use in NQTT-LCP but it is recommended to make them the same.  Application node "bayside-switches" is registered with MQTT as client "bayside-switches".
+> Your MQTT client must have a unique name among all client nodes connecting to your broker. A best practice is to limit the client name to 20 characters consisting of lowercase a-z, 0-9, and hyphen. The MQTT client names does not have to match the logical node name you use in NQTT-LCP but it is recommended to make them the same.  For example, application node "bayside-switches" is registered with MQTT as client "bayside-switches".
 
-> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local DHCP protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "bayside-tower.local".  This eliminates having to deal with IP addresses. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications as you may be running multiple applications on one computer. Eg "bayside-tower" may be hosting both "bayside-switches" and "bayside-sensors". 
+> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local mDNS protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "bayside-tower.local".  This eliminates having to deal with IP addresses when accessing the computer. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications as you may be running multiple applications on one computer. Eg "bayside-tower" may be hosting both "bayside-switches" and "bayside-sensors". 
 
 A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
 
-For example, lets assume a given node represents a prototype tower.  In our example layout lets say there is an area called "bayside".  So you might call the computer controlling devices in this are of the layout as "bayside-tower".  Lets also assume that there are a set of switches controlled by a node application running on "bayside-tower" computer.  We can give this application the node name (mqtt client id) of "bayside-switches".  If we also control signals from the "bayside-tower" computer, we might give that application node the node name of "bayside-signals".
+Lets assume a given node represents a prototype tower.  In our example layout there is an area called "bayside".  So you might call the computer controlling devices in this are of the layout as "bayside-tower".  Lets also assume that there are a set of switches controlled by a node application running on "bayside-tower" computer.  We can give this application the node name (mqtt client id) of "bayside-switches".  If we also control signals from the "bayside-tower" computer, we might give that application node the node name of "bayside-signals".
 
 Command message topics might look like this:
 
@@ -110,9 +110,9 @@ The MQTT topics make it easy to adapt a logical view of the layout devices into 
 
 Ports are logical representations of physical devices controlled by a application node.  An example would be a servo controlling a turnout.  A command request message published to the "bayside-switches" node might have a port specification of "steel-mill-siding" that represents the siding turnout to the "steel mill" siding in the "bayside" section of the layout. 
 
-The application node "bayside-switches" would do the translation between "steel-mill-siding" to whatever is needed address the controlling hardware device. For example, "steel-mill-siding" might translate into "set pin 7 high on the "a" block of the port expander at address 0x78 on i2c bus 1".  
+The application node "bayside-switches" would do the translation between port "steel-mill-siding" to whatever is needed address the controlling hardware device. For example, "steel-mill-siding" might translate into "set pin 7 high on the "a" block of the port expander at address 0x78 on i2c bus 1".  
 
-All of theses details are hidden from the node that published the request to move the turnout.  All requestor needs to know is "bayside-switches/steel-mill-siding".  
+All of theses details are hidden from the node that published the request to move the turnout.  All the requester needs to know is "bayside-switches/steel-mill-siding".  
 
 
 
@@ -120,18 +120,18 @@ All of theses details are hidden from the node that published the request to mov
 
 The message topics used in MQTT-LCP follow a simple, multi-level pattern suggested by [Amazon AWS MQTT whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf)
 
-msg-type/trains/topic-type/node-id/port-id/cmd-type
+msg-type/**trains**/topic-type/node-id/port-id/cmd-type
 
 
 * msg-type: MQTT-LCP follows the pattern recommended in the AWS:
   - "cmd": a message requesting an action or a response to a request for an action. (see command type)
   - "dt": a message containing data that may be of interest to other MQTT-LCP nodes
-* "trains" : All MQTT-LCP topics have "trains" as their second level topic.
+* "**trains**" : All MQTT-LCP topics have "trains" as their second level topic.
 * topic_type: The type of message:
   - "node" - a message to a specific MQTT-LCP node application, used in "command" type messages
   - "registry - registry messages
   - "fastclock" - fastclock message
-  - "ping" - a message published by all MQTT-LCP node periodically
+  - "ping" - a "heartbeat" type message published by all MQTT-LCP node periodically, every few seconds
   - "sensor" - a message published containing data from a sensor
   - "cab" - a message published to control a loco direction/speed/functions
   - “signal” - set a signal to specific aspect 
