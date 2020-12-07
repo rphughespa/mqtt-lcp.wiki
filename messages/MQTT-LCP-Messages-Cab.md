@@ -1,15 +1,15 @@
 # MQTT-LCP Cab Messages
 ## Cab Messages
 
-CAB messages are used by throttles to pass requests to the command center.  It is assumed the actual physical command center is attached to a node application, a dcc-bridge, that is part of the MQTT-LCP network.
+CAB messages are used by throttles to pass requests to the command center.  It is assumed the actual physical command center is attached to a node application that is part of the MQTT-LCP network.
 
-The throttles themself could be a native MQTT-LCP nodes or they could be physical devices attached to other bus technologies. In the case of the latter, the other bus must be connected to the MQTT-LCP network via a bridge node application: WiThrottle bridge, Loconet bridge, etc. The discussion of the conversion of Loconet or WiThrottle commands to/from MQTT-LCP can be found on the pages for those bridge applications. 
+The throttles themselves could be native MQTT-LCP application nodes or they could be physical devices attached to other bus technologies. In the case of the latter, the other bus must be connected to the MQTT-LCP network via a bridge node application: WiThrottle bridge, Loconet bridge, etc. The discussion of the conversion of Loconet or WiThrottle commands to/from MQTT-LCP can be found on the pages for those bridge applications. 
 
-Since we have processing happening at both the throttle end and at the command center end, the CAB messages are rather simple.  Basically, a throttle first connects to the command station.  Then the throttle establishes a "CAB" then it "acquires" one or more locos for that "CAB". A "CAB" represents a single loco or a consist of locos that are moved in unison.  A throttle may have many active "CABS".
+Since we have processing happening at both the throttle end and at the command center end, the CAB message flows are rather simple.  Basically, a throttle first connects to the command station.  Then the throttle establishes a "CAB" then it "acquires" one or more locos for that "CAB". A "CAB" represents a single loco or a consist of locos that are moved in unison.  A throttle may have many active cabs. A "CAB" may have many locos.
 
 Once the locos have been acquired, they can be manipulated.  The throttle sends commands to move the loco(s) forward or backwards at a certain speed step.  Optionally, the loco(s) can be commanded to execute one or more of its build-in functions.
 
-> Please note the lack of commands to activate dcc stationary decoders to throw/close turnouts.  If a command station is to control stationary decoders the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node would be controlled by the same type of messaging.      
+> Please note the CAB commands do not contain any functionality to activate dcc stationary decoders to throw/close turnouts.  If a command station is to control stationary decoders the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node, would be controlled by the same type of messaging.      
 
 ## Connect throttle to command station
 
@@ -28,8 +28,9 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:15
 `"node-id": "desktop-throttle", `<br />
 `"state": {"desired": "connect", "reported": "connected"}}}`<br />
 
+> Publishing a message with the state desired of "disconnect" will disconnect the throttle from the command station. Disconnection stops and then releases all active cabs/locos in use by the throttle
 
-## Acquire / Release Locos: acquire loco "1234" for cab "cab-a"
+## Acquire Locos: 
 
 Acquire loco "1234" from command station "mqtt-dcc-command" for cab "cab-a" on throttle "desktop-throttle"
 
@@ -50,7 +51,9 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:15
 > The "loco-id" used for a loco is assumed to be the loco's numeric dcc address.
 
 > In some situations the reported state might be "steal-needed".  This indicates the loco is already is use by another throttle.  When a throttle receives a "steal-needed" it can request that the loco be "stolen" from it current throttle.  This is done by publishing another acquire request but using "steal" as the desired state. If the steal is successful, the reported state will be "stolen".  If the steal cannot be processed, the reported state will be "error"
-  
+
+> Publishing a message with the state desired of "release" will release either a single loco ("loco-id" specified) or all locos in a cab (no "loco-id" specified).  Before the locos are released they are first stopped.
+
 ## Move a Loco
 
 When a loco is acquired it assumed:
@@ -87,7 +90,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
-Body: '{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"node-id": "desktop-throttle", "cab-id":"cab-a", `<br />
 `"state": {"desired": {"speed":12}, "reported": {"speed":12}}}}`<br />
 
@@ -110,7 +113,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 
 ## Consists
 
-Consists are acquired by a simple extension of the single loco acquire.  Just publish an acquire for each loco to be included in the consists.  All locos acquired by a CAB can be moved as a group.
+Consists are created by a simple extension of the single loco acquire.  Just publish an acquire for each loco to be included in the consists.  All locos acquired by a CAB can be moved as a group.
 
 In cases where the loco being added to a consist is not facing in the same direction as the others, add a "direction" property to the acquire request:
 
@@ -119,12 +122,14 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "acquire"}, "metadata":{"direction": "reverse"}}}`<br />
 
-Within a consist, all functions, except lights(F0), are sent to all locos.  If this is not what is desired, disable this action on a loco by loco basis by adding a "functions" property to the acquire request:
+By default, function commands, except lights(F0), are send to all locos in a consist.  If this is not what is desired, disable this action on a loco by loco basis by adding a "functions" property to the acquire request:
 
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "acquire"}, "metadata":{"functions": "disabled"}}}`<br />
+
+> The default action occurs when no "loco-id" is specified.  If a "loco-id" is specified the function command involved is only sent to that single loco.
 
 The light function, F0, is only sent to the "lead" loco.  When the direction is "forward", the default "lead" loco is the first loco acquired by the CAB.  When the direction is "reverse", the last loco acquired by the CAB is the default "lead".  
 
