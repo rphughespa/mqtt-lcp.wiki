@@ -25,7 +25,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:1577804139",`<br />
-`"node-id": "desktop-throttle", `<br />
+`"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
 `"state": {"desired": "connect", "reported": "connected"}}}`<br />
 
 > Publishing a message with the state desired of "disconnect" will disconnect the throttle from the command station. Disconnection stops and then releases all active cabs/locos in use by the throttle
@@ -44,7 +44,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
-`"node-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
+`"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "acquire", "reported": "acquired"}}}`<br />
 
 
@@ -73,7 +73,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
-`"node-id": "desktop-throttle", "cab-id":"cab-a", `<br />
+`"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"direction":"forward"}, "reported": {"direction":"forward"}}}}`<br />
 
 > Note: If no "loco-id" is specified, all locos acquired by the CAB are set to forward.  If only one loco in the consist is to be address, add a "loco-id" property.
@@ -91,7 +91,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
-`"node-id": "desktop-throttle", "cab-id":"cab-a", `<br />
+`"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"speed":12}, "reported": {"speed":12}}}}`<br />
 
 ## Loco Functions
@@ -108,7 +108,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
-`"node-id": "desktop-throttle", "cab-id":"cab-a",`<br />
+`"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"function":5, "state":"on}, "reported": {"desired": {"function":5, "state":"on}}}}`<br />
 
 ## Consists
@@ -147,6 +147,6 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
-`"node-id": "desktop-throttle", "cab-id":cab-a",  "loco-id": "1234",`<br />
+`"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "set-lead", "reported": "lead-set"}}}`<br />
 
