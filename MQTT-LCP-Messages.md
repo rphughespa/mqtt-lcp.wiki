@@ -101,10 +101,11 @@ The answer lies the magic of MQTT topics.  A application node must connect to MQ
 
 * cmd/trains/node/mqtt-servos/# - messages sent to the application node itself
 * cmd/trains/switches/bayside/# - messages sent to "bayside" switches
-* cmd/trains/swicthes/city/# - messages sent to "city" switches
-* cmd/trains/swicthes/rural/# - messages sent to "rural" switches
+* cmd/trains/switches/city/# - messages sent to "city" switches
+* cmd/trains/switches/rural/# - messages sent to "rural" switches
 
 The MQTT topics make it easy to adapt a logical view of the layout devices into the actual hardware needed to manipulate them.
+
 
 ## Ports
 
@@ -137,6 +138,9 @@ msg-type/**trains**/topic-type/node-id/port-id/cmd-type
   - “signal” - set a signal to specific aspect 
   - "switch" - a message to control a binary device like a turnout or a light bulb
 * node-id: The name of the application node.
+
+> The "node-id" segment of the topic changes meaning depending on the message type.  The "node-id" segment in the topic for command request and data message is always the node involved in the action.  On the other hand, the "node-id" segment in the topic of a command response is the node that requested the action.
+
 * port-id: Optional identifier for a port controlled by a node.
   -  dt/trains/sensor/bayside-sensors/steel-mill - a "sensor" data message about the "steel-mill" port on the "bayside-sensors" node.
 * cmd-type: only used on "cmd" type messages.  Indicates type of command:
@@ -164,7 +168,7 @@ There are some common elements in all the MQTT-LCP JSON message bodies:
 > Exception: The session-id in a response must match the session-id of the corresponding request message.
 * "node-id" : The application node id to receive the message. Matches node-id in message topics.
 * "port-id" : The port on the receiving node to which the message is to be applied.  Matches port-id in the message topic
-* "identity" : Optional. The identificatio of a specific item like a loco or rfid tag.
+* "identity" : Optional. The identification of a specific item like a loco or rfid tag.
 * "respond-to" " Message topic to be used in the response to a command request.  The "return address".
 * "state" : The state being requested to be changed or the current state being reported.
 * * State has two sub elements:
@@ -188,6 +192,7 @@ Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "
 
 Topic: `dt/trains/ping/mqtt-registry`<br />
 Body: `{"ping":{"node-id":"mqtt-registry","timestamp":1605207768,"version":"1.0"},`<br />
+`"node-id:": "mqtt-registry",`<br />
 `"state":{"reported":"ping"}}`<br />
 
 Topic: `dt/trains/sensor/bayside-sensors/steel-mill-siding`<br />
@@ -206,7 +211,7 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 
 Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br /> 
-`"node-id": "desktop-throttle", "port-id": "siding-north-east",`<br /> 
+`"node-id": "bayside-switches", "port-id": "siding-north-east",`<br /> 
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br /> 
 `"state": {"desired": "close"}}}`<br />
 
