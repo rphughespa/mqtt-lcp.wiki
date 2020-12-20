@@ -19,7 +19,7 @@ The response from the registry node might be:
 
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
-`"node-id": "desktop-throttle",`<br />
+`"node-id": "mqtt-registry","port-id":"report", `<br />
 `"state":{"desired":{"report":"switches"},"reported":{"report":"switches"}},`<br />
 `"metadata": {"name": "switches", "description": "collection of switches",`<br />
 `"items": [`<br />
@@ -124,11 +124,11 @@ Topic: `cmd/trains/node/mqtt-registry/inventory/res`<br />
 Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
 `"node-id": "bayside-sensors", "port":"inventory"`<br />
 `"state": {"desired": {"report":"inventory"}, "reported": {"report":"inventory"}},`<br />
-`"metadata": {"inventory": {"sensors": {`<br />
-`"siding-north-east":{"node-id": "bayside-sensors", "port-id": "siding-north-east", "description": "Siding North East",`<br />
+`"metadata": {"inventory": {"sensors": [`<br />
+`{"node-id": "bayside-sensors", "port-id": "siding-north-east", "description": "Siding North East",`<br />
 `"reported":"clear","timestamp":1590444815,"sensor-topic":"dt/trains/sensor/bayside-sensors/siding-north-east"},`<br />
-`"siding-north-west":{"node-id": "bayside-sensors", "port-id": "siding-north-west", "description": "Siding North West"},`<br />
-`"reported":"occupied","timestamp":1590444805,"sensor-topic":"dt/trains/sensor/bayside-sensors/siding-north-west"}}}}`<br />
+`{"node-id": "bayside-sensors", "port-id": "siding-north-west", "description": "Siding North West"},`<br />
+`"reported":"occupied","timestamp":1590444805,"sensor-topic":"dt/trains/sensor/bayside-sensors/siding-north-west"}]}}`<br />
 
 
 
