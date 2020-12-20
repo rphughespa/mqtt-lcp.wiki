@@ -5,17 +5,24 @@
 
 Request a signal be set to "approach":<br />
 
-Topic: `cmd/trains/signal/harris-1/block-2-entry/req`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", "node-id": "throttle-1", "port-id": "block-2-entry", "res-topic": "cmd/trains/node/throttle1/res", `<br />`"state": {"desired": "approach"}}}`<br />
+Topic: `cmd/trains/signal/bayside-tower/block-2-entry/req`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"res-topic": "cmd/trains/node/desktop-throttle/res", `<br />
+`"node-id": "bayside-tower", "port-id": "block-2-entry",`<br />
+`"state": {"desired": "approach"}}}`<br />
 
 Response to a "approach request:<br />
 
-Topic: `cmd/trains/node/throttle1/res`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139", "node-id": "harris-1", "port-id": "block-2-entry", `<br />`"state": {"desired": "approach", "reported": "approach"}}}`<br />
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+`"node-id": "bayside-tower", "port-id": "block-2-entry", `<br />
+`"state": {"desired": "approach", "reported": "approach"}}}`<br />
 
 Status published after signal changed:<br />
 
-Topic: `dt/trains/sensor/harris-1/block-2-entry`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126", "node-id": "harris-1", "port-id": "block-2-entry", `<br />`"state": {"reported": "approach"}}}`<br />
+Topic: `dt/trains/sensor/bayside-tower/block-2-entry`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
+`"node-id": "bayside-tower", "port-id": "block-2-entry", `<br />
+`"state": {"reported": "approach"}}}`<br />
 
 > A signal's state is manipulated by "SIGNAL" command requests and responses. However, the status of a signal is reported via "SENSOR" data messages.
