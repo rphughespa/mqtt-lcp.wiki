@@ -129,14 +129,16 @@ msg-type/**trains**/topic-type/node-id/port-id/cmd-type
   - "dt": a message containing data that may be of interest to other MQTT-LCP nodes
 * "**trains**" : All MQTT-LCP topics have "trains" as their second level topic.
 * topic_type: The type of message:
-  - "node" - a message to a specific MQTT-LCP node application, used in "command" type messages
-  - "registry - registry messages
+  - "registry - registry message
   - "fastclock" - fastclock message
-  - "ping" - a "heartbeat" type message published by all MQTT-LCP node periodically, every few seconds
+  - "ping" - a "heartbeat" type message published by all MQTT-LCP nodes periodically (every few seconds)
   - "sensor" - a message published containing data from a sensor
   - "cab" - a message published to control a loco direction/speed/functions
-  - “signal” - set a signal to specific aspect 
-  - "switch" - a message to control a binary device like a turnout or a light bulb
+  - “signal” - a message to set a signal to specific aspect 
+  - "switch" - a message to control a binary device (on/off, throw/close, etc) like a turnout or a light bulb
+  - "node" - a message to a specific MQTT-LCP node application or "all" if message is for all nodes.
+> It is recommended that all nodes subscribe to "cmd/trains/node/all/req" and "cmd/trains/node/node-name/#" where "node-name" is the name of the node.
+
 * node-id: The name of the application node.
 
 > The "node-id" segment of the topic changes meaning depending on the message type.  The "node-id" segment in the topic for command request and data message is always the node involved in the action.  On the other hand, the "node-id" segment in the topic of a command response is the node that requested the action.
