@@ -211,14 +211,15 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 
 Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br /> 
-`"node-id": "bayside-switches", "port-id": "siding-north-east",`<br /> 
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br /> 
+`"node-id": "bayside-switches", "port-id": "siding-north-east",`<br /> 
 `"state": {"desired": "close"}}}`<br />
 
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
-`"node-id": "bayside-switches", "port-id": "siding-north-east",`<br /> 
-`"state": {"desired": "close", "reported": "closed"}}}`<br />
+Topic: `cmd/trains/node/all/req`<br />
+Body: `{"node": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br /> 
+`"node-id": "all",`<br /> 
+`"state": {"desired": "shutdown"}}}`<br />
 
 Topic: `dt/trains/signal/bayside-signals/block-1`<br />
 Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
