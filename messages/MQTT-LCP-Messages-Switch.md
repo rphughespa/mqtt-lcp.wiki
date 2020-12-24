@@ -31,14 +31,14 @@ Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:
 `"state": {"desired": "close", "reported":"closed"}}}`<br />
 
 Data message published after switch changed:
-Topic: `dt/trains/sensor/bayside-switches/siding-north-east`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
+Topic: `dt/trains/switch/bayside-switches/siding-north-east`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
 `"node-id": "bayside-switches", "port-id": "siding-north-east", `<br />
 `"state": {"reported": "closed"}}}`<br />  
 
 If a long operation is anticipated (eg. moving a stall motor or servo) send an “inconsistent” data sensor message before the movement starts:<br />
-Topic: `dt/trains/sensor/bayside-switches/siding-north-east`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
+Topic: `dt/trains/switch/bayside-switches/siding-north-east`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
 `"node-id": "bayside-switches", "port-id": "siding-north-east", `<br />
 `"state": {"reported": "inconsistent"}}}`<br />  
 
@@ -47,8 +47,6 @@ Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
 `"node-id": "harris-1", "port-id": "siding-north-east", `<br />
 `"state": {"desired": "close", "reported": "error"}, "metadata":{"message":"motor not responding"}}}`<br />
-
-> A switch's state is manipulated by "SWITCH" command requests and responses.  However, the status of a switch is reported via "SENSOR" data messages.
 
 Turntables are handled as an extension to the binary state switch messaging.
 
