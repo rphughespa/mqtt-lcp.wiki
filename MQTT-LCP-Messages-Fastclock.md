@@ -17,23 +17,26 @@ Body: {"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "d
 "fastclock":{"epoch": 1605213628, "datetime": "2020-11-12T15:40:28"},
 "ratio": 4}}}}
 
-The fastclock can be stopped and reset (set to current time) via command request sent to the regsitry:
+The fastclock can be stopped and reset (set to current time) via command request sent to the publishing node, usually a node like the registry:
 
-Stop the Fastclock"
+Stop the Fastclock:
+
 Topic : cmd/trains/fastclock/mqtt-registry/fastclock/req
 Body: {"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
 "respond-to": "cmd/trains/node/desktop-throttle/res",
 "node-id": "mqtt-registry", "port-id": "fastclock",
 "state": {"desired": "pause"}}}
 
-Restart the Fastclock"
+Restart the Fastclock:
+
 Topic : cmd/trains/fastclock/mqtt-registry/fastclockreq
 Body: {"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
 "respond-to": "cmd/trains/node/desktop-throttle/res",
 "node-id": "mqtt-registry", "port-id": "fastclock",
 "state": {"desired": "run"}}}
 
-Reset the Fastclock"
+Reset the Fastclock:
+
 Topic : cmd/trains/fastclock/mqtt-registry/fastclock/req
 Body: {"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
 "respond-to": "cmd/trains/node/desktop-throttle/res",
