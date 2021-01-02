@@ -2,11 +2,40 @@
 
 ## Fastclock Message
 
-The "PING" message is published periodically (every few seconds) from each MQTT-LCP node application. The purpose of the message is to notify other interested nodes that this node is running.  This information can be used in a dashboard type application that shows the "health" of the nodes on the network.
+The "FASTCLOCK" message is published to allow nodes to synchronize their clocks, both realtime and fast time. The time data is contained within the metadata tag. There is a "current" (real) time data area and a "fastclock" data area for the fast time. Additionally, the fast to real time data update ratio is published.
 
-An example:
+Since the fastclock can be paused, the "state" tag reports whether the fast clock is running, "run", or stopped, "paused".
 
-Topic: `dt/trains/ping/mqtt-broker-supervisor`<br />
-Body: `{"ping": {"version": "1.0", "timestamp": 1590338760, "session-id": "dt:1590338760", "node-id": "mqtt-broker-supervisor", "state": {"reported": "ping"}}}
-`<br />
+Example:
 
+Topic: dt/trains/fastclock/mqtt-registry/fastclock/req
+Body: {"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",
+"node-id:": "mqtt-registry","port-id":"fastclock",
+"state": {"reported": "run"},
+"metadata": {"fastclock": {
+"current": {"epoch": 1605207418, "datetime": "2020-11-12T13:56:58"},
+"fastclock":{"epoch": 1605213628, "datetime": "2020-11-12T15:40:28"},
+"ratio": 4}}}}
+
+The fastclock can be stopped and reset (set to current time) via command request sent to the regsitry:
+
+Stop the Fastclock"
+Topic : cmd/trains/fastclock/mqtt-registry/fastclock/req
+Body: {"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
+"respond-to": "cmd/trains/node/desktop-throttle/res",
+"node-id": "mqtt-registry", "port-id": "fastclock",
+"state": {"desired": "pause"}}}
+
+Restart the Fastclock"
+Topic : cmd/trains/fastclock/mqtt-registry/fastclockreq
+Body: {"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
+"respond-to": "cmd/trains/node/desktop-throttle/res",
+"node-id": "mqtt-registry", "port-id": "fastclock",
+"state": {"desired": "run"}}}
+
+Reset the Fastclock"
+Topic : cmd/trains/fastclock/mqtt-registry/fastclock/req
+Body: {"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
+"respond-to": "cmd/trains/node/desktop-throttle/res",
+"node-id": "mqtt-registry", "port-id": "fastclock",
+"state": {"desired": "reset"}}}
