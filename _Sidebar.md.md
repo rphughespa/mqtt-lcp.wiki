@@ -3,6 +3,8 @@
 
 * [MQTT-LCP Mesaging](MQTT-LCP-Messages)
   * [Cab Messages](MQTT-LCP-Messages-Cab)
+  * [Fastclock Messages](MQTT-LCP-Messages-Fastclock)
+  * [Inventory Messages](MQTT-LCP-Messages-Inventory)
   * [Node Messages](MQTT-LCP-Messages-Node)
   * [Ping Messages](MQTT-LCP-Messages-Ping)
   * [Registry Messages](MQTT-LCP-Messages-Registry)
