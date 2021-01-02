@@ -2,7 +2,7 @@
 
 ## Fastclock Message
 
-The "FASTCLOCK" message is published to allow nodes to synchronize their clocks, both realtime and fast time. The time data is contained within the metadata tag. There is a "current" (real) time data area and a "fastclock" data area for the fast time. Additionally, the fast to real time data update ratio is published.
+The "FASTCLOCK" messages are published to allow nodes to synchronize their clocks, both realtime and fast time. The time data is contained within the metadata tag. There is a "current" (real) time data area and a "fastclock" data area for the fast time. Additionally, the fast to real time data update ratio is published.
 
 Since the fastclock can be paused, the "state" tag reports whether the fast clock is running, "run", or stopped, "paused".
 
