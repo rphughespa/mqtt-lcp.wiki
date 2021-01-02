@@ -21,24 +21,24 @@ The fastclock can be stopped and reset (set to current time) via command request
 
 Stop the Fastclock:
 
-Topic : cmd/trains/fastclock/mqtt-registry/fastclock/req
-Body: {"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
-"respond-to": "cmd/trains/node/desktop-throttle/res",
-"node-id": "mqtt-registry", "port-id": "fastclock",
-"state": {"desired": "pause"}}}
+Topic: `cmd/trains/fastclock/mqtt-registry/fastclock/req`<br />
+Body: `{"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
+`"state": {"desired": "pause"}}}`<br />
 
 Restart the Fastclock:
 
-Topic : cmd/trains/fastclock/mqtt-registry/fastclockreq
-Body: {"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
-"respond-to": "cmd/trains/node/desktop-throttle/res",
-"node-id": "mqtt-registry", "port-id": "fastclock",
-"state": {"desired": "run"}}}
+Topic : `cmd/trains/fastclock/mqtt-registry/fastclock/req`<br />
+Body: `{"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
+`"state": {"desired": "run"}}}`<br />
 
 Reset the Fastclock:
 
-Topic : cmd/trains/fastclock/mqtt-registry/fastclock/req
-Body: {"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
-"respond-to": "cmd/trains/node/desktop-throttle/res",
-"node-id": "mqtt-registry", "port-id": "fastclock",
-"state": {"desired": "reset"}}}
+Topic : `cmd/trains/fastclock/mqtt-registry/fastclock/req`<br />
+Body: `{"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
+`"state": {"desired": "reset"}}}`<br />
