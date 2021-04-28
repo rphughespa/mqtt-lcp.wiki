@@ -44,7 +44,7 @@ On Linux:<br />`sudo shutdown -h now`<br />On Raspbian:<br />`sudo halt`<br />
 
 Shutdown:<br />
 Request: `cmd/trains/node/all/reg`<br />
-Body: `{"command": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "shutdown"}}}`<br />
+Body: `{"node": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "shutdown"}}}`<br />
 
 > No response is expected from a shutdown or reboot command request
 
@@ -58,6 +58,6 @@ On Linux:<br />`sudo shutdown -r now`<br />On Raspbian:<br />`sudo reboot`<br />
 
 Reboot:<br />
 Request: `cmd/trains/node/mqtt-node-one/reg`<br />
-Body: `{"command": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "reboot"}}}`<br />
+Body: `{"node": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "reboot"}}}`<br />
 
 > The reboot topic is directed to a specific node, not "all"
