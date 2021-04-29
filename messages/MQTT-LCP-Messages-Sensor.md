@@ -14,37 +14,37 @@ Examples:
 
 Switch:<br />
 Topic: `dt/trains/sensor/bayside-tower/steel-mill-siding`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "steel-mill-siding",`<br />
-`"state": {"reported": "thrown"}, "metadata": {"type": "switch"}}}`<br />
+`"state": {"reported": "thrown"}}}`<br />
 
 Simple Block Detector:<br />
 Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"block": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "block-5-main",`<br />
-`"state": {"reported": "occupied"}, "metadata": {"type": "block"}}}`<br />
+`"state": {"reported": "occupied"}}}`<br />
 
 Railcom Block Detector:<br />
 Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"locatorr": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "block-5-main", "loco-id":1234,`<br >
 `"state": {"reported": "entered"},"metadata": {"type": "railcom"}}}`<br />
 
 Transponding Block Detector:<br />
 Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "block-5-main", "loco-id":"1234",`<br />
 `"state": {"reported": "entered"}, , "metadata": {"type": "transponding"}}}`<br />
 
 Block Detector, Clear:<br />
 Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"blockr": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "block-5-main",`<br />
-`"state": {"reported": "clear"}, "metadata": {"type": "block"}}}`<br />
+`"state": {"reported": "clear"}}}}`<br />
 
 Spot Detector, RFID:<br />
 Topic: `dt/trains/sensor/bayside-tower/block-5-entry`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "block-5-entry", "identity": "987654331", "loco-id":"1234",`<br />
 `"state": {"reported": "detected"}, "metadata": {"type": "rfid"}}}`<br /> 
 
@@ -56,23 +56,23 @@ Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 
 Command station track power:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-command/track`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"track": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "track",`<br />
-`"state": {"reported": {"power":"off"}, "metadata": {"type": "track"}}}}`<br /> 
+`"state": {"reported": {"power":"off"}}}}}`<br /> 
 
 
 Nodes that the "publish" sensor data message should also respond to command request for a report of the current state of the item in question.
 
 Request for a sensor report:<br />
 Topic: `cmd/trains/sensor/bayside-tower/siding-north-east/req`<br />
-Body:`{"sensor": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"res-topic": "cmd/trains/node/desktop-throttle/res", `<br />
 `"node-id": "bayside-tower", "port-id": "siding-north-east",`<br />
 `"state": {"desired": "report"}}}`<br />
 
 Response to a report request:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
-Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
 `"node-id": "bayside-tower", "port-id": "siding-north-east", `<br />
-`"state": {"desired": "report", "reported": "closed"}, "metadata": {"type": "switch"}}}`<br />
+`"state": {"desired": "report", "reported": "closed"}}}`<br />
 
