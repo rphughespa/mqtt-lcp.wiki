@@ -58,7 +58,7 @@ Command station track power:<br />
 Topic: `dt/trains/sensor/mqtt-dcc-command/track`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "track",`<br />
-`"state": {"reported": {"power":"off"}, "metadata": {"type": "spot"}}}}`<br /> 
+`"state": {"reported": {"power":"off"}, "metadata": {"type": "track"}}}}`<br /> 
 
 
 Nodes that the "publish" sensor data message should also respond to command request for a report of the current state of the item in question.
