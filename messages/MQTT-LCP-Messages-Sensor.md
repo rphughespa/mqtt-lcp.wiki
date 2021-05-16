@@ -45,8 +45,8 @@ Body: `{"blockr": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:
 Spot Detector, RFID:<br />
 Topic: `dt/trains/sensor/bayside-tower/block-5-entry`<br />
 Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-tower", "port-id": "block-5-entry", "identity": "987654331", "loco-id":"1234",`<br />
-`"state": {"reported": "detected"}, "metadata": {"type": "rfid"}}}`<br /> 
+`"node-id": "bayside-tower", "port-id": "block-5-entry", "loco-id":"1234",`<br />
+`"state": {"reported": {"identity": "987654331"}}, "metadata": {"type": "rfid"}}}`<br /> 
 
 Spot Detector: IR, reed switch, etc:<br />
 Topic: `dt/trains/sensor/bayside-tower/block-5-entry`<br />
