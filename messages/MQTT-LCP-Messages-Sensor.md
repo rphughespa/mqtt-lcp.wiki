@@ -26,7 +26,7 @@ Body: `{"block": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1
 
 Railcom Block Detector:<br />
 Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"locatorr": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "block-5-main", "loco-id":1234,`<br >
 `"state": {"reported": "entered"},"metadata": {"type": "railcom"}}}`<br />
 
