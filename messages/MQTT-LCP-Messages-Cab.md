@@ -9,7 +9,9 @@ Since we have processing happening at both the throttle end and at the command c
 
 Once the locos have been acquired, they can be manipulated.  The throttle sends commands to move the loco(s) forward or backwards at a certain speed step.  Optionally, the loco(s) can be commanded to execute one or more of its build-in functions.
 
-> Please note the CAB commands do not contain any functionality to activate dcc stationary decoders to throw/close turnouts.  If a command station is to control stationary decoders the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node, would be controlled by the same type of messaging.      
+> Please note the CAB commands do not contain any functionality to activate dcc stationary decoders to throw/close turnouts.  If a command station is to control stationary decoders the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node, would be controlled by the same type of messaging.  
+
+> Track power is also controlled by switch messages. the "port-id" is "power", the desired is "on", "off", or "report"   
 
 ## Connect throttle to command station
 
@@ -28,7 +30,20 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:15
 `"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
 `"state": {"desired": "connect", "reported": "connected"}}}`<br />
 
-> Publishing a message with the state desired of "disconnect" will disconnect the throttle from the command station. Disconnection stops and then releases all active cabs/locos in use by the throttle
+> Publishing a message with the state desired of "disconnect" will disconnect the throttle from the command station. Disconnection first stops all active locos and then releases all active cabs/locos in use by the throttle
+
+Request:<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
+`"state": {"desired": "disconnect"}}}`<br />
+
+Response:<br />
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
+`"state": {"desired": "disconnect", "reported": "disconnected"}}}`<br />
 
 ## Acquire Locos: 
 
@@ -52,6 +67,23 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:15
 
 > In some situations the reported state might be "steal-needed".  This indicates the loco is already is use by another throttle.  When a throttle receives a "steal-needed" it can request that the loco be "stolen" from it current throttle.  This is done by publishing another acquire request but using "steal" as the desired state. If the steal is successful, the reported state will be "stolen".  If the steal cannot be processed, the reported state will be "error"
 
+## Release Locos: 
+
+Release loco "1234" from command station "mqtt-dcc-command" for cab "cab-a" on throttle "desktop-throttle"
+
+Request:<br />
+Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
+`"state": {"desired": "release"}}}`<br />
+
+Response:<br />
+Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
+`"state": {"desired": "release", "reported": "released"}}}`<br />
+
 > Publishing a message with the state desired of "release" will release either a single loco ("loco-id" specified) or all locos in a cab (no "loco-id" specified).  Before the locos are released they are first stopped.
 
 ## Move a Loco
@@ -61,38 +93,24 @@ When a loco is acquired it assumed:
 * Direction: Forward
 * Speed Step: 0
 
-To set loco direction forward, the throttle sends:
+To set loco direction forward with speed 10, the throttle sends:
 
 Request:<br />
 Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
-`"state": {"desired": {"direction":"forward"}}}}`<br />
+`"state": {"desired": {"direction":"forward", "speed": 10}}}}`<br />
 
 Response:<br />
 Topic: `cmd/trains/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
-`"state": {"desired": {"direction":"forward"}, "reported": {"direction":"forward"}}}}`<br />
+`"state": {"desired": {"direction":"forward", :speed":10}, "reported": {"direction":"forward", "speed":10}}}}`<br />
 
 > Note: If no "loco-id" is specified, all locos acquired by the CAB are set to forward.  If only one loco in the consist is to be address, add a "loco-id" property.
 
-
-To set loco speed, the throttle sends:
-
-Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
-`"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
-`"state": {"desired": {"speed":12}}}}`<br />
-
-Response:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
-Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
-`"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
-`"state": {"desired": {"speed":12}, "reported": {"speed":12}}}}`<br />
+> Note: a speed of -1 is a request for an emergency stop.
 
 ## Loco Functions
 
