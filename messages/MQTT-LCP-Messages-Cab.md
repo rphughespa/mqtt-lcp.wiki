@@ -63,7 +63,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:15
 `"state": {"desired": "acquire", "reported": "acquired"}}}`<br />
 
 
-> The "loco-id" used for a loco is assumed to be the loco's numeric dcc address.
+> The "loco-id" used for a loco is the loco's numeric dcc address. There is not designation of long/short.  Addresses 127 or less are presumed "short", 128 and greater are presumed "long" 
 
 > In some situations the reported state might be "steal-needed".  This indicates the loco is already is use by another throttle.  When a throttle receives a "steal-needed" it can request that the loco be "stolen" from it current throttle.  This is done by publishing another acquire request but using "steal" as the desired state. If the steal is successful, the reported state will be "stolen".  If the steal cannot be processed, the reported state will be "error"
 
