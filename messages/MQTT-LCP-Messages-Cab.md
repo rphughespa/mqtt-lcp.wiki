@@ -112,6 +112,9 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 
 > Note: a speed of -1 is a request for an emergency stop.
 
+> Note:  The speed and direction can both be set at the same time or individually.  For example, to change only the speed send "state": {"desired": {"speed": 10}}.
+
+
 ## Loco Functions
 
 Loco function can be activated by the throttle sending:
