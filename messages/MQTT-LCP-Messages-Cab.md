@@ -108,7 +108,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"direction":"forward", :speed":10}, "reported": {"direction":"forward", "speed":10}}}}`<br />
 
-> Note: If no "loco-id" is specified, all locos acquired by the CAB are set to forward.  If only one loco in the consist is to be address, add a "loco-id" property.
+> Note: If no "loco-id" is specified, all locos acquired by the CAB (a consist) are changed.  If only one loco in a consist is to be changed, specify a "loco-id" property.
 
 > Note: a speed of -1 is a request for an emergency stop.
 
