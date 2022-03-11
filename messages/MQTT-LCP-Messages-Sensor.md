@@ -38,7 +38,7 @@ Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt
 
 Block Detector, Clear:<br />
 Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"blockr": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"block": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "block-5-main",`<br />
 `"state": {"reported": "clear"}}}}`<br />
 
