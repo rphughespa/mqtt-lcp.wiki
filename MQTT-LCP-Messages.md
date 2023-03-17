@@ -13,7 +13,7 @@ The "something" could be a signal: "signal block-1 is now set to approach".  Or 
 The "something" could also be a "ping" message proclaiming that the node is alive and running well. Or a "fastclock" message that nodes can consume to synchronize times across the layout.
 
 Data type message topics always begin with the prefix "dt":
-* "dt/.../.../..." - data message
+* "dt/mqtt-lcp/<type>/<node-id>/<port_id" - data message
 
 ## Command messages
 
@@ -22,8 +22,8 @@ The other broad class of messages are "commands".  These messages are intended t
 > Since MQTT topics are being used to control message flow, the requesting node does not really know which actual node will respond to the command request. Any physical node could have subscribed to the topic in question.
 
 Command message topics begin with the prefix of "cmd". Whether a "command" message is a request or response is indicated by the last term of the topic: 
-* "cmd/.../.../.../req" - command request
-* "cmd/.../.../.../res" - command response
+* "cmd/mqtt-lcp/<type>/<node-id>/<port-id>/req" - command request
+* "cmd/mqtt-lcp/<type>/<node-id>/<port-id>/res" - command response
 
 > Response? Why do nodes need to send a response?<br />Please remember that MQTT is a distributed message system. The node making a request does not directly communicate with the node that will perform the operation.  All messaging is indirect via a broker computer.  Without a response mechanism, the requestor does not know if its request was even received let alone successfully carried out. 
 
@@ -31,19 +31,19 @@ Command message topics begin with the prefix of "cmd". Whether a "command" messa
 
 ### Session ID
 
-Two particular parts of the request body are very import in the request/response pair.  First, the request body must contain a session id that requestor uses to match responses to outstanding request.  A requestor may have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnout in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
+Two particular parts of the request body are very import in the request/response pair.  First, the request body must contain a session id that requestor uses to match responses to outstanding request.  A requestor may have many outstanding requests at one time.  Imaging a throttle requesting a certain route. If there are six turnouts in the route, the throttle may issue six different switch requests.  Having the same session id in the response that was in the request allows the throttle to know which switches were changed by matching responses to requests.
 
 ### Respond To
 
-The other important part of the request is the "respond-to".  It is used by the responder as the topic os the response it publishes to the requestor.  In snail-mail terms, it is the return address or in email it is the “from”. 
+The other important part of the request is the "respond-to".  It is used by the responder as the topic of the response it publishes to the requestor.  In snail-mail terms, it is the return address or in email it is the “from”. 
 
 It is recommended that the response topic be the in this form:
 
-Topic: `cmd/trains/node/node-id'<br />
+Topic: `cmd/mqtt-lcp/node/node-id'<br />
 
 To receive the responses, the requesting node would subscribe to:
 
-Subscribe: `cmd/trains/node/node-id`<br>
+Subscribe: `cmd/mqtt-lcp/node/node-id`<br>
 
 Thereafter no matter what kind of request (track, cab,switch) was made by the requestor node, the responses could be received at one point in app. 
 
@@ -58,11 +58,11 @@ Thereafter no matter what kind of request (track, cab,switch) was made by the re
 
 Some common topic subscriptions:
 
-* cmd/trains/node/bayside-switches/* - subscribe to all messages directed to node "bayside-switches"
-* cmd/trains/node/all/* - subscribes to messages directed in general to all nodes ("shutdown", etc)
-* cmd/trains/switch/bayside-switches/+ - subscribe to all switch messages for "bayside-switches".
-* dt/trains/sensor/* - subscribe to all sensor messages
-* dt/trains/registry/+/fastclock - subscribe to fastclock messages
+* cmd/mqtt-lcp/node/bayside-switches/* - subscribe to all messages directed to node "bayside-switches"
+* cmd/mqtt-lcp/node/all/* - subscribes to messages directed in general to all nodes ("shutdown", etc)
+* cmd/mqtt-lcp/switch/bayside-switches/+ - subscribe to all switch messages for "bayside-switches".
+* dt/mqtt-lcp/sensor/* - subscribe to all sensor messages
+* dt/mqtt-lcp/registry/+/fastclock - subscribe to fastclock messages
 
 ## A Rose by any other name...
 
@@ -84,7 +84,7 @@ In the context of MQTT-LCP, the term "NODE" refers to an instance of an applicat
 
 > Your MQTT client must have a unique name among all client nodes connecting to your broker. A best practice is to limit the client name to 20 characters consisting of lowercase a-z, 0-9, and hyphen. The MQTT client names does not have to match the logical node name you use in NQTT-LCP but it is recommended to make them the same.  For example, application node "bayside-switches" is registered with MQTT as client "bayside-switches".
 
-> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local mDNS protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "bayside-tower.local".  This eliminates having to deal with IP addresses when accessing the computer. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications as you may be running multiple applications on one computer. Eg "bayside-tower" may be hosting both "bayside-switches" and "bayside-sensors". 
+> To confuse matters, the computer that your MQTT-LCP apps runs on also should have a unique host name withing your local network.  Most operating systems will publish this name to other computers using a local mDNS protocol.  This allows your computers to be referenced via a ".local" type of name reference,eg "bayside-tower.local".  This eliminates having to deal with IP addresses when accessing the computer. It is probably a good idea to use a different host name for the computer versus the mqtt client names used by the applications as you may be running multiple applications on one computer. Eg "bayside" may be hosting both "bayside-switches" and "bayside-sensors". 
 
 A single "NODE" may be configured to manipulate several pieces of hardware: switch machines, signals, locos.
 
@@ -92,17 +92,17 @@ Lets assume a given node represents a prototype tower.  In our example layout th
 
 Command message topics might look like this:
 
-* "cmd/trains/node/bayside-switches/steel-mill-siding/req"
-* "cmd/trains/node/bayside-signals/eb-main/req"   
+* "cmd/mqtt-lcp/node/bayside-switches/steel-mill-siding/req"
+* "cmd/mqtt-lcp/node/bayside-signals/eb-main/req"   
 
 Depending on the layout and the devices deployed you might have a instance where one piece of hardware controls devices in several sections of the layout.  Lets assume there are three sections in the layout, "bayside", "city", "rural".  It is possible that there might be a single servo concentrator that controls turnout servos in all three sections.  How can we address these turnout servo in the context of their sections?  How do we throw the turnout at the "steel mill" siding in "bayside" using "bayside/steel-siding" and close the turnout at "track 1" at the "station" in the "city" using "city/station-track-1" if both servos are connected to the same computer?
 
 The answer lies the magic of MQTT topics.  A application node must connect to MQTT using a unique client name.  But, that client node can subscribe to any number of topics.  If our example, lets call our program, application node, "mqtt-servos".  Then we have that node subscribe to:
 
-* cmd/trains/node/mqtt-servos/# - messages sent to the application node itself
-* cmd/trains/switches/bayside/# - messages sent to "bayside" switches
-* cmd/trains/switches/city/# - messages sent to "city" switches
-* cmd/trains/switches/rural/# - messages sent to "rural" switches
+* cmd/mqtt-lcp/node/mqtt-servos/# - messages sent to the application node itself
+* cmd/mqtt-lcp/switches/bayside/# - messages sent to "bayside" switches
+* cmd/mqtt-lcp/switches/city/# - messages sent to "city" switches
+* cmd/mqtt-lcp/switches/rural/# - messages sent to "rural" switches
 
 The MQTT topics make it easy to adapt a logical view of the layout devices into the actual hardware needed to manipulate them.
 
@@ -121,7 +121,7 @@ All of theses details are hidden from the node that published the request to mov
 
 The message topics used in MQTT-LCP follow a simple, multi-level pattern suggested by [Amazon AWS MQTT whitepaper.](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf)
 
-msg-type/**trains**/topic-type/node-id/port-id/cmd-type
+msg-type/**mqtt-lcp**/topic-type/node-id/port-id/cmd-type
 
 
 * msg-type: MQTT-LCP follows the pattern recommended in the AWS:
@@ -182,9 +182,10 @@ Each message type is documented separately.
 
 Here are some example MQTT-LCP message bodies with their associates message topics:<br />
 
-Topic: `dt/trains/fastclock/mqtt-registry`<br />
-Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br /> 
+Topic: `dt/mqtt-lcp/tower/mqtt-registry/fastclock`<br />
+Body: `{"tower": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br /> 
 `"node-id:": "mqtt-registry",`<br />
+`"port-id:": "fastclock", `<br />
 `"state": {"reported": "run"},`<br /> 
 `"metadata": {"fastclock": {`<br />
 `"current": {"epoch": 1605207418, "datetime": "2020-11-12T13:56:58"},`<br /> 
@@ -192,38 +193,38 @@ Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "
 `"ratio": 4}}}}
 `<br />
 
-Topic: `dt/trains/ping/mqtt-registry`<br />
+Topic: `dt/mqtt-lcp/ping/mqtt-registry`<br />
 Body: `{"ping":{"node-id":"mqtt-registry","timestamp":1605207768,"version":"1.0"},`<br />
 `"node-id:": "mqtt-registry",`<br />
 `"state":{"reported":"ping"}}`<br />
 
-Topic: `dt/trains/sensor/bayside-sensors/steel-mill-siding`<br />
+Topic: `dt/mqtt-lcp/sensor/bayside-sensors/steel-mill-siding`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-sensors", "port-id": "steel-mill-siding","identity":"123498764567"`<br /> 
 `"state": {"reported": "detected"},`<br /> 
 `"metadata": {"type": "rfid"}}}
 `<br />
 
-Topic: `dt/trains/sensor/bayside-sensors/block-1`<br />
+Topic: `dt/mqtt-lcp/sensor/bayside-sensors/block-1`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br /> 
 `"node-id": "bayside-sensors", "port-id": "block-1", "identity":"1234",`<br />
 `"state": {"reported": "entered"},`<br />
 `"metadata": {"type": "railcom", "facing":"nornal"}}}
 `<br />
 
-Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
+Topic: `cmd/mqtt-lcp/switch/bayside-switches/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br /> 
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br /> 
 `"node-id": "bayside-switches", "port-id": "siding-north-east",`<br /> 
 `"state": {"desired": "close"}}}`<br />
 
-Topic: `cmd/trains/node/all/req`<br />
+Topic: `cmd/mqtt-lcp/node/all/req`<br />
 Body: `{"node": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br /> 
 `"node-id": "all",`<br /> 
 `"state": {"desired": "shutdown"}}}`<br />
 
-Topic: `dt/trains/signal/bayside-signals/block-1`<br />
+Topic: `dt/mqtt-lcp/signal/bayside-signals/block-1`<br />
 Body: `{"signal": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
 `"node-id": "bayside-signals", "port-id": "block-1",`<br /> 
 `"state": {"reported": "approach"}}}`<br />
