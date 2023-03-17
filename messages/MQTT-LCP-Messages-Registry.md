@@ -8,7 +8,7 @@ The "TOWER" messages are intended to supply individual nodes with information th
 The most important part of the tower activity revolves around maintaining an inventory of trade side devices.  Each individual node that controls trackside devices has a configuration of its devices. For example, node "switching yard" may have three turnout switch motors defined as pins on a server controller.  For other application to use these devices the information about the switch motors must be shared.  It is the responsibility of the tower to handle the distribution of this information.
 
 ### Collecting Inventory from Nodes
-The tower subscribes to "PING" message from all noes on the layout.  When a PING is detected fro a new node or a node that has been offline for a while, the tower publishes a request to the node to report its inventory of the port it supports:
+The tower subscribes to "PING" message from all nodes on the layout.  When a PING is detected from a new node or a node that has been offline for a while, the tower publishes a request to the node to report its inventory of the ports it supports:
 
 Request:
 Topic: cmd/mqtt-lcp/tower/mqtt-switch-yard/inventory/req
@@ -20,10 +20,11 @@ Body: {"tower": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1
 Response:
 Topic: cmd/mqtt-lcp/node/mqtt-tower/inventory/res
 Body: {"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:1577804139",
-"node-id": "Matt-switch-yard", "port-id":"inventory",
+"node-id": mqtt-switch-yard", "port-id":"inventory",
 "state": {"desired": "report", "reported": "report"}, "metadata":
 {"inventory":{"switches":[{"node-id":"mqtt-switch-yard", "port-id":"track-1", "state":"closed"},
-{"node-id": "mqtt-switch-yard","port-id":"track-2", "state":"thrown"]}}
+{"node-id": "mqtt-switch-yard","port-id":"track-2", "state":"thrown"},
+{"node-id": "mqtt-switch-yard","port-id":"track-3", "state":"closed"}]}}}}
 
 ### Reporting Inventory
 When a throttle node (or other interested nodes) connect to the network, they may need to get a current list 
@@ -33,47 +34,32 @@ to the tower to ask it to report its inventory of switches, signals and other de
 Request:
 Topic: cmd/mqtt-lcp/tower/mqtt-tower/inventory/req
 Body: {"tower": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
-"respond-to": "cmd/mqtt-lcp/node/mqtt-switch-yard/inventory/res",
+"respond-to": "cmd/mqtt-lcp/node/mqtt-throttle-1/inventory/res",
 "node-id": "mqtt-tower", "port-id":"inventory",
 "state": {"desired": "report"}}}
 
 Response:
-Topic: cmd/mqtt-lcp/node/mqtt-switch-yard/inventory/res
-Body: 
+Topic: cmd/mqtt-lcp/node/mqtt-throttle-1/inventory/res
+Body: {"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:1577804139",
+"node-id": "mqtt-tower", "port-id":"inventory",
+"state": {"desired": "report", "reported": "report"}, "metadata":
+{"inventory":{"switches":[{"node-id":"mqtt-switch-yard", "port-id":"track-1", "state":"closed"},
+{"node-id": "mqtt-switch-yard","port-id":"track-2", "state":"thrown"},
+{"node-id": "mqtt-switch-yard","port-id":"track-3", "state":"closed"}]},
+{"signals":[{"node-id":"mqtt-main-line","port-id":"1234","state":"approach"}}}
 
-When the inventory is request the tower will report the current state of the devices.  To keep current with
-state changes the node will also need to subscribe to changes report as data messages.
+When the inventory is requested the tower will report the current state of the devices.  To keep current with
+state changes the requesting node will also need to subscribe to changes reported as data messages.
 
 Data:
-Topic: cmd/mqtt-lcp/tower/mqtt-switch-yard/inventory/req
-Body: {"tower": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
-"respond-to": "cmd/mqtt-lcp/node/mqtt-tower/inventory/res",
-"node-id": "mqtt-switch-yard", "port-id":"inventory",
-"state": {"desired": "report"}}}
-An example exchange might be to request a list of switches(turnouts) on the layout:
-
-Report Switches:
-
-Topic : `cmd/mqtt-lcp/switches/#/`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"node-id": "mqtt-switch-yard","port-id":"track-1", `<br />
-`"state": {"thrown"}}`<br />
+Topic: dt/mqtt-lcp/switch/#
+Body: {"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
+"node-id": "mqtt-switch-yard", "port-id":"track-3",
+"state": "thrown"}}
 
 
-The response from the registry node might be:
 
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1590444904, "session-id": "req:1577804139",`<br />
-`"node-id": "mqtt-registry","port-id":"report", `<br />
-`"state":{"desired":{"report":"switches"},"reported":{"report":"switches"}},`<br />
-`"metadata": {"name": "switches", "description": "collection of switches",`<br />
-`"items": [`<br />
-`{"node-id": "bayside-switches", "port-id": "siding-north-east", "description": "Siding North East", "blocks": {"entry": "north-east", "through": "north", "diverge": "siding-north"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-east", "sensor": "dt/trains/sensor/harris01/siding-north-east"}},`<br /><br />
-`{"node-id": "bayside-switches", "port-id": "siding-north-west", "description": "Siding North West", "blocks": {"entry": "north-west", "through": "north", "diverge": "north-siding"}, "messages": {"command": "cmd/trains/switch/harris01/siding-north-west", "sensor": "dt/trains/sensor/harris01/siding-north-west"}},`<br /><br />
-`{"node-id": "bayside-switches", "port-id": "siding-south-east", "description": "Siding South East", "blocks": {"entry": "south-east", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-east", "sensor": "dt/trains/sensor/harris01/siding-south-east"}},`<br /><br />
-`{"node-id": "bayside-switches", "port-id": "siding-south-west", "description": "Siding South West", "blocks": {"entry": "south-west", "through": "south", "diverge": "siding-south"}, "messages": {"command": "cmd/trains/switch/harris01/siding-south-west", "sensor": "dt/trains/sensor/harris01/siding-south-west"}}]}}}`<br />
 
-The response has information about four switches: Siding North East, Siding North West, Siding South East and Siding South West. For each switch the blocks attached to the entry, through and diverge aspect of the turnout are listed.  Also included is the topic to be used to send command to the switch and the topic to subscribe to to monitor the status of the switch.
 
 In addition to switch information, the registry node should report many different types of information:
 
