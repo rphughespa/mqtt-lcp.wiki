@@ -18,14 +18,14 @@ Once the locos have been acquired, they can be manipulated.  The throttle sends 
 Connect throttle "desktop-throttle" to command station "mqtt-dcc-command"
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
+Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
 `"state": {"desired": "connect"}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:1577804139",`<br />
 `"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
 `"state": {"desired": "connect", "reported": "connected"}}}`<br />
@@ -33,14 +33,14 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:15
 > Publishing a message with the state desired of "disconnect" will disconnect the throttle from the command station. Disconnection first stops all active locos and then releases all active cabs/locos in use by the throttle
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
+Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
 `"state": {"desired": "disconnect"}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:1577804139",`<br />
 `"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
 `"state": {"desired": "disconnect", "reported": "disconnected"}}}`<br />
@@ -50,14 +50,14 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:15
 Acquire loco "1234" from command station "mqtt-dcc-command" for cab "cab-a" on throttle "desktop-throttle"
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
+Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "acquire"}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "acquire", "reported": "acquired"}}}`<br />
@@ -72,7 +72,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:15
 Release loco "1234" from command station "mqtt-dcc-command" for cab "cab-a" on throttle "desktop-throttle"
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
+Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
@@ -96,14 +96,14 @@ When a loco is acquired it assumed:
 To set loco direction forward with speed 10, the throttle sends:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle`<br />
+Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"direction":"forward", "speed": 10}}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"direction":"forward", :speed":10}, "reported": {"direction":"forward", "speed":10}}}}`<br />
@@ -120,14 +120,14 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 Loco function can be activated by the throttle sending:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle`<br />
+Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"function":5, "state":"on}}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"function":5, "state":"on}, "reported": {"desired": {"function":5, "state":"on}}}}`<br />
@@ -139,7 +139,7 @@ Consists are created by a simple extension of the single loco acquire.  Just pub
 In cases where the loco being added to a consist is not facing in the same direction as the others, add a "direction" property to the acquire request:
 
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "acquire"}, "metadata":{"direction": "reverse"}}}`<br />
 
@@ -157,16 +157,16 @@ The light function, F0, is only sent to the "lead" loco.  When the direction is 
 The "lead" loco can be set explicitly by publishing a "set-lead" request:
 
 Request:<br />
-Topic: `cmd/trains/cab/mqtt-dcc-command/desktop-throttle/req`<br />
+Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "set-lead"}}}`<br />
 
 
 
 Response:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "set-lead", "reported": "lead-set"}}}`<br />
