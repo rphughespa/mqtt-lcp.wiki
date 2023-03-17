@@ -1,16 +1,16 @@
-# MQTT-LCP Registry Messages
-## Registry Messages
+# MQTT-LCP Tower Messages
+## Tower Messages
 
 ### Report Messages
-The "REGISTRY" messages are intended to supply individual nodes with information they may need about the layout as a whole.  Think of the REGISTRY messages as an MQTT message equivalent to a REST interface on a web site.  Nodes will ask the registry node for information in a MQTT command request message and the the registry will respond with the information in a command response message.
+The "TOWER" messages are intended to supply individual nodes with information they may need about the layout as a whole.  Think of the TOWER messages as an MQTT message equivalent to a REST interface on a web site.  Nodes will ask the registry node for information in a MQTT command request message and the the registry will respond with the information in a command response message.
 
 An example exchange might be to request a list of switches(turnouts) on the layout:
 
 Report Switches:
 
-Topic : `cmd/trains/registry/mqtt-registry/report/req`<br />
-Body: `{"registry": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+Topic : `cmd/mqtt-lcp/tower/mqtt-tower/report/req`<br />
+Body: `{"tower": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-registry","port-id":"report", `<br />
 `"state": {"desired": {"report":"switches"}`<br />
 
