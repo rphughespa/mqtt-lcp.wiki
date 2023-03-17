@@ -13,7 +13,7 @@ The "something" could be a signal: "signal block-1 is now set to approach".  Or 
 The "something" could also be a "ping" message proclaiming that the node is alive and running well. Or a "fastclock" message that nodes can consume to synchronize times across the layout.
 
 Data type message topics always begin with the prefix "dt":
-* "dt/mqtt-lcp/<type>/<node-id>/<port_id" - data message
+* "dt/mqtt-lcp/`<type>`/`<node-id>`/`<port_id`" - data message
 
 ## Command messages
 
@@ -22,8 +22,8 @@ The other broad class of messages are "commands".  These messages are intended t
 > Since MQTT topics are being used to control message flow, the requesting node does not really know which actual node will respond to the command request. Any physical node could have subscribed to the topic in question.
 
 Command message topics begin with the prefix of "cmd". Whether a "command" message is a request or response is indicated by the last term of the topic: 
-* "cmd/mqtt-lcp/<type>/<node-id>/<port-id>/req" - command request
-* "cmd/mqtt-lcp/<type>/<node-id>/<port-id>/res" - command response
+* "cmd/mqtt-lcp/`<type>`/`<node-id>`/`<port-id>`/req" - command request
+* "cmd/mqtt-lcp/`<type>`/`<node-id>`/`<port-id>`/res" - command response
 
 > Response? Why do nodes need to send a response?<br />Please remember that MQTT is a distributed message system. The node making a request does not directly communicate with the node that will perform the operation.  All messaging is indirect via a broker computer.  Without a response mechanism, the requestor does not know if its request was even received let alone successfully carried out. 
 
