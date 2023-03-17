@@ -76,12 +76,12 @@ Release loco "1234" from command station "mqtt-dcc-command" for cab "cab-a" on t
 Request:<br />
 Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "release"}}}`<br />
 
 Response:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "release", "reported": "released"}}}`<br />
@@ -100,7 +100,7 @@ To set loco direction forward with speed 10, the throttle sends:
 Request:<br />
 Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"direction":"forward", "speed": 10}}}}`<br />
 
@@ -124,7 +124,7 @@ Loco function can be activated by the throttle sending:
 Request:<br />
 Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139", `<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id": "desktop-throttle","cab-id":"cab-a", `<br />
 `"state": {"desired": {"function":5, "state":"on}}}}`<br />
 
@@ -148,7 +148,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:15
 By default, function commands, except lights(F0), are send to all locos in a consist.  If this is not what is desired, disable this action on a loco by loco basis by adding a "functions" property to the acquire request:
 
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "acquire"}, "metadata":{"functions": "disabled"}}}`<br />
 
