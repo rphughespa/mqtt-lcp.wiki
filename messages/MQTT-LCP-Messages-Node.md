@@ -18,13 +18,13 @@ The other important part of the request is the "respond-to" response topic.  It 
 
 It is recommended that the response topic be the in this form:
 
-Topic: `cmd/trains/node/desktop-throttle/res'<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res'<br />
 
 > "desktop-throttle" is an example of the node id of the requesting node.
 
 To receive the responses, the requesting node would subscribe to:
 
-Subscribe: `cmd/trains/node/desktop/#`<br>
+Subscribe: `cmd/mqtt-lcp/node/desktop/#`<br>
 
 Thereafter no matter what kind of request (track, cab,switch) was made by the requester node, the responses could be received at one point in app. 
 
@@ -43,7 +43,7 @@ In addition, each computer running MQTT-LCP node aplications should also run a s
 On Linux:<br />`sudo shutdown -h now`<br />On Raspbian:<br />`sudo halt`<br />  
 
 Shutdown:<br />
-Request: `cmd/trains/node/all/reg`<br />
+Request: `cmd/mqtt-lcp/node/all/reg`<br />
 Body: `{"node": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "shutdown"}}}`<br />
 
 > No response is expected from a shutdown or reboot command request
@@ -57,7 +57,7 @@ To reboot a layout connected computer remotely via MQTT-LCP messaging, it of cou
 On Linux:<br />`sudo shutdown -r now`<br />On Raspbian:<br />`sudo reboot`<br />
 
 Reboot:<br />
-Request: `cmd/trains/node/mqtt-node-one/reg`<br />
+Request: `cmd/mqtt-lcp/node/mqtt-node-one/reg`<br />
 Body: `{"node": {"version": "1.0", "timestamp": 1590520093, "session-id": "req:1590520093", "node-id": "throttle-1", `<br />`"state": {"desired": "reboot"}}}`<br />
 
 > The reboot topic is directed to a specific node, not "all"
