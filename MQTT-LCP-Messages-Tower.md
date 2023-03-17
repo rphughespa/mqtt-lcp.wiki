@@ -55,7 +55,7 @@ Data:
 Topic: dt/mqtt-lcp/switch/#
 Body: {"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
 "node-id": "mqtt-switch-yard", "port-id":"track-3",
-"state": "thrown"}}
+"state": {"reported":"thrown"}}}
 
 Since the inventory can change over time, the tower should publish a data message to notify
 interested nodes that the inventory has changed.  This will allow those nodes too request a fresh copy
@@ -65,7 +65,7 @@ Data:
 Topic: dt/mqtt-lcp/tower/+/inventory
 Body: {"tower": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
 "node-id": "mqtt-tower", "port-id":"inventory",
-"state": "changed"}}
+"state": {"reported":"changed"}}}
 
 In addition to inventory information, the tower node should report many different types of information:
 
@@ -124,7 +124,7 @@ The registry subscribes to all PING messages published by the node applications.
 Topic: `dt/mqtt-lcp/tower/mqtt-tower/dashboard`<br />
 Body: `{"tower": {"version": "1.0", "timestamp": 1590446006, "session-id": "dt1590446006",`<br />
 `"node-id": "mqtt-tower","port-id":"dashboard",`<br />
-`"state":"report",`<br />
+`"state":{"desired":"report"},`<br />
 `"metadata": {"name": "dashboard", "description": "dashboard of running applications",`<br />
 `"nodes": {`<br />
 `"mqtt-broker-supervisor":{"node-id": "mqtt-broker-supervisor", "timestamp": 1590445994, "status": "run"},`<br />
