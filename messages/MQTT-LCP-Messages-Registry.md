@@ -1,8 +1,15 @@
 # MQTT-LCP Tower Messages
 ## Tower Messages
 
-### Report Messages
-The "TOWER" messages are intended to supply individual nodes with information they may need about the layout as a whole.  Think of the TOWER messages as an MQTT message equivalent to a REST interface on a web site.  Nodes will ask the registry node for information in a MQTT command request message and the the registry will respond with the information in a command response message.
+### Tower Messages
+The "TOWER" messages are intended to supply individual nodes with information they may need about the trackside devices on the layout.  It is the non-loco side of the layout.  Think of the TOWER messages as an MQTT message equivalent to a REST interface on a web site.  Nodes will ask the registry node for information in a MQTT command request message and the the registry will respond with the information in a command response message.
+
+## Inventory Messages
+The most important part of the tower activity revolves around maintaining an inventory of trade side devices.  Each individual node that controls trackside devices has a configuration of its devices. For example, node "switching card" may have three turnout switch motors defined as pins on a server controller.  For other application to use these devices the information about the switch motors must be shared.  It is the responsibility of the tower to handle the distribution of this information.
+
+### Inventory Request from Nodes
+The tower subscribes to "PING" message from all noes on the layout.  When a PING is detected fro a new node or a node that has been offline for a while, the tower publishes a request to the node to report its inventory of the port it supports:
+
 
 An example exchange might be to request a list of switches(turnouts) on the layout:
 
