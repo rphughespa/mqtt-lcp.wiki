@@ -22,7 +22,7 @@ Connect throttle "desktop-throttle" to command station "mqtt-dcc-command"
 Request:<br />
 Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
 `"state": {"desired": "connect"}}}`<br />
 
@@ -37,7 +37,7 @@ Body: `{"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:15
 Request:<br />
 Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command", "port-id":"desktop-throttle",`<br />
 `"state": {"desired": "disconnect"}}}`<br />
 
@@ -54,7 +54,7 @@ Acquire loco "1234" from command station "mqtt-dcc-command" for cab "cab-a" on t
 Request:<br />
 Topic: `cmd/mqtt-lcp/cab/mqtt-dcc-command/desktop-throttle/req`<br />
 Body: `{"cab": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-dcc-command",  "port-id": "desktop-throttle", "cab-id":"cab-a", "loco-id": "1234",`<br />
 `"state": {"desired": "acquire"}}}`<br />
 
