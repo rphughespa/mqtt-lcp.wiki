@@ -12,7 +12,7 @@ The MQTT-LCP protocol covers most, if not all, aspects of operating a model rail
 
 The implementation consist of various software nodes deployed on a few computer devices.  The devices communicate via TCP (either WI-FI or wired Ethernet) using the MQTT messaging protocol. On the hardware interface side of the nodes, most will interact with other model railroad hardware via the I2C serial bus or the USB serial bus. 
 
-Some nodes will be specialized to interface with existing model railroad buses.  These nodes will "bridge" between the MQTT-LCP protocol and other protocols.  "Bridges" for WiThrottle, LocoNet, and LCC are planned. With the exception of WiThrottle, the bridges will connect via USB connections to interface devices on the the other buses. 
+Some nodes will be specialized to interface with existing model railroad buses.  These nodes will "bridge" between the MQTT-LCP protocol and other protocols.  "Bridges" for WiThrottle, LocoNet are planned. 
 
 The messaging protocol described here is a based on an [Amazon AWS MQTT whitepaper](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf).
 
@@ -20,7 +20,7 @@ Those familiar with existing model railroad bus protocols like LocoNet or LCC ma
 
 However, before you dismiss this protocol because of the message body sizes please keep in mind a few important factors:
 
-* In MQTT messaging, node application programs only receive and need to process those few messages directed to them. They do not process all messages on the bus. Even small ESP32 microcontrollers running micropython perform well. 
+* In MQTT messaging, node application programs only receive and need to process those few messages directed to them. They do not process all messages on the bus. Even small RP2040 or ESP32 microcontrollers running micropython perform well. 
 
 * MQTT operates on Internet speed TCP buses.  The hardware level bus is either WI-FI or wired Ethernet.  The slowest WI-FI speeds are about 3000 times faster than the LocoNet bus speed and about 400 times faster than the LCC Can bus speed.  For 1GBit wired Ethernet, the differences are 60,000 faster than LocoNet and 7000 times faster than LCC.
 
