@@ -5,21 +5,59 @@
 The "TOWER" messages are intended to supply individual nodes with information they may need about the trackside devices on the layout.  It is the non-loco side of the layout.  Think of the TOWER messages as an MQTT message equivalent to a REST interface on a web site.  Nodes will ask the registry node for information in a MQTT command request message and the the registry will respond with the information in a command response message.
 
 ## Inventory Messages
-The most important part of the tower activity revolves around maintaining an inventory of trade side devices.  Each individual node that controls trackside devices has a configuration of its devices. For example, node "switching card" may have three turnout switch motors defined as pins on a server controller.  For other application to use these devices the information about the switch motors must be shared.  It is the responsibility of the tower to handle the distribution of this information.
+The most important part of the tower activity revolves around maintaining an inventory of trade side devices.  Each individual node that controls trackside devices has a configuration of its devices. For example, node "switching yard" may have three turnout switch motors defined as pins on a server controller.  For other application to use these devices the information about the switch motors must be shared.  It is the responsibility of the tower to handle the distribution of this information.
 
-### Inventory Request from Nodes
+### Collecting Inventory from Nodes
 The tower subscribes to "PING" message from all noes on the layout.  When a PING is detected fro a new node or a node that has been offline for a while, the tower publishes a request to the node to report its inventory of the port it supports:
 
+Request:
+Topic: cmd/mqtt-lcp/tower/mqtt-switch-yard/inventory/req
+Body: {"tower": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
+"respond-to": "cmd/mqtt-lcp/node/mqtt-tower/inventory/res",
+"node-id": "mqtt-switch-yard", "port-id":"inventory",
+"state": {"desired": "report"}}}
 
+Response:
+Topic: cmd/mqtt-lcp/node/mqtt-tower/inventory/res
+Body: {"cab": {"version": "1.0", "timestamp": 1577804140, "session-id": "req:1577804139",
+"node-id": "Matt-switch-yard", "port-id":"inventory",
+"state": {"desired": "report", "reported": "report"}, "metadata":
+{"inventory":{"switches":[{"node-id":"mqtt-switch-yard", "port-id":"track-1", "state":"closed"},
+{"node-id": "mqtt-switch-yard","port-id":"track-2", "state":"thrown"]}}
+
+### Reporting Inventory
+When a throttle node (or other interested nodes) connect to the network, they may need to get a current list 
+of the devices attached to the layout. To obtain this information, the node makes a request 
+to the tower to ask it to report its inventory of switches, signals and other devices
+
+Request:
+Topic: cmd/mqtt-lcp/tower/mqtt-tower/inventory/req
+Body: {"tower": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
+"respond-to": "cmd/mqtt-lcp/node/mqtt-switch-yard/inventory/res",
+"node-id": "mqtt-tower", "port-id":"inventory",
+"state": {"desired": "report"}}}
+
+Response:
+Topic: cmd/mqtt-lcp/node/mqtt-switch-yard/inventory/res
+Body: 
+
+When the inventory is request the tower will report the current state of the devices.  To keep current with
+state changes the node will also need to subscribe to changes report as data messages.
+
+Data:
+Topic: cmd/mqtt-lcp/tower/mqtt-switch-yard/inventory/req
+Body: {"tower": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",
+"respond-to": "cmd/mqtt-lcp/node/mqtt-tower/inventory/res",
+"node-id": "mqtt-switch-yard", "port-id":"inventory",
+"state": {"desired": "report"}}}
 An example exchange might be to request a list of switches(turnouts) on the layout:
 
 Report Switches:
 
-Topic : `cmd/mqtt-lcp/tower/mqtt-tower/report/req`<br />
-Body: `{"tower": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
-`"node-id": "mqtt-registry","port-id":"report", `<br />
-`"state": {"desired": {"report":"switches"}`<br />
+Topic : `cmd/mqtt-lcp/switches/#/`<br />
+Body: `{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
+`"node-id": "mqtt-switch-yard","port-id":"track-1", `<br />
+`"state": {"thrown"}}`<br />
 
 
 The response from the registry node might be:
