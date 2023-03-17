@@ -1,7 +1,8 @@
 # MQTT-LCP Switch Messages
 ## Switch Message
 
-The "SWITCH" class of messages is generally used to control model railroad turnouts.  However, the message can also be applied to many type of binary, on/off, devices like lighting or animation.
+The "SWITCH" class of messages is generally used to control model railroad turnout switch motors.  However, 
+the message can also be applied to many type of binary, on/off, devices like lighting or animation.
 
 A slight extension also allows the "SWITCH" message to be used for the control of turntables.
 
@@ -9,7 +10,7 @@ To request that a layout item be changed, a "SWITCH' request message.  The actio
 
 If an error is detected, the response should show "error" as the reported state and a metadata tag call "message" should contain the explanation of the error. 
 
-When addressing turntable movement requests, the state requested should contain a "track" entry and an "end" entry to designate "head" or "tail" alignment.
+When addressing turntable movement requests, the state requested should contain a "track" port-id entry and a desired entry to designate "head" or "tail" alignment.
 
 When the request action has been completed, a "SENSOR" data type message should be published.  If the device being manipulated has attached sensors (microswitches on a solinoid or slow motion switch machine) and these sensors are monitored by a diferent MQTT-LCP node, this other node should publish the "SENSOR" message.  If that is not the case, the node that acted on the device should publish the "SENSOR" message.
 
@@ -18,9 +19,9 @@ Some commands might take some time to complete. For example moving a turntable o
 ### Some Examples:
 
 Request a turnout be closed:<br />
-Topic: `cmd/trains/switch/bayside-switches/siding-north-east/req`<br />
+Topic: `cmd/mqtt-lcp/switch/bayside-switches/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res",`<br />
+`"res-topic": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "bayside-switches", "port-id": "siding-north-east",`<br />
 `"state": {"desired": "close"}}}`<br />
 
@@ -31,19 +32,19 @@ Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:
 `"state": {"desired": "close", "reported":"closed"}}}`<br />
 
 Data message published after switch changed:
-Topic: `dt/trains/switch/bayside-switches/siding-north-east`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
+Topic: `dt/mqtt-lcp/sensor/bayside-switches/siding-north-east`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
 `"node-id": "bayside-switches", "port-id": "siding-north-east", `<br />
 `"state": {"reported": "closed"}}}`<br />  
 
 If a long operation is anticipated (eg. moving a stall motor or servo) send an “inconsistent” data sensor message before the movement starts:<br />
-Topic: `dt/trains/switch/bayside-switches/siding-north-east`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
+Topic: `dt/mqtt-lcp/sensor/bayside-switches/siding-north-east`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590344126, "session-id": "dt:1590344126",`<br />
 `"node-id": "bayside-switches", "port-id": "siding-north-east", `<br />
 `"state": {"reported": "inconsistent"}}}`<br />  
 
 Error Response to a close request:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res`<br />
 Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
 `"node-id": "harris-1", "port-id": "siding-north-east", `<br />
 `"state": {"desired": "close", "reported": "error"}, "metadata":{"message":"motor not responding"}}}`<br />
@@ -51,10 +52,10 @@ Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req
 Turntables are handled as an extension to the binary state switch messaging.
 
 Request to rotate the head of a turntable to track 12:<br />
-Topic: `cmd/trains/switch/bayside-tower/turntable/req`<br />
+Topic: `cmd/mqtt-lcp/switch/bayside-tower/track-12/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res", `<br />
-`"node-id": "bayside-tower", "port-id": "turntable",`<br />
-`"state": {"desired": {"track":"12", "end":"head"}}}}`<br /> 
+`"res-topic": "cmd/mqtt-lcp/node/desktop-throttle/res", `<br />
+`"node-id": "bayside-tower", "port-id": "track-5",`<br />
+`"state": {"desired": "head"}}}}`<br /> 
 
 
