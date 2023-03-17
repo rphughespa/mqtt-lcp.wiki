@@ -8,7 +8,7 @@ Since the fastclock can be paused, the "state" tag reports whether the fast cloc
 
 Example:
 
-Topic: `dt/trains/fastclock/mqtt-registry/fastclock/req`<br />
+Topic: `dt/mqtt-lcp/tower/mqtt-tower/fastclock/req`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1590338228, "session-id": "dt1590338228",`<br />
 `"node-id:": "mqtt-registry","port-id":"fastclock",`<br />
 `"state": {"reported": "run"},`<br />
@@ -21,24 +21,24 @@ The fastclock can be stopped and reset (set to current time) via command request
 
 Stop the Fastclock:
 
-Topic: `cmd/trains/fastclock/mqtt-registry/fastclock/req`<br />
+Topic: `cmd/mqtt-lcp/tower/mqtt-tower/fastclock/req`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
 `"state": {"desired": "pause"}}}`<br />
 
 Restart the Fastclock:
 
-Topic : `cmd/trains/fastclock/mqtt-registry/fastclock/req`<br />
+Topic : `cmd/mqtt-lcp/tower/mqtt-registry/fastclock/req`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
 `"state": {"desired": "run"}}}`<br />
 
 Reset the Fastclock:
 
-Topic : `cmd/trains/fastclock/mqtt-registry/fastclock/req`<br />
+Topic : `cmd/mqtt-lcp/tower/mqtt-registry/fastclock/req`<br />
 Body: `{"fastclock": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"respond-to": "cmd/trains/node/desktop-throttle/res",`<br />
+`"respond-to": "cmd/mqtt-lcp/node/desktop-throttle/res",`<br />
 `"node-id": "mqtt-registry", "port-id": "fastclock",`<br />
 `"state": {"desired": "reset"}}}`<br />
