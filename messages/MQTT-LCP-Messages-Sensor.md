@@ -14,65 +14,73 @@ Examples:
 
 Switch:<br />
 Topic: `dt/trains/sensor/bayside-tower/steel-mill-siding`<br />
-Body: `{"switch": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "steel-mill-siding",`<br />
-`"state": {"reported": "thrown"}}}`<br />
-
-Simple Block Detector:<br />
-Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"block": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-tower", "port-id": "block-5-main",`<br />
-`"state": {"reported": "occupied"}}}`<br />
-
-Railcom Block Detector:<br />
-Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-tower", "port-id": "block-5-main", "loco-id":1234,`<br >
-`"state": {"reported": "entered"},"metadata": {"type": "railcom"}}}`<br />
-
-Transponding Block Detector:<br />
-Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-tower", "port-id": "block-5-main", "loco-id":"1234",`<br />
-`"state": {"reported": "entered"}, , "metadata": {"type": "transponding"}}}`<br />
-
-Block Detector, Clear:<br />
-Topic: `dt/trains/sensor/bayside-tower/block-5-main`<br />
-Body: `{"block": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-tower", "port-id": "block-5-main",`<br />
-`"state": {"reported": "clear"}}}}`<br />
-
-Spot Detector, RFID:<br />
-Topic: `dt/trains/sensor/bayside-tower/block-5-entry`<br />
-Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "bayside-tower", "port-id": "block-5-entry", "loco-id":"1234",`<br />
-`"state": {"reported": {"identity": "987654331"}}, "metadata": {"type": "rfid"}}}`<br /> 
+`"state": {"reported":"thrown"}}}`<br />
 
 Spot Detector: IR, reed switch, etc:<br />
-Topic: `dt/trains/sensor/bayside-tower/block-5-entry`<br />
+Topic: `dt/mqtt-lcp/sensor/bayside-tower/block-5-entry`<br />
 Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
 `"node-id": "bayside-tower", "port-id": "block-5-entry",`<br />
-`"state": {"reported": "detected"}, "metadata": {"type": "spot"}}}`<br /> 
+`"state": "detected"}}`<br /> 
+
+## Block Messages
+There some sensor messages are specialized report the state of blocks: occupied, clear
+
+Simple Block Detector:<br />
+Topic: `dt/trains/block/bayside-tower/block-5-main`<br />
+Body: `{"block": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-tower", "port-id": "block-5-main",`<br />
+`"state": {"reported":"occupied"}}`<br />
+
+
+### Railcom Messages
+Railcom messages report that a loco has been identified as entering or exiting a block:
+
+Railcom Block Detector:<br />
+Topic: `dt/trains/locator/bayside-tower/block-5-main`<br />
+Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-tower", "port-id": "block-5-main", "loco-id":1234,`<br >
+`"state": {"reported":"entered"},"metadata": {"type": "railcom"}}}`<br />
+
+Transponding Block Detector:<br />
+Topic: `dt/trains/locator/bayside-tower/block-5-main`<br />
+Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-tower", "port-id": "block-5-main", "loco-id":"1234",`<br />
+`"state": {"reported":"entered"} , "metadata": {"type": "transponding"}}}`<br />
+
+### RFID Messages
+RFID messages are also reported as locators.  However they report detected as opposed entered, exited:
+
+Spot Detector, RFID:<br />
+Topic: `dt/mqtt-lcp/locator/bayside-tower/block-5-entry`<br />
+Body: `{"locator": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "bayside-tower", "port-id": "block-5-entry", "loco-id":"1234",`<br />
+`"state": {"reported":"detected"}, "metadata": {"type": "rfid","identity": "987654331"}}}`<br /> 
+
+
+### Track Power Messages
+The command station should report the state of track power as sensor data messages:
 
 Command station track power:<br />
-Topic: `dt/trains/sensor/mqtt-dcc-command/track`<br />
-Body: `{"track": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
-`"node-id": "mqtt-dcc-command", "port-id": "track",`<br />
-`"state": {"reported": {"power":"off"}}}}}`<br /> 
+Topic: `dt/mqtt-lcp/sensor/mqtt-dcc-command/power`<br />
+Body: `{"sensor": {"version": "1.0", "timestamp": 1590339121, "session-id": "dt:1590339121",`<br />
+`"node-id": "mqtt-dcc-command", "port-id": "power",`<br />
+`"state": {"reported":"off"}}}}}`<br /> 
 
 
 Nodes that the "publish" sensor data message should also respond to command request for a report of the current state of the item in question.
 
 Request for a sensor report:<br />
-Topic: `cmd/trains/sensor/bayside-tower/siding-north-east/req`<br />
+Topic: `cmd/mqtt-lcp/sensor/bayside-tower/siding-north-east/req`<br />
 Body:`{"switch": {"version": "1.0", "timestamp": 1577804139, "session-id": "req:1577804139",`<br />
-`"res-topic": "cmd/trains/node/desktop-throttle/res", `<br />
+`"res-topic": "cmd/mqtt-lcp/node/desktop-throttle/res", `<br />
 `"node-id": "bayside-tower", "port-id": "siding-north-east",`<br />
-`"state": {"desired": "report"}}}`<br />
+`"state": {"desired":"report"}}}`<br />
 
 Response to a report request:<br />
-Topic: `cmd/trains/node/desktop-throttle/res`<br />
+Topic: `cmd/mqtt-lcp/node/desktop-throttle/res`<br />
 Body: `{"switch": {"version": "1.0", "timestamp": 1590344126, "session-id": "req:1577804139",`<br />
 `"node-id": "bayside-tower", "port-id": "siding-north-east", `<br />
-`"state": {"desired": "report", "reported": "closed"}}}`<br />
+`"state": {"desired":"report", "reported:"closed"}}`<br />
 
