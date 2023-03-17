@@ -3,12 +3,14 @@
 
 CAB messages are used by throttles to pass requests to the command center.  It is assumed the actual physical command center is attached to a node application that is part of the MQTT-LCP network.
 
-The throttles themselves could be native MQTT-LCP application nodes or they could be physical devices attached to other bus technologies. In the case of the latter, the other bus must be connected to the MQTT-LCP network via a bridge node application: WiThrottle bridge, Loconet bridge, etc. The discussion of the conversion of Loconet or WiThrottle commands to/from MQTT-LCP can be found on the pages for those bridge applications. 
+The throttles themselves could be native MQTT-LCP application nodes or they could be physical devices attached to other bus technologies. In the case of the latter, the other bus must be connected to the MQTT-LCP network via a bridge node application: WiThrottle server etc. The discussion of the conversion of WiThrottle commands to/from MQTT-LCP can be found on the pages for those applications. 
 
-Since we have processing happening at both the throttle end and at the command center end, the CAB message flows are rather simple.  Basically, a throttle first connects to the command station.  Then the throttle establishes a "CAB" then it "acquires" one or more locos for that "CAB". A "CAB" represents a single loco or a consist of locos that are moved in unison.  A throttle may have many active cabs. A "CAB" may have many locos.
+Since we have processing happening at both the throttle end and at the command center end, the CAB message flows are rather simple.  Basically, a throttle first connects to the command station.  Then the throttle establishes a "CAB" when it "acquires" one or more locos for that "CAB". A "CAB" represents a single loco or a consist of locos that are moved in unison.  A throttle may have many active cabs. A "CAB" may have many locos.
 
 Once the locos have been acquired, they can be manipulated.  The throttle sends commands to move the loco(s) forward or backwards at a certain speed step.  Optionally, the loco(s) can be commanded to execute one or more of its build-in functions.
 
+> The "speed" requested by the throttle is always a value between 0 and 100 percent, not speed steps.  The translation between speed percent and the actual loco speed step is handled in the command station application.  If the roster entry for a given loco has a "max speedstep" defined, that value is use as 100%.  If none is defined, 128 is used as the default.
+  
 > Please note the CAB commands do not contain any functionality to activate dcc stationary decoders to throw/close turnouts.  If a command station is to control stationary decoders the command station would subscribe to "SWITCH" type messages.  That way all switches, whether stationary decoder connected or connected directly to a node, would be controlled by the same type of messaging.  
 
 > Track power is also controlled by switch messages. the "port-id" is "power", the desired is "on", "off", or "report"   
