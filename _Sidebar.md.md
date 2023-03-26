@@ -12,7 +12,7 @@
 *  [MQTT-LCP Samples](MQTT-LCP-Samples)
   * [Python Platform](MQTT-LCP-Samples-Python)
      * [MQTT-LCP Folder](MQTT-LCP-Apps-MQTT-LCP)
-       * [MQTT_DISPATCHER](https://github.com/rphughespa/mqtt-lcp/applications/python/mqtt-lcp/mqtt-dispatcher/bin/README.md)
+ 
        * [MQTT-DISPATCHER](MQTT-LCP-Apps-MQTT-DISPATCHER)
        * [MQTT-TOWER](MQTT-LCP-Samples-MQTT-TOWER)
        * [MQTT-I2C](MQTT-LCP-Apps-MQTT-I2C)
