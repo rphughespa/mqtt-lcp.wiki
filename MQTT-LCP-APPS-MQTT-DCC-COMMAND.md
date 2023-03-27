@@ -3,7 +3,7 @@
 # MQTT-DCC-COMMAND
 
 MQTT-DCC-COMMAND is the "command station" in the MQTT-LCP system.  This application subscribes to
-MQTT messages that are published by the throttles.  The MQTT messages are translated into actions that passed to the hardware comand stations to control the locos.
+MQTT messages that are published by the throttles.  The MQTT messages are translated into actions that passed to the hardware command stations to control the locos.
 
 This application is coded to communicate with two different hardware "back-ends" that actually put the DCC messages on the track:
 
