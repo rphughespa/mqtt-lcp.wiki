@@ -43,7 +43,10 @@ With small computers it is often the case that the bigger/faster the better.  Bu
       * Extract the application archive into this folder.  
           * For example, if you are installing MQTT-SUPERVISOR you should end up with: "/home/pi/mqtt-lcp/apps/mqtt-supervisor"
       * Edit the "config.json" to meet your needs. 
-          * For our example, the file would be "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/configure/config.json" 
+          * For our example, the file would be "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/configure/config.json"
+          * Pay special attention to the  "node/name". 
+          * Each instance of an MQTT-LCP app must have a unique node name.
+          * You can use the special macro "\*\*host\*\*" to insert the host name of the computer into the config information.
       * If the application controls devices like signals or switches, the information about these device can be kept in separate config files.  Just preface the file name with "device-" and the JSON loader will merge it into the config.json.
           * For a device at address 4, you could use: "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/configure/device-4.json" 
       * Some apps use external data file, It is suggested to store them in "/home/pi/mqtt-lcp/data".
@@ -51,5 +54,10 @@ With small computers it is often the case that the bigger/faster the better.  Bu
           * For our example: "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/mqtt-supervisor"
       * Any MQTT-LCP apps started from the command line can be stopped cleanly by typing "quit" at its command line prompt.
       * After the app has been tested at the command line and you want to start it at boot time, "sudo nano /etc/crontab" . Add an entry like this:
-          @reboot pi sleep 10 && cd /home/pi/mqtt-lcp/apps/mqtt-supervisor/bin && ./mqtt-supervisor &
+          "@reboot pi sleep 10 && cd /home/pi/mqtt-lcp/apps/mqtt-supervisor/bin && ./mqtt-supervisor &"
+      * Reboot
+      * Check the apps log file to make sure it start OK:
+           "tail /var/log/mqtt-lcp/mqtt-xxx-supervisor.log"
+         * Note: The some apps use there computer name in their MQTT client name. The xxx represent this information.
+
 
