@@ -21,6 +21,7 @@ With small computers it is often the case that the bigger/faster the better.  Bu
     * **Operating System** 
 
        There are many guides online on how to install a copy of the OS for a PI. Here are just a few notes:
+
        * Rapsberry Imager is a great tool to burn OS images to SD cards or USB drives for PIs.
        * On larger PIs consider using an USB boot drive. They are much faster than SD cards.
        * Use the latest version of the OS, currently (3/2023) it is Bullseye.
@@ -60,4 +61,39 @@ With small computers it is often the case that the bigger/faster the better.  Bu
            "tail /var/log/mqtt-lcp/mqtt-xxx-supervisor.log"
          * Note: The some apps use there computer name in their MQTT client name. The xxx represent this information.
 
+    * **Installing a System**
 
+        The MQTT-LCP system consist of over a dozen applications.  It is very likely that anyone using the system will want to install multiple applications.  Here are some suggestions.
+
+      * Core Applications
+
+        There are some core functionality that most folks will want to deploy:
+
+        * MQTT Broker
+
+          All installations of MQTT-LCP require a MQTT broker be available.  It can be a cloud based server of a local install.  The MOSQUITO server installs and runs very nicely on PIs, recommended.
+
+        * MQTT-TOWER
+
+          The MQTT-TOWER coordinates data information needed by other apps. Required if track side devices are being managed by other MQTT-LCP applications.
+
+        * MQTT-DCC-COMMAND
+
+          If any locos are to be controlled this application is required.
+
+        * MQTT-WITHROTTLE-SERVER
+
+          If any use of WiThrottle devices are, install this application.
+
+        * MQTT-SUPERVISOR
+        
+          All computers running any MQTT-LCP application should also run MQTT-SUPERVISOR. Its primary function is to do a clean shutdown of the computer on which it is installed.
+
+    There should be only be instance instance of these Core application (except MQTT_SUPERVISOR) on any layout.  They can be deployed to separate computers or they can all be run on the same computer if it is powerful enough.  A 2gb PI 4 would do nicely. In addition the the CORE apps, you could also run other apps on the same computer:
+
+        * Mosquito
+        * MQTT-SUPERVISOR
+        * MQTT-TOWER
+        * MQTT-DCC-COMMAND
+        * MQTT_RAILCOM
+        * MQTT_WITHROTTLE-SERVER
