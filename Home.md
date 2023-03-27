@@ -14,7 +14,8 @@ The implementation consist of various software nodes deployed on a few computer 
 
 Some nodes will be specialized to interface with existing model railroad buses.  These nodes will "bridge" between the MQTT-LCP protocol and other protocols.  "Bridges" for WiThrottle, LocoNet are planned. 
 
-The messaging protocol described here is a based on an [Amazon AWS MQTT whitepaper](https://d1.awsstatic.com/whitepapers/Designing_MQTT_Topics_for_AWS_IoT_Core.pdf).
+The messaging protocol described here is a based on an [Amazon AWS MQTT whitepaper]
+(https://docs.aws.amazon.com/whitepapers/latest/designing-mqtt-topics-aws-iot-core/designing-mqtt-topics-aws-iot-core.html).
 
 Those familiar with existing model railroad bus protocols like LocoNet or LCC may find the messaging formats described here to be a wee bit verbose.  Well, truth be told, the MQTT message bodies in MQTT-LCP are huge compared to other, older, protocols.  
 
