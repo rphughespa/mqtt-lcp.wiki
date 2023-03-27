@@ -42,24 +42,24 @@ With small computers it is often the case that the bigger/faster the better.  Bu
       * Filezilla is a great tool for moving file onto PIs.
       * Create a folder to be the home for the MQtt-lcp APPS, "/home/pi/mqtt-lcp/apps"
       * Extract the application archive into this folder.  
-          * For example, if you are installing MQTT-SUPERVISOR you should end up with: "/home/pi/mqtt-lcp/apps/mqtt-supervisor"
+      * * For example, if you are installing MQTT-SUPERVISOR you should end up with: "/home/pi/mqtt-lcp/apps/mqtt-supervisor"
       * Edit the "config.json" to meet your needs. 
-          * For our example, the file would be "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/configure/config.json"
-          * Pay special attention to the  "node/name". 
-          * Each instance of an MQTT-LCP app must have a unique node name.
-          * You can use the special macro "\*\*host\*\*" to insert the host name of the computer into the config information.
+      * * For our example, the file would be "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/configure/config.json"
+      * * Pay special attention to the  "node/name". 
+      * * Each instance of an MQTT-LCP app must have a unique node name.
+      * * You can use the special macro "\*\*host\*\*" to insert the host name of the computer into the config information.
       * If the application controls devices like signals or switches, the information about these device can be kept in separate config files.  Just preface the file name with "device-" and the JSON loader will merge it into the config.json.
-          * For a device at address 4, you could use: "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/configure/device-4.json" 
+      * * For a device at address 4, you could use: "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/configure/device-4.json" 
       * Some apps use external data file, It is suggested to store them in "/home/pi/mqtt-lcp/data".
       * After installation, always test the apps from the command line.
-          * For our example: "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/mqtt-supervisor"
+      * * For our example: "/home/pi/mqtt-lcp/apps/mqtt-supervisor/bin/mqtt-supervisor"
       * Any MQTT-LCP apps started from the command line can be stopped cleanly by typing "quit" at its command line prompt.
       * After the app has been tested at the command line and you want to start it at boot time, "sudo nano /etc/crontab" . Add an entry like this:
           "@reboot pi sleep 10 && cd /home/pi/mqtt-lcp/apps/mqtt-supervisor/bin && ./mqtt-supervisor &"
       * Reboot
       * Check the apps log file to make sure it start OK:
            "tail /var/log/mqtt-lcp/mqtt-xxx-supervisor.log"
-         * Note: The some apps use there computer name in their MQTT client name. The xxx represent this information.
+      * * Note: The some apps use there computer name in their MQTT client name. The xxx represent this information.
 
     * **Installing a System**
 
@@ -69,50 +69,53 @@ With small computers it is often the case that the bigger/faster the better.  Bu
 
         There are some core functionality that most folks will want to deploy:
 
-        * MQTT Broker
+      * * MQTT Broker
 
           All installations of MQTT-LCP require a MQTT broker be available.  It can be a cloud based server of a local install.  The MOSQUITO server installs and runs very nicely on PIs, recommended.
 
-        * MQTT-TOWER
+      * * MQTT-TOWER
 
           The MQTT-TOWER coordinates data information needed by other apps. Required if track side devices are being managed by other MQTT-LCP applications.
 
-        * MQTT-DCC-COMMAND
+      * * MQTT-DCC-COMMAND
 
           If any locos are to be controlled this application is required.
 
-        * MQTT-WITHROTTLE-SERVER
+      * * MQTT-WITHROTTLE-SERVER
 
           If any use of WiThrottle devices are, install this application.
 
-        * MQTT-SUPERVISOR
+      * * MQTT-SUPERVISOR
         
           All computers running any MQTT-LCP application should also run MQTT-SUPERVISOR. Its primary function is to do a clean shutdown of the computer on which it is installed.
 
     There should be only be instance instance of these Core application (except MQTT_SUPERVISOR) on any layout.  They can be deployed to separate computers or they can all be run on the same computer if it is powerful enough.  A 2gb PI 4 would do nicely. In addition the the CORE apps, you could also run other apps on the same computer:
 
-        * Mosquito
-        * MQTT-SUPERVISOR
-        * MQTT-TOWER
-        * MQTT-DCC-COMMAND
-        * MQTT_RAILCOM
-        * MQTT-WITHROTTLE-SERVER
-    And if the computer also has a video screen your can also run:
-        * MQTT-DISPATCHER
-    One PI running all the core apps of the system.
+      * * Mosquito
+      * * MQTT-SUPERVISOR
+      * * MQTT-TOWER
+      * * MQTT-DCC-COMMAND
+      * * MQTT_RAILCOM
+      * * MQTT-WITHROTTLE-SERVER
+
+And if the computer has a video screen your could also run:
+
+      * * MQTT-DISPATCHER
+
+          One PI running all the core apps of the system.
 
       * Device Applications
 
         The other applications in MQTT-LCP deal with devices.  Deploy them as needed.
 
-        * MQTT-THROTTLE
+       * * MQTT-THROTTLE
           
           Deploy it on a PI with a screen.  The PI 7" touch screen works well.  Each instance allow two locos/consists to be controlled at the same time.  Multiple copies of the app can be deployed on the layout.
 
-        * MQTT-TURNTABLE
+       * * MQTT-TURNTABLE
 
           Can be deployed an a computer with a USB port. A PI 3 to 4 works.
 
-        * MQTT-I2C
+       * * MQTT-I2C
 
           Several of these may be deployed, mainly because limits on the length of the I2C wiring. Let's say a layout has a passenger station with a number of turnouts with switch motors to be controlled and a freight that also has a number of turnouts.  You might choose to deploy one computer near each location.  A PI 4 or even a PI 3 would be overkill for these tasks.  A PI Zero2, PI Zero, or even an RP2040 Pico W micro controller might be a better fit. 
