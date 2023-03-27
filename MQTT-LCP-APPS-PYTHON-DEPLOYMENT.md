@@ -96,4 +96,23 @@ With small computers it is often the case that the bigger/faster the better.  Bu
         * MQTT-TOWER
         * MQTT-DCC-COMMAND
         * MQTT_RAILCOM
-        * MQTT_WITHROTTLE-SERVER
+        * MQTT-WITHROTTLE-SERVER
+    And if the computer also has a video screen your can also run:
+        * MQTT-DISPATCHER
+    One PI running all the core apps of the system.
+
+      * Device Applications
+
+        The other applications in MQTT-LCP deal with devices.  Deploy them as needed.
+
+        * MQTT-THROTTLE
+          
+          Deploy it on a PI with a screen.  The PI 7" touch screen works well.  Each instance allow two locos/consists to be controlled at the same time.  Multiple copies of the app can be deployed on the layout.
+
+        * MQTT-TURNTABLE
+
+          Can be deployed an a computer with a USB port. A PI 3 to 4 works.
+
+        * MQTT-I2C
+
+          Several of these may be deployed, mainly because limits on the length of the I2C wiring. Let's say a layout has a passenger station with a number of turnouts with switch motors to be controlled and a freight that also has a number of turnouts.  You might choose to deploy one computer near each location.  A PI 4 or even a PI 3 would be overkill for these tasks.  A PI Zero2, PI Zero, or even an RP2040 Pico W micro controller might be a better fit. 
