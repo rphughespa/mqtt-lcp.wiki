@@ -172,6 +172,7 @@ There are some common elements in all the MQTT-LCP JSON message bodies:
 * "port-id" : The port on the receiving node to which the message is to be applied.  Matches port-id in the message topic
 * "identity" : Optional. The identification of a specific item like a loco or rfid tag.
 * "respond-to" " Message topic to be used in the response to a command request.  The "return address".
+* "publisher": Node ID of the publisher of the message.
 * "state" : The state being requested to be changed or the current state being reported.
 * * State has two sub elements:
 * * * desired : The state to which the port is to be changed: "close", "off", etc. Used in command type messages
