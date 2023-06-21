@@ -23,13 +23,6 @@ adds
 
 * **FASTCLOCK** : The application periodically publishes a FASTCLOCK message that contains both the current time and also the "fast time".
 
-* **AUTO-SIGNALS**: When enabled (see MQTT-DISPATCHER), the MQTT-TOWER applications will control certain signals on the layout based on a set of rules contained in a JSON file.  Each signal that is to be controlled will has it own rule file.  In the rule file will be a set of rules that contain one of more conditions. Each rule is associated with a signals aspect state.  
-
-A condition will be a simple, testable, condition on the layout.  A condition could be "BLOCK 12 is CLEAR". or "SWITCH OAK is THROWN".
-
-A rule will contain one or more conditions.  If each condition is TRUE, then the rule is TRUE (the conditions are "AND" together.  
-
-There can be multiple rules for the same signal state. The rules are "OR" together.  
-The rules are evaluated in sequence and the first rule that evaluated "TRUE" is acted on.  If no rule tests "TRUE", then the signal is set to the "STOP" aspect.
+* **AUTO-SIGNALS**: When enabled (see MQTT-DISPATCHER), the MQTT-TOWER applications will control certain signals on the layout based on a set of rules contained in a JSON file.  Each signal that is to be controlled will has it own rule file.  In the rule file will be a set of rules Each rule is associated with a signals aspect state. Each rule will contain one of more conditions.   A condition will be a simple, testable, state of an item on the layout.  A condition could be "BLOCK 12 is CLEAR". or "SWITCH OAK is THROWN".  If each condition is TRUE, then the rule is TRUE. The conditions are "ANDed" together.  There can be multiple rules for the same signal state. The rules are "ORed" together.  The rules are evaluated in sequence and the first rule that evaluates "TRUE" is acted on.  If no rule tests "TRUE", then the signal is set to the "STOP" aspect.
 
 [Please see the WIKI for more information](https://github.com/rphughespa/mqtt-lcp/wiki)
