@@ -22,16 +22,16 @@ Several functions are provided via different screens:
 
     * **Track Power** Turn track power on/off
 
-    * **Shutdown** Transmit the SHUTDOWN message to all MQTT-LCP applications.  When received, the programs wwill do a clean" shutdown.  In addition, the MQTT-SUPERVISOR application will execute a shutdown the computers on which they are running.
+    * **Shutdown** Transmit the SHUTDOWN message to all MQTT-LCP applications.  When received, the programs will do a clean" shutdown.  In addition, the MQTT-SUPERVISOR application will execute a shutdown the computers on which they are running.
 
 
-    * **Automatic Signals** Future, not current enabled
+    * **Automatic Signals** Automatically set signals based on layout conditions and scripts.  Each signal may have an associated script that defines under what combination of block occupancy and switch state dictates a given state of the signal.  For example, if block "5" is CLEAR and switch "OAK" is closed, set signal "123W" aspect to "CLEAR".  
 
     * **Central Traffic Control** Provides the ability to limit which applications can be used to manage switches.
 
         * **Disabled** All throttle and the MQTT-Dispatcher application can each request changes to the  state of switches
 
-        * **ENABLED** Onlythe MQTT-Dispatcher application can each request changes to the  state of switches.  Throttles cannot.
+        * **ENABLED** Only the MQTT-DISPATCHER application can each request changes to the  state of switches.  Throttles cannot.
 
 The MQTT-DISPATCHER application is designed to operate on the PI 7" touch screen but should run well on other screens that is at least 800x400 resolutions.
 
